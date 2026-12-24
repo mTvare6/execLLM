@@ -4,33 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#d5ff00">
-  <meta name="description" content="Run language and speech models on your own CPUs. InferNEON turns old PCs, ARM boards and CPU workstations into local AI inference servers. Request access.">
-  <title>InferNEON — Local AI on the CPUs you already own</title>
+  <meta name="description" content="Run language and speech models on your own CPUs. execLLM turns old PCs, ARM boards and CPU workstations into local AI inference servers. Request access.">
+  <title>execLLM — Local AI on the CPUs you already own</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+  <script src="model-scene.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><a class="brand" href="#">infer<strong>NEON</strong></a><nav aria-label="Main navigation"><a href="#features">Features</a><a href="#results">Performance</a></nav></header>
+<header class="wrap"><a class="brand" href="#">exec<strong>LLM</strong></a><nav aria-label="Main navigation"><a href="#features">Features</a><a href="#results">Performance</a></nav></header>
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="hero-title">
     <h1 id="hero-title">Run AI on the CPUs<br>you already own.</h1>
     <p>Turn old PCs, ARM boards and workstations into local AI servers. Keep your models and prompts on your own machines.</p>
-    <div class="hero-actions"><a class="primary" id="primary-action" href="mailto:execLLM@proton.me?subject=InferNEON%20access">Request access</a><a class="text-action" href="#results">See CPU performance</a></div>
-    <p class="hero-proof">27B model on an 8 GB board. No GPU required.</p>
+    <div class="hero-actions"><a class="primary" id="primary-action" href="mailto:execLLM@proton.me?subject=execLLM%20access">Request access</a><a class="text-action" href="#results">See CPU performance</a></div>
   </section>
   <section id="features" aria-labelledby="features-title">
     <h2 id="features-title">CPU inference, served locally.</h2>
     <p class="feature-summary">Run language and speech models on ARM and x86. Connect your apps through a local, streaming API.</p>
-    <ul class="capabilities" aria-label="Capabilities"><li>OpenAI-style API</li><li>Bare-metal boot</li><li>Distributed models</li><li>Local speech</li></ul>
+    <div class="model-stage" hidden>
+      <div class="model-language model-prompt" aria-hidden="true"><span class="model-language-label">Prompt</span><div class="model-tokens"><span>Explain</span><span>the</span><span>benefits</span><span>of</span><span>running</span><span>a</span><span>language</span><span>model</span><span>locally.</span></div></div>
+      <canvas id="model-scene" role="slider" tabindex="0" aria-label="Spread model layers across CPU machines" aria-description="Illustration of prompt tokens passing through language-model layers to produce a local response. Drag horizontally, or use the arrow keys, to spread or combine the layers." aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Model layers spread across four machines"></canvas>
+      <div class="model-language model-response" aria-hidden="true"><span class="model-language-label">Response</span><div class="model-tokens"><span>Your</span><span>prompts</span><span>stay</span><span>on</span><span>your</span><span>machines.</span><span>Run</span><span>language</span><span>models</span><span>on</span><span>CPUs</span><span>you</span><span>already</span><span>own,</span><span>without</span><span>sending</span><span>data</span><span>to</span><span>a</span><span>cloud</span><span>service.</span><span>Connect</span><span>your</span><span>apps</span><span>through</span><span>a</span><span>familiar</span><span>API,</span><span>and</span><span>distribute</span><span>larger</span><span>models</span><span>across</span><span>multiple</span><span>machines.</span></div></div>
+    </div>
+    <div class="capabilities" role="tablist" aria-label="Capabilities">
+      <button type="button" role="tab" id="feature-api" aria-selected="true" aria-controls="panel-api">OpenAI-style API</button>
+      <button type="button" role="tab" id="feature-boot" aria-selected="false" aria-controls="panel-boot" tabindex="-1">Bare-metal boot</button>
+      <button type="button" role="tab" id="feature-distributed" aria-selected="false" aria-controls="panel-distributed" tabindex="-1">Distributed models</button>
+      <button type="button" role="tab" id="feature-speech" aria-selected="false" aria-controls="panel-speech" tabindex="-1">Local speech</button>
+    </div>
+    <div class="feature-panels">
+      <p role="tabpanel" id="panel-api" aria-labelledby="feature-api" tabindex="0">Connect your app to a local OpenAI-style endpoint, with streamed responses.</p>
+      <p role="tabpanel" id="panel-boot" aria-labelledby="feature-boot" tabindex="0" hidden>Boot supported PCs and ARM boards directly into a model server, without an operating system.</p>
+      <p role="tabpanel" id="panel-distributed" aria-labelledby="feature-distributed" tabindex="0" hidden>Split a model across CPU machines, or serve independent replicas through one local endpoint.</p>
+      <p role="tabpanel" id="panel-speech" aria-labelledby="feature-speech" tabindex="0" hidden>Transcribe audio on your own hardware with Whisper or Cohere Transcribe.</p>
+    </div>
   </section>
   <section data-hardware="AMD Ryzen 9 8945HS · 4 CPU threads · Linux" id="results" aria-labelledby="results-title">
     <div class="heading"><h2 id="results-title">Get more from your CPU.</h2></div>
     <p class="benefit-line">Gemma 3 1B, compared with llama.cpp. Up to 2.37× faster prompt processing.</p>
     <div class="toolbar"><div class="switch" role="group" aria-label="Performance metric"><button type="button" aria-pressed="true" data-metric="prefill">Prompt processing</button><button type="button" aria-pressed="false" data-metric="decode">Generation</button></div><span class="highlight" id="peak">Up to 2.37× faster</span></div>
-    <div class="table-wrap"><table><caption class="sr-only">Gemma 3 1B performance against llama.cpp</caption><thead><tr><th>Gemma 3 1B</th><th>InferNEON <small>tok/s</small></th><th>llama.cpp <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody id="comparisons"></tbody></table></div>
+    <div class="table-wrap"><table><caption class="sr-only">Gemma 3 1B performance against llama.cpp</caption><thead><tr><th>Gemma 3 1B</th><th>execLLM <small>tok/s</small></th><th>llama.cpp <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody id="comparisons"></tbody></table></div>
     <noscript><p>Prompt processing: 760.20 vs 320.54 tok/s. 2.37× faster.</p></noscript>
   </section>
   <section data-hardware="Intel Core i7-13700 workstations · 31 GiB RAM per node · 8 performance-core workers per node · Linux" id="scale" aria-labelledby="large-title">
@@ -41,7 +57,7 @@
   </section>
   <section data-hardware="Arduino Uno Q · 4 Cortex-A53 CPU cores · Linux" id="speech" aria-labelledby="speech-title">
     <div class="heading"><h2 id="speech-title">Speech. Up to 2.45× faster.</h2></div>
-    <div class="table-wrap"><table><caption>Whisper tiny</caption><thead><tr><th>Compared with</th><th>InferNEON <small>s</small></th><th>Baseline <small>s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody><tr><th>whisper.cpp FP32</th><td>2.10</td><td>5.17</td><td>2.45</td></tr><tr><th>whisper.cpp Q8</th><td>2.10</td><td>2.61</td><td>1.24</td></tr><tr><th>ONNX Runtime</th><td>2.25</td><td>3.37</td><td>1.50</td></tr></tbody></table></div>
+    <div class="table-wrap"><table><caption>Whisper tiny</caption><thead><tr><th>Compared with</th><th>execLLM <small>s</small></th><th>Baseline <small>s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody><tr><th>whisper.cpp FP32</th><td>2.10</td><td>5.17</td><td>2.45</td></tr><tr><th>whisper.cpp Q8</th><td>2.10</td><td>2.61</td><td>1.24</td></tr><tr><th>ONNX Runtime</th><td>2.25</td><td>3.37</td><td>1.50</td></tr></tbody></table></div>
   </section>
   <section id="devices" aria-labelledby="devices-title">
     <div class="heading"><h2 id="devices-title">Old hardware. Working inference.</h2></div>
@@ -58,11 +74,11 @@
   <section class="contact-section" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">Put your CPUs to work.</h2>
     <p>Tell us your hardware, the model you want to run, and what you’re building.</p>
-    <a class="primary" href="mailto:execLLM@proton.me?subject=InferNEON%20access&body=Hardware%20%28CPU%20and%20RAM%29%3A%0A%0AModel%3A%0A%0AWhat%20I%27m%20building%3A%0A">Request access</a>
+    <a class="primary" href="mailto:execLLM@proton.me?subject=execLLM%20access&body=Hardware%20%28CPU%20and%20RAM%29%3A%0A%0AModel%3A%0A%0AWhat%20I%27m%20building%3A%0A">Request access</a>
     <a class="contact-address" href="mailto:execLLM@proton.me">execLLM@proton.me</a>
   </section>
 </main>
-<footer class="wrap"><a class="brand" href="#">infer<strong>NEON</strong></a><span>Your machines. Your models.</span></footer>
+<footer class="wrap"><a class="brand" href="#">exec<strong>LLM</strong></a><a class="social-link" href="https://x.com/execLLM" aria-label="execLLM on X"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.9-9L2.5 2H9l4.5 6.7L18.9 2Zm-1.1 18h1.7L8.1 3.9H6.3L17.8 20Z"/></svg><span>@execLLM</span></a></footer>
 <div class="tooltip" id="hardware-tooltip" role="tooltip" hidden></div>
 </body>
 </html>

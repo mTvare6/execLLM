@@ -113,7 +113,7 @@ function showMetric(metric) {
     row.innerHTML = `<th scope="row">${label}<span>${prompt}-token prompt</span></th><td>${values[0].toFixed(2)}</td><td>${values[1].toFixed(2)}</td><td>${(values[0] / values[1]).toFixed(2)}</td>`;
     return row;
   }));
-  drawChart(chart.closest('table'), [{ column: 1, label: 'InferNEON' }, { column: 2, label: 'llama.cpp' }], 'tok/s', 'higher', 3);
+  drawChart(chart.closest('table'), [{ column: 1, label: 'execLLM' }, { column: 2, label: 'llama.cpp' }], 'tok/s', 'higher', 3);
   document.querySelector('#peak').textContent = metric === 'prefill' ? 'Up to 2.37× faster' : 'Up to 1.15× faster';
   document.querySelectorAll('[data-metric]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.metric === metric)));
 }
@@ -124,7 +124,7 @@ const largeTables = document.querySelectorAll('[aria-labelledby="large-title"] t
 drawChart(largeTables[0], [{ column: 1, label: 'Decode' }], 'tok/s', 'higher', 2);
 drawChart(largeTables[1], [{ column: 1, label: 'Aggregate throughput' }], 'tok/s', 'higher', 2);
 const speechTables = document.querySelectorAll('#speech table');
-drawChart(speechTables[0], [{ column: 1, label: 'InferNEON' }, { column: 2, label: 'Baseline' }], 's', 'lower', 3);
+drawChart(speechTables[0], [{ column: 1, label: 'execLLM' }, { column: 2, label: 'Baseline' }], 's', 'lower', 3);
 drawChart(document.querySelector('#devices table'), [{ column: 1, label: 'Generation' }], 'tok/s', 'higher');
 
 const tooltip = document.querySelector('#hardware-tooltip');
@@ -194,4 +194,28 @@ if (!reducedMotion.matches) {
 }
 reducedMotion.addEventListener('change', event => {
   if (event.matches) document.getAnimations().forEach(animation => animation.cancel());
+});
+
+const featureTabs = [...document.querySelectorAll('.capabilities [role="tab"]')];
+function selectFeature(tab) {
+  featureTabs.forEach(item => {
+    const selected = item === tab;
+    item.setAttribute('aria-selected', String(selected));
+    item.tabIndex = selected ? 0 : -1;
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+  });
+}
+featureTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectFeature(tab));
+  tab.addEventListener('keydown', event => {
+    let next;
+    if (event.key === 'ArrowRight') next = (index + 1) % featureTabs.length;
+    else if (event.key === 'ArrowLeft') next = (index - 1 + featureTabs.length) % featureTabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = featureTabs.length - 1;
+    else return;
+    event.preventDefault();
+    selectFeature(featureTabs[next]);
+    featureTabs[next].focus();
+  });
 });
