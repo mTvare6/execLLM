@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#d5ff00">
-  <meta name="description" content="Run language and speech models on your own CPUs. execLLM turns old PCs, ARM boards and CPU workstations into local AI inference servers. Request access.">
-  <title>execLLM — Local AI on the CPUs you already own</title>
+  <meta name="description" content="Private AI on the hardware you own. Run language and speech models locally, connect your apps, and scale across machines. Request access.">
+  <title>execLLM — Local AI on the hardware you already own</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -17,30 +17,26 @@
 <header class="wrap"><a class="brand" href="#">exec<strong>LLM</strong></a><nav aria-label="Main navigation"><a href="#features">Features</a><a href="#results">Performance</a></nav></header>
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title">Run AI on the CPUs<br>you already own.</h1>
-    <p>Turn old PCs, ARM boards and workstations into local AI servers. Keep your models and prompts on your own machines.</p>
-    <div class="hero-actions"><a class="primary" id="primary-action" href="mailto:execLLM@proton.me?subject=execLLM%20access">Request access</a><a class="text-action" href="#results">See CPU performance</a></div>
+    <h1 id="hero-title">Run AI on the hardware<br>you already own.</h1>
+    <p>CPUs, GPUs, NPUs and TPUs.<br>Turn your hardware into private AI infrastructure.</p>
+    <div class="hero-actions"><a class="primary" id="primary-action" href="mailto:execLLM@proton.me?subject=execLLM%20access">Request access</a><a class="text-action" href="#results">See performance</a></div>
   </section>
   <section id="features" aria-labelledby="features-title">
-    <h2 id="features-title">CPU inference, served locally.</h2>
-    <p class="feature-summary">Run language and speech models on ARM and x86. Connect your apps through a local, streaming API.</p>
+    <h2 id="features-title">Your hardware. Local inference.</h2>
+    <p class="feature-summary">Run language and speech models locally. Connect your apps through a streaming API.</p>
     <div class="model-stage" hidden>
       <div class="model-language model-prompt" aria-hidden="true"><span class="model-language-label">Prompt</span><div class="model-tokens"><span>Explain</span><span>the</span><span>benefits</span><span>of</span><span>running</span><span>a</span><span>language</span><span>model</span><span>locally.</span></div></div>
-      <canvas id="model-scene" role="slider" tabindex="0" aria-label="Spread model layers across CPU machines" aria-description="Illustration of prompt tokens passing through language-model layers to produce a local response. Drag horizontally, or use the arrow keys, to spread or combine the layers." aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Model layers spread across four machines"></canvas>
-      <div class="model-language model-response" aria-hidden="true"><span class="model-language-label">Response</span><div class="model-tokens"><span>Your</span><span>prompts</span><span>stay</span><span>on</span><span>your</span><span>machines.</span><span>Run</span><span>language</span><span>models</span><span>on</span><span>CPUs</span><span>you</span><span>already</span><span>own,</span><span>without</span><span>sending</span><span>data</span><span>to</span><span>a</span><span>cloud</span><span>service.</span><span>Connect</span><span>your</span><span>apps</span><span>through</span><span>a</span><span>familiar</span><span>API,</span><span>and</span><span>distribute</span><span>larger</span><span>models</span><span>across</span><span>multiple</span><span>machines.</span></div></div>
+      <canvas id="model-scene" role="slider" tabindex="0" aria-label="Spread model layers across machines" aria-description="Illustration of prompt tokens passing through language-model layers to produce a local response. Drag horizontally, or use the arrow keys, to spread or combine the layers." aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Model layers spread across four machines"></canvas>
+      <div class="model-language model-response" aria-hidden="true"><span class="model-language-label">Response</span><div class="model-tokens"><span>Your</span><span>prompts</span><span>stay</span><span>on</span><span>your</span><span>machines.</span><span>Run</span><span>language</span><span>models</span><span>on</span><span>hardware</span><span>you</span><span>already</span><span>own,</span><span>without</span><span>sending</span><span>data</span><span>to</span><span>a</span><span>cloud</span><span>service.</span><span>Connect</span><span>your</span><span>apps</span><span>through</span><span>a</span><span>familiar</span><span>API,</span><span>and</span><span>distribute</span><span>larger</span><span>models</span><span>across</span><span>multiple</span><span>machines.</span></div></div>
     </div>
-    <div class="capabilities" role="tablist" aria-label="Capabilities">
-      <button type="button" role="tab" id="feature-api" aria-selected="true" aria-controls="panel-api">OpenAI-style API</button>
-      <button type="button" role="tab" id="feature-boot" aria-selected="false" aria-controls="panel-boot" tabindex="-1">Bare-metal boot</button>
-      <button type="button" role="tab" id="feature-distributed" aria-selected="false" aria-controls="panel-distributed" tabindex="-1">Distributed models</button>
-      <button type="button" role="tab" id="feature-speech" aria-selected="false" aria-controls="panel-speech" tabindex="-1">Local speech</button>
-    </div>
-    <div class="feature-panels">
-      <p role="tabpanel" id="panel-api" aria-labelledby="feature-api" tabindex="0">Connect your app to a local OpenAI-style endpoint, with streamed responses.</p>
-      <p role="tabpanel" id="panel-boot" aria-labelledby="feature-boot" tabindex="0" hidden>Boot supported PCs and ARM boards directly into a model server, without an operating system.</p>
-      <p role="tabpanel" id="panel-distributed" aria-labelledby="feature-distributed" tabindex="0" hidden>Split a model across CPU machines, or serve independent replicas through one local endpoint.</p>
-      <p role="tabpanel" id="panel-speech" aria-labelledby="feature-speech" tabindex="0" hidden>Transcribe audio on your own hardware with Whisper or Cohere Transcribe.</p>
-    </div>
+    <dl class="feature-index">
+      <div><dt>OpenAI-style API</dt><dd>Your apps. Your AI. A familiar API, served from your own infrastructure.</dd></div>
+      <div><dt>Bare-metal boot</dt><dd>Turn a machine into an AI appliance. Boot straight into inference.</dd></div>
+      <div><dt>Distributed models</dt><dd>Think beyond one machine. Pool your hardware for bigger models and more requests.</dd></div>
+      <div><dt>Hardware-aware execution</dt><dd>Purpose-built kernels. Local execution. Put your available compute to work.</dd></div>
+      <div><dt>Built for your model</dt><dd>Purpose-built execution. Optimized kernels. More from the hardware you own.</dd></div>
+      <div><dt>Local speech</dt><dd>Give your applications ears. Keep the conversation local.</dd></div>
+    </dl>
   </section>
   <section data-hardware="AMD Ryzen 9 8945HS · 4 CPU threads · Linux" id="results" aria-labelledby="results-title">
     <div class="heading"><h2 id="results-title">Get more from your CPU.</h2></div>
@@ -51,9 +47,10 @@
   </section>
   <section data-hardware="Intel Core i7-13700 workstations · 31 GiB RAM per node · 8 performance-core workers per node · Linux" id="scale" aria-labelledby="large-title">
     <div class="heading"><h2 id="large-title">Bigger models. More machines.</h2></div>
-    <p class="benefit-line">Qwen3-32B runs across CPU workstations, with a model payload larger than the memory of any one node.</p>
-    <div class="table-wrap"><table><caption>Generation</caption><thead><tr><th>Nodes</th><th>Decode <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody><tr><th>2</th><td>0.782</td><td>1.00</td></tr><tr><th>4</th><td>1.174</td><td>1.50</td></tr></tbody></table></div>
-    <div class="table-wrap subtable"><table><caption>Aggregate execution throughput</caption><thead><tr><th>Deployment</th><th>Throughput <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody><tr><th>One two-node group</th><td>0.541</td><td>1.00</td></tr><tr><th>Two two-node groups</th><td>1.041</td><td>1.92</td></tr></tbody></table></div>
+    <p class="benefit-line" id="scale-summary">Llama 2 70B across CPU workstations. A 68 GiB model payload, with 31 GiB RAM per machine.</p>
+    <div class="scale-models switch" role="group" aria-label="Distributed model"><button type="button" data-scale="llama" aria-pressed="true">Llama 2 70B</button><button type="button" data-scale="qwen" aria-pressed="false">Qwen3 32B</button></div>
+    <div class="table-wrap"><table><caption>Generation</caption><thead><tr><th>Nodes</th><th>Decode <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody><tr><th>4</th><td>0.289</td><td>1.00</td></tr><tr><th>8</th><td>0.409</td><td>1.42</td></tr></tbody></table></div>
+    <div class="table-wrap subtable"><table><caption>Aggregate execution throughput</caption><thead><tr><th>Deployment</th><th>Throughput <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody><tr><th>One four-node group</th><td>0.208</td><td>1.00</td></tr><tr><th>Two four-node groups</th><td>0.370</td><td>1.78</td></tr></tbody></table></div>
   </section>
   <section data-hardware="Arduino Uno Q · 4 Cortex-A53 CPU cores · Linux" id="speech" aria-labelledby="speech-title">
     <div class="heading"><h2 id="speech-title">Speech. Up to 2.45× faster.</h2></div>
@@ -72,9 +69,9 @@
     </tbody></table></div>
   </section>
   <section class="contact-section" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Put your CPUs to work.</h2>
+    <h2 id="contact-title">Put your hardware to work.</h2>
     <p>Tell us your hardware, the model you want to run, and what you’re building.</p>
-    <a class="primary" href="mailto:execLLM@proton.me?subject=execLLM%20access&body=Hardware%20%28CPU%20and%20RAM%29%3A%0A%0AModel%3A%0A%0AWhat%20I%27m%20building%3A%0A">Request access</a>
+    <a class="primary" href="mailto:execLLM@proton.me?subject=execLLM%20access&body=Hardware%20%28compute%20and%20memory%29%3A%0A%0AModel%3A%0A%0AWhat%20I%27m%20building%3A%0A">Request access</a>
     <a class="contact-address" href="mailto:execLLM@proton.me">execLLM@proton.me</a>
   </section>
 </main>

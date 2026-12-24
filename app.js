@@ -121,8 +121,38 @@ document.querySelectorAll('[data-metric]').forEach(button => button.addEventList
 showMetric('prefill');
 
 const largeTables = document.querySelectorAll('[aria-labelledby="large-title"] table');
-drawChart(largeTables[0], [{ column: 1, label: 'Decode' }], 'tok/s', 'higher', 2);
-drawChart(largeTables[1], [{ column: 1, label: 'Aggregate throughput' }], 'tok/s', 'higher', 2);
+const scalingModels = {
+  llama: {
+    summary: 'Llama 2 70B across CPU workstations. A 68 GiB model payload, with 31 GiB RAM per machine.',
+    generation: [['4', '0.289', '1.00'], ['8', '0.409', '1.42']],
+    throughput: [['One four-node group', '0.208', '1.00'], ['Two four-node groups', '0.370', '1.78']],
+  },
+  qwen: {
+    summary: 'Qwen3-32B runs across CPU workstations, with a model payload larger than the memory of any one node.',
+    generation: [['2', '0.782', '1.00'], ['4', '1.174', '1.50']],
+    throughput: [['One two-node group', '0.541', '1.00'], ['Two two-node groups', '1.041', '1.92']],
+  },
+};
+function showScale(name) {
+  const data = scalingModels[name];
+  document.querySelector('#scale-summary').textContent = data.summary;
+  [data.generation, data.throughput].forEach((rows, index) => {
+    largeTables[index].tBodies[0].replaceChildren(...rows.map(values => {
+      const row = document.createElement('tr');
+      values.forEach((value, col) => {
+        const cell = document.createElement(col ? 'td' : 'th');
+        cell.textContent = value;
+        if (!col) cell.scope = 'row';
+        row.append(cell);
+      });
+      return row;
+    }));
+    drawChart(largeTables[index], [{ column: 1, label: index ? 'Aggregate throughput' : 'Decode' }], 'tok/s', 'higher', 2);
+  });
+  document.querySelectorAll('[data-scale]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scale === name)));
+}
+document.querySelectorAll('[data-scale]').forEach(button => button.addEventListener('click', () => showScale(button.dataset.scale)));
+showScale('llama');
 const speechTables = document.querySelectorAll('#speech table');
 drawChart(speechTables[0], [{ column: 1, label: 'execLLM' }, { column: 2, label: 'Baseline' }], 's', 'lower', 3);
 drawChart(document.querySelector('#devices table'), [{ column: 1, label: 'Generation' }], 'tok/s', 'higher');
@@ -194,28 +224,4 @@ if (!reducedMotion.matches) {
 }
 reducedMotion.addEventListener('change', event => {
   if (event.matches) document.getAnimations().forEach(animation => animation.cancel());
-});
-
-const featureTabs = [...document.querySelectorAll('.capabilities [role="tab"]')];
-function selectFeature(tab) {
-  featureTabs.forEach(item => {
-    const selected = item === tab;
-    item.setAttribute('aria-selected', String(selected));
-    item.tabIndex = selected ? 0 : -1;
-    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
-  });
-}
-featureTabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectFeature(tab));
-  tab.addEventListener('keydown', event => {
-    let next;
-    if (event.key === 'ArrowRight') next = (index + 1) % featureTabs.length;
-    else if (event.key === 'ArrowLeft') next = (index - 1 + featureTabs.length) % featureTabs.length;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = featureTabs.length - 1;
-    else return;
-    event.preventDefault();
-    selectFeature(featureTabs[next]);
-    featureTabs[next].focus();
-  });
 });

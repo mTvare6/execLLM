@@ -4,12 +4,28 @@ import * as THREE from './assets/vendor/three.module.min.js';
 const canvas = document.querySelector('#model-scene');
 const stage = canvas.parentElement;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const responseTokens = [...stage.querySelectorAll('.model-response .model-tokens span')];
+let responseTokens = [...stage.querySelectorAll('.model-response .model-tokens span')];
+const examples = [
+  ['Explain the benefits of running a language model locally.', 'Your prompts stay on your machines. Run language models on hardware you already own, without sending data to a cloud service. Connect your apps through a familiar API, and distribute larger models across multiple machines.'],
+  ['How does execLLM run larger models across machines?', 'Split a model across multiple machines instead of fitting everything into one. Combine available memory for larger models, or run independent replicas to handle more requests. Your applications connect through one local endpoint.'],
+  ['How do I connect my application to execLLM?', 'Point your application at a local OpenAI-style API. Send prompts and stream responses from your own infrastructure. Keep control of your models, your deployment and the hardware behind every request.'],
+];
+function setExample(index) {
+  ['.model-prompt', '.model-response'].forEach((selector, part) => {
+    const tokens = examples[index][part].split(' ').map(word => {
+      const token = document.createElement('span');
+      token.textContent = word;
+      return token;
+    });
+    stage.querySelector(`${selector} .model-tokens`).replaceChildren(...tokens);
+  });
+  responseTokens = [...stage.querySelectorAll('.model-response .model-tokens span')];
+}
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
 } catch {
-  // The feature tabs and measured results remain available without WebGL.
+  // The feature list and measured results remain available without WebGL.
 }
 
 if (renderer) {
@@ -81,6 +97,8 @@ if (renderer) {
   let dirty = true;
   let lost = false;
   let revealed = -1;
+  let example = 0;
+  let exampleStart = 0;
   const clamp = value => Math.max(0, Math.min(1, value));
   const layerX = (layer, amount) => (layer - 15.5) * (.125 + amount * .015) + (Math.floor(layer / 8) - 1.5) * amount * .91;
   function updateValue() {
@@ -106,8 +124,14 @@ if (renderer) {
     const combined = 1 - spread;
     const wave = motion.matches ? -8 : (time * 40) % 40 - 4;
     const pulseWidth = 3.2 + combined * 1.8;
-    // Stream the illustrative response, then keep it available to read.
-    const nextReveal = motion.matches ? responseTokens.length : Math.min(responseTokens.length, 1 + Math.floor(time * 5));
+    // Complete each illustrative response, hold it, then move to the next prompt.
+    if (!motion.matches && time - exampleStart > responseTokens.length / 5 + 4) {
+      example = (example + 1) % examples.length;
+      exampleStart = time;
+      revealed = -1;
+      setExample(example);
+    }
+    const nextReveal = motion.matches ? responseTokens.length : Math.min(responseTokens.length, 1 + Math.floor((time - exampleStart) * 5));
     if (nextReveal !== revealed) {
       revealed = nextReveal;
       responseTokens.forEach((token, index) => {
