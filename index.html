@@ -46,19 +46,17 @@
     <div class="heading"><h2 id="gpu-title">35B MoE. 8 GB VRAM.</h2></div>
     <p class="benefit-line">Qwen4-35B-A3B, compared across three engines.</p>
     <div class="table-wrap"><table id="gpu-comparison"><caption class="sr-only">Qwen4-35B-A3B token replay throughput</caption><thead><tr><th>Engine</th><th>Throughput</th></tr></thead><tbody>
-      <tr><th scope="row">execLLM</th><td>76.01</td></tr>
-      <tr><th scope="row">Strata</th><td data-low="75.9" data-display="75.9–77.2">77.2</td></tr>
-      <tr><th scope="row">Magnitude</th><td data-low="14.3" data-display="14.3–22.6">22.6</td></tr>
+      <tr><th scope="row">execLLM</th><td data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B · matched 128-token replay · speculative drafting off · mean across all replay tokens">76.01</td></tr>
+      <tr><th scope="row">Strata</th><td data-low="75.9" data-display="75.9–77.2" data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B · matched 128-token replay · speculative drafting off · direct engine · warm runs · range spans recorded runs">77.2</td></tr>
+      <tr><th scope="row">Magnitude</th><td data-low="14.3" data-display="14.3–22.6" data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B · matched 128-token replay · speculative drafting off · application API · range spans recorded runs">22.6</td></tr>
     </tbody></table></div>
-    <p class="compact-note">Token replay. Strata: direct engine. Magnitude: application API. Ranges span recorded runs.</p>
     <details class="gpu-evolution"><summary>GPU optimization <span>1.27× throughput</span></summary>
       <div class="table-wrap"><table id="gpu-history"><caption class="sr-only">execLLM optimization progression</caption><thead><tr><th>Build</th><th>Throughput</th></tr></thead><tbody>
-        <tr><th scope="row">Starting build</th><td>59.90</td></tr>
-        <tr><th scope="row">Optimized kernels</th><td>67.20</td></tr>
-        <tr><th scope="row">Expert caching</th><td>72.90</td></tr>
-        <tr><th scope="row">Current build</th><td>76.01</td></tr>
+        <tr><th scope="row">Starting build</th><td data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B · matched 128-token replay · speculative drafting off · starting build · mean replay throughput">59.90</td></tr>
+        <tr><th scope="row">Optimized kernels</th><td data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B · matched 128-token replay · speculative drafting off · optimized kernels · mean replay throughput">67.20</td></tr>
+        <tr><th scope="row">Expert caching</th><td data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B · matched 128-token replay · speculative drafting off · expert caching · mean replay throughput">72.90</td></tr>
+        <tr><th scope="row">Current build</th><td data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B · matched 128-token replay · speculative drafting off · current build · mean replay throughput · llama.cpp could not load this checkpoint in the tested builds">76.01</td></tr>
       </tbody></table></div>
-      <p class="compact-note">Same checkpoint and laptop. llama.cpp could not load this checkpoint in the tested builds.</p>
     </details>
   </section>
   <section data-hardware="AMD Ryzen 9 8945HS · 4 CPU threads · Linux" id="results" aria-labelledby="results-title">
