@@ -72,7 +72,9 @@ function drawChart(table, series, unit, direction, gainColumn = null) {
     const hardware = row.querySelector('[data-hardware]')?.dataset.hardware || table.closest('section').dataset.hardware;
     group.append(heading);
     series.forEach((item, index) => {
-      const text = row.cells[item.column].textContent.trim();
+      const cell = row.cells[item.column];
+      const numeric = Number(cell.textContent.trim());
+      const text = cell.dataset.display || cell.textContent.trim();
       const line = document.createElement('div');
       line.className = `chart-line series-${index}`;
       line.setAttribute('aria-label', `${item.label}: ${text} ${unit}`);
@@ -81,7 +83,12 @@ function drawChart(table, series, unit, direction, gainColumn = null) {
       track.setAttribute('aria-hidden', 'true');
       const bar = document.createElement('div');
       bar.className = 'chart-bar';
-      bar.style.width = `${Number(text) / maximum * 100}%`;
+      bar.style.width = `${numeric / maximum * 100}%`;
+      if (cell.dataset.low) {
+        const low = Number(cell.dataset.low);
+        bar.style.setProperty('--range-start', `${low / numeric * 100}%`);
+        bar.classList.add('has-range');
+      }
       track.append(bar);
       const value = document.createElement(hardware ? 'button' : 'span');
       value.className = 'chart-value';
@@ -119,6 +126,8 @@ function showMetric(metric) {
 }
 document.querySelectorAll('[data-metric]').forEach(button => button.addEventListener('click', () => showMetric(button.dataset.metric)));
 showMetric('prefill');
+drawChart(document.querySelector('#gpu-comparison'), [{ column: 1, label: 'Replay throughput' }], 'tok/s', 'higher');
+drawChart(document.querySelector('#gpu-history'), [{ column: 1, label: 'Replay throughput' }], 'tok/s', 'higher');
 
 const largeTables = document.querySelectorAll('[aria-labelledby="large-title"] table');
 const scalingModels = {

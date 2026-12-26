@@ -317,3 +317,36 @@ a:focus-visible, button:focus-visible, #model-scene:focus-visible { outline-colo
   #features::before, #speech::before { opacity: .18; }
   #scale::before, .contact-section::before { opacity: .12; }
 }
+
+/* Archived results, folded into the same visual language. */
+#gpu { padding-block: 40px; }
+#gpu .heading { margin-bottom: 18px; }
+#gpu .benefit-line { margin-bottom: 16px; }
+#gpu .performance-chart { grid-template-columns: 1fr; }
+#gpu .chart-row { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: center; gap: 18px; padding-block: 12px; }
+#gpu .chart-row-heading { min-height: 0; margin: 0; }
+#gpu .chart-line { margin: 0; }
+#gpu .chart-value { width: 176px; }
+#gpu .chart-row:first-of-type .chart-label { color: #275e83; }
+#gpu-comparison + .performance-chart .chart-row:not(:first-of-type) .chart-bar { background-color: #a98b68; }
+.chart-bar.has-range { position: relative; }
+.chart-bar.has-range::after { content: ''; position: absolute; top: 2px; bottom: 2px; left: var(--range-start); right: 2px; min-width: 3px; background: #f4f0e8aa; border-left: 2px solid #30332e; border-radius: 0 7px 0 0; }
+.compact-note { margin-top: 12px; color: var(--muted); font-size: var(--type-meta); line-height: 1.6; }
+.model-coverage, .gpu-evolution { border-top: 2px solid var(--rule); margin-top: 24px; padding-top: 16px; }
+.model-coverage summary, .gpu-evolution summary { cursor: pointer; font-size: var(--type-label); font-weight: 800; color: #275e83; }
+.model-coverage summary span, .gpu-evolution summary span { margin-left: 10px; color: var(--muted); font-weight: 600; }
+summary:focus-visible { outline: 2px solid #275e83; outline-offset: 5px; }
+.coverage-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; margin: 20px 0 0; }
+.coverage-list dt { font-size: var(--type-label); font-weight: 800; }
+.coverage-list dt small { display: block; color: var(--muted); font-size: var(--type-meta); font-weight: 400; }
+.coverage-list dd { margin: 8px 0 0; font-size: var(--type-label); color: var(--muted); }
+.gpu-evolution .performance-chart { margin-top: 16px; }
+#gpu::before { background-image: url('assets/carthage-mosaic.jpg'); background-size: 720px auto; background-position: center; opacity: .16; }
+@media (max-width: 600px) {
+  #gpu { padding-block: 32px; }
+  #gpu .chart-row { grid-template-columns: 1fr; gap: 6px; }
+  #gpu .chart-value { width: 158px; font-size: 1.25rem; }
+  .coverage-list { grid-template-columns: 1fr; }
+  .model-coverage summary span, .gpu-evolution summary span { display: block; margin-left: 17px; }
+  #gpu::before { opacity: .1; }
+}
