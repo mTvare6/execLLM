@@ -46,10 +46,10 @@ if (renderer) {
 
   const model = new THREE.Group();
   scene.add(model);
-  const violet = new THREE.Color('#beb0ff');
-  const acid = new THREE.Color('#d5ff00');
-  const muted = new THREE.Color('#5a507b');
-  const white = new THREE.Color('#f0f0e8');
+  const violet = new THREE.Color('#8ec07c');
+  const acid = new THREE.Color('#fabd2f');
+  const muted = new THREE.Color('#689d6a');
+  const white = new THREE.Color('#ebdbb2');
   const matrix = new THREE.Object3D();
   const tint = new THREE.Color();
   const layers = 32;
@@ -67,16 +67,16 @@ if (renderer) {
 
   // Four compute surfaces sit beneath the actual layer groups.
   const machines = [];
-  const edgeMaterial = new THREE.LineBasicMaterial({ color: '#80729f', transparent: true, opacity: .65 });
+  const edgeMaterial = new THREE.LineBasicMaterial({ color: '#a89984', transparent: true, opacity: .65 });
   const baseGeometry = new THREE.BoxGeometry(1.28, .065, 1.95);
   for (let i = 0; i < 4; i++) {
     const machine = new THREE.Group();
-    const base = new THREE.Mesh(baseGeometry, new THREE.MeshStandardMaterial({ color: '#29262f', roughness: .8 }));
+    const base = new THREE.Mesh(baseGeometry, new THREE.MeshStandardMaterial({ color: '#3c3836', roughness: .8 }));
     machine.add(base);
     machine.add(new THREE.LineSegments(new THREE.EdgesGeometry(baseGeometry), edgeMaterial));
     // Small physical contacts, without numbering or simulated hardware readings.
     for (let pin = 0; pin < 9; pin++) {
-      const contact = new THREE.Mesh(new THREE.BoxGeometry(.045, .016, .14), new THREE.MeshBasicMaterial({ color: '#beb0ff' }));
+      const contact = new THREE.Mesh(new THREE.BoxGeometry(.045, .016, .14), new THREE.MeshBasicMaterial({ color: '#8ec07c' }));
       contact.position.set((pin - 4) * .12, -.015, .98);
       machine.add(contact);
     }
