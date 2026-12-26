@@ -1,4 +1,19 @@
 @font-face {
+  font-family: "Libre Baskerville";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/fonts/libre-baskerville-400.ttf') format('truetype');
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('assets/fonts/libre-baskerville-700.ttf') format('truetype');
+}
+
+@font-face {
   font-family: "Barlow Condensed";
   font-style: normal;
   font-weight: 700;
@@ -29,13 +44,13 @@
 }
 
 :root {
-  --acid: #fabd2f;
-  --ink: #282828;
-  --violet: #8ec07c;
-  --paper: #ebdbb2;
-  --muted: #bdae93;
-  --rule: #504945;
-  --display: "Barlow Condensed", sans-serif;
+  --acid: #bdab83;
+  --ink: #292a27;
+  --violet: #738786;
+  --paper: #eeeae0;
+  --muted: #62625b;
+  --rule: #c1bbae;
+  --display: "Libre Baskerville", Georgia, serif;
   --body: "Nunito Sans", sans-serif;
   --type-display: 4.5rem;
   --type-section: 2.25rem;
@@ -279,4 +294,59 @@ button.chart-value[data-hardware][aria-expanded=true] { text-decoration-style: s
   .chart-gain { font-size: 1.875rem; }
   .chart-value { width: 112px; font-size: 1.375rem; }
   .chart-track, #speech .chart-track { height: 34px; }
+}
+
+/* Santa Sabina: plaster, limestone, patinated marble and measured classical type. */
+body { background: var(--paper); color: var(--ink); }
+header.wrap { background: #e3dccb; height: 96px; border-bottom: 4px double #aca38f; }
+.brand { font-family: var(--display); font-size: 23px; letter-spacing: -.03em; }
+.brand strong { color: inherit; }
+main > .hero { background: #e3dccb; padding-block: 66px 72px; }
+h1 { font-weight: 400; font-size: 3.5rem; line-height: 1.2; letter-spacing: -.04em; }
+h2 { font-weight: 400; font-size: 1.875rem; line-height: 1.3; letter-spacing: -.025em; }
+.hero > p { color: #56513f; font-size: 1.125rem; }
+.primary { border-radius: 2px; padding: 13px 23px; color: #eeeae0; background: #394e50; font-weight: 700; }
+.primary:hover { background: #53696a; color: #fffdf5; }
+.primary:hover { transform: none; }
+.text-action { color: #394e50; }
+#features { border-top: 5px double #aca38f; }
+.feature-index > div { border-top-width: 1px; }
+.feature-index dt { color: #394e50; font-weight: 700; }
+.model-tokens span { background: #ddd8ca; color: #394e50; border-radius: 0; }
+.model-response .model-tokens span { color: var(--ink); }
+.model-response .model-tokens span[data-current] { background: #bfae88; }
+.model-language-label { color: #62625b; }
+#scale, #devices { background: #d9d7cd; --muted: #555a55; --rule: #afafa3; }
+#scale .performance-chart, #devices .performance-chart { --chart-primary: #394e50; --chart-secondary: #8a7668; }
+#results, #speech { --chart-primary: #394e50; --chart-secondary: #96816e; }
+.performance-chart { --chart-primary: #394e50; --chart-secondary: #96816e; }
+.chart-row { border-bottom-width: 1px; }
+.chart-label { font-weight: 700; }
+.chart-gain, #scale .chart-gain { background: transparent; color: #394e50; padding: 4px 0 4px 8px; border-radius: 0; transform: none; font: 400 1.5rem/1.2 var(--display); }
+.highlight { color: #394e50; font: 700 1rem/1.4 var(--body); }
+.chart-legend { gap: 20px; }
+.chart-legend span, .chart-legend .series-1 { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; color: #394e50; font: 700 .875rem/1.4 var(--body); box-shadow: none; transform: none; }
+.chart-legend span::before { content: ''; display: block; width: 24px; height: 14px; background: var(--chart-primary); }
+.chart-legend .series-1::before { background: var(--chart-secondary); }
+.chart-track, #speech .chart-track { border-radius: 0; height: 32px; background: #d4d0c5; }
+.chart-bar { border-radius: 0; box-shadow: inset 0 2px 0 #ffffff22; }
+.chart-value { font-weight: 700; font-size: 1.375rem; }
+.switch, #scale .switch { background: #d3cebf; border-radius: 2px; }
+.switch button { border-radius: 1px; color: #494c46; }
+.switch button:hover { color: var(--ink); }
+.switch button[aria-pressed=true], #scale .switch button[aria-pressed=true] { background: #394e50; color: #f4f0e5; }
+.contact-section { background: #e3dccb; border-top: 5px double #aca38f; }
+footer { border-top: 4px double #aca38f; }
+.social-link { color: #394e50; }
+.social-link:hover { color: #66513f; }
+a:focus-visible, button:focus-visible, #model-scene:focus-visible { outline-color: #394e50; }
+@media (max-width: 600px) {
+  header.wrap { height: 76px; }
+  main > .hero { padding-block: 42px 48px; }
+  h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.5rem; }
+  .hero > p { font-size: 1rem; }
+  .chart-gain { font-size: 1.375rem; }
+  .chart-value { font-size: 1.25rem; }
+  .chart-track, #speech .chart-track { height: 30px; }
 }
