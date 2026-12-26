@@ -166,7 +166,8 @@ tbody td { font-size: var(--type-data); }
 .hardware-column { width: 90px; }
 .tooltip { position: fixed; z-index: 20; max-width: min(300px, calc(100vw - 24px)); padding: 12px 15px; border-radius: 10px; background: var(--paper); color: var(--ink); font-size: var(--type-meta); line-height: 1.5; box-shadow: 0 4px 18px #0005; }
 .tooltip[hidden] { display: none; }
-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 110px; border-top: 1px solid var(--rule); }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 110px; padding-block: 20px; border-top: 1px solid var(--rule); }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
 .social-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--violet); font-size: var(--type-label); font-weight: 800; }
 .social-link:hover { color: var(--acid); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
