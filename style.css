@@ -281,10 +281,38 @@ button.chart-value[data-hardware][aria-expanded=true] { text-decoration-style: s
   .chart-track, #speech .chart-track { height: 34px; }
 }
 
-/* Roman tesserae remain a quiet backdrop, independent of content and controls. */
+/* Limewashed stone, varied masonry bonds, and Aegean blue. */
+:root { --acid: #e9e1d1; --ink: #30332e; --violet: #275e83; --paper: #f4f0e8; --muted: #676252; --rule: #d1c5b1; }
+body { background: #f4f0e8; color: var(--ink); }
+header.wrap, main > .hero { background: #eee9df; }
+header.wrap { border-bottom: 1px solid #d1c5b1; }
+.hero > p { color: #625848; }
+.primary { background: #275e83; color: #fffaf0; border: 2px solid #244b62; box-shadow: inset 0 3px 0 #ffffff25, inset 0 -3px 0 #00000018; }
+.primary:hover { background: #356e92; color: #fffaf0; }
+.brand strong, header .brand strong { color: #275e83; }
+.feature-index dt, .social-link { color: #275e83; }
+.social-link:hover { color: #674b34; }
+.model-tokens span { background: #e1d8c8; color: #244b62; }
+.model-response .model-tokens span { color: var(--ink); }
+.model-response .model-tokens span[data-current] { background: #cbb493; }
+#scale, #devices { background: #e6ded0; --muted: #625848; --rule: #bfae94; }
+.performance-chart { --chart-primary: #275e83; --chart-secondary: #a98b68; }
+#scale .performance-chart, #devices .performance-chart { --chart-primary: #275e83; --chart-secondary: #a98b68; }
+.chart-gain, #scale .chart-gain { background: #275e83; color: #fffaf0; }
+.highlight { color: #275e83; }
+.chart-legend span { color: #fffaf0; }
+.chart-legend .series-1 { color: #30332e; }
+.switch, #scale .switch { background: #d8cbb8; }
+.switch button, #scale .switch button { color: #4d493f; }
+.switch button:hover { color: #244b62; }
+.switch button[aria-pressed=true], #scale .switch button[aria-pressed=true] { background: #275e83; color: #fffaf0; }
+.contact-section { background: #eee9df; }
 main > section { position: relative; isolation: isolate; }
-main > section::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('assets/roman-mosaic.svg') repeat; background-size: 144px 144px; opacity: .13; mask-image: linear-gradient(to right, #000, transparent 18%, transparent 82%, #000); }
-.hero::before, .contact-section::before, #scale::before, #devices::before { opacity: .1; }
+main > section::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('assets/stone-brick.svg') repeat; background-size: 384px; opacity: .72; mask-image: linear-gradient(to right, #000, transparent 20%, transparent 80%, #000); }
+#features::before, #speech::before { background-image: url('assets/stone-key.svg'); opacity: .48; }
+#scale::before, .contact-section::before { background-image: url('assets/stone-mosaic.svg'); opacity: .6; }
+a:focus-visible, button:focus-visible, #model-scene:focus-visible { outline-color: #275e83; }
 @media (max-width: 600px) {
-  main > section::before { opacity: .035; mask-image: none; }
+  main > section::before { opacity: .28; mask-image: linear-gradient(to right, #000, transparent 16%, transparent 84%, #000); }
+  #features::before, #speech::before, #scale::before, .contact-section::before { opacity: .18; }
 }
