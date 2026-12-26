@@ -350,3 +350,38 @@ a:focus-visible, button:focus-visible, #model-scene:focus-visible { outline-colo
   .chart-value { font-size: 1.25rem; }
   .chart-track, #speech .chart-track { height: 30px; }
 }
+
+/* Spolia: a playful arcade assembled from differently colored stone bays. */
+header.wrap { border-bottom: 2px solid #676b5e; }
+main > .hero { padding-bottom: 0; }
+h1 { font-weight: 700; font-size: 3.25rem; letter-spacing: -.035em; }
+h2 { font-weight: 700; font-size: 1.75rem; }
+.spolia-arcade { margin-top: 44px; line-height: 0; }
+.spolia-arcade svg { display: block; width: 100%; height: auto; }
+#features { border-top: 3px solid #353b36; }
+.primary { border: 2px solid #292f2b; border-radius: 4px 12px 4px 7px; box-shadow: inset 0 3px 0 #ffffff28, inset 0 -4px 0 #00000024; }
+.primary:hover { background: #53696a; }
+.feature-index dt { font-weight: 800; }
+.feature-index > div { border-top: 3px double #aaa48f; }
+.heading h2 { display: flex; align-items: center; gap: 15px; }
+.heading h2::after { content: ''; display: block; flex-shrink: 0; width: 12px; height: 12px; border: 2px solid #657b75; outline: 1px solid #b5a47f; outline-offset: 3px; transform: rotate(45deg); background: #d5c5a0; }
+.chart-gain, #scale .chart-gain { padding: 5px 9px; background: #d5c5a0; border: 1px solid #83795e; border-radius: 2px 8px 2px 6px; font: 700 1.25rem/1.2 var(--display); }
+.chart-legend span, .chart-legend .series-1 { font-weight: 800; }
+.chart-legend span::before { height: 18px; border: 2px solid #353b36; border-radius: 2px 6px 2px 3px; box-shadow: inset 0 3px 0 #ffffff33; }
+.chart-track, #speech .chart-track { border-radius: 2px 8px 2px 4px; height: 38px; }
+.chart-bar { border-radius: 2px 8px 2px 4px; box-shadow: inset 0 0 0 2px #353b36, inset 0 5px 0 #ffffff28, inset 0 -4px 0 #00000012; }
+.switch, #scale .switch { border: 1px solid #aaa48f; border-radius: 3px 9px 3px 5px; }
+.switch button { font-weight: 700; border-radius: 2px 6px 2px 4px; }
+.contact-section { position: relative; }
+.contact-section::after { content: ''; position: absolute; top: 20px; right: max(32px, calc((100% - 880px)/2)); width: 30px; height: 30px; border: 3px double #657b75; border-radius: 50%; background: #d5c5a0; box-shadow: inset 0 0 0 6px #e3dccb; }
+@media (max-width: 600px) {
+  h1 { font-size: 2.125rem; }
+  h2 { font-size: 1.5rem; }
+  main > .hero { padding-bottom: 0; }
+  .spolia-arcade { overflow: hidden; margin-top: 32px; }
+  .spolia-arcade svg { width: 640px; max-width: none; height: 82px; }
+  .heading h2 { gap: 12px; }
+  .heading h2::after { width: 9px; height: 9px; }
+  .chart-gain, #scale .chart-gain { font-size: 1.125rem; }
+  .chart-track, #speech .chart-track { height: 34px; }
+}
