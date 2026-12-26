@@ -146,13 +146,13 @@ main > .hero { padding-block: 64px 72px; border: 0; background: var(--acid); col
 .chart-value { width: 122px; flex-shrink: 0; color: inherit; text-align: right; white-space: nowrap; font-size: var(--type-data); font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .value-unit { margin-left: 2px; color: var(--muted); font-size: var(--type-meta); font-weight: 400; }
 
-#scale, #devices { --muted: #48415f; --rule: #9686cc; background: var(--violet); color: var(--ink); }
-#scale .performance-chart, #devices .performance-chart { --chart-primary: var(--ink); --chart-secondary: #624da8; }
-#scale .hardware:hover, #scale .hardware[aria-expanded=true], #devices .hardware:hover, #devices .hardware[aria-expanded=true] { color: var(--ink); }
+#gpu, #scale, #devices { --muted: #48415f; --rule: #9686cc; background: var(--violet); color: var(--ink); }
+#gpu .performance-chart, #scale .performance-chart, #devices .performance-chart { --chart-primary: var(--ink); --chart-secondary: #624da8; }
+#gpu .hardware:hover, #gpu .hardware[aria-expanded=true], #scale .hardware:hover, #scale .hardware[aria-expanded=true], #devices .hardware:hover, #devices .hardware[aria-expanded=true] { color: var(--ink); }
 .contact-section { background: var(--acid); color: var(--ink); }
 .contact-section p { max-width: 55ch; margin-top: 20px; }
 .contact-section .contact-address { display: inline-block; margin-left: 24px; font-size: var(--type-label); text-decoration: underline; }
-header a:focus-visible, .hero a:focus-visible, .ownership a:focus-visible, #scale button:focus-visible, #devices button:focus-visible, .contact-section a:focus-visible { outline-color: var(--ink); }
+header a:focus-visible, .hero a:focus-visible, .ownership a:focus-visible, #gpu button:focus-visible, #scale button:focus-visible, #devices button:focus-visible, .contact-section a:focus-visible { outline-color: var(--ink); }
 
 .table-wrap { width: 100%; }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: var(--type-body); font-variant-numeric: tabular-nums; }
@@ -233,9 +233,9 @@ button.chart-value[data-hardware][aria-expanded=true] { text-decoration-style: s
 }
 
 /* Compact benchmark plates: strong silhouettes, closely grouped comparisons. */
-#results, #scale, #speech, #devices { padding-block: 40px; }
-:is(#results, #scale, #speech, #devices) .heading { margin-bottom: 18px; }
-:is(#results, #scale, #devices) .benefit-line { margin-bottom: 22px; }
+#gpu, #results, #scale, #speech, #devices, #models { padding-block: 44px; }
+:is(#gpu, #results, #scale, #speech, #devices, #models) .heading { margin-bottom: 18px; }
+:is(#gpu, #results, #scale, #devices, #models) .benefit-line { margin-bottom: 22px; }
 .toolbar { margin-bottom: 18px; }
 .highlight { font: 700 1.5rem/1.1 var(--display); }
 .performance-chart { display: grid; column-gap: 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -271,7 +271,7 @@ button.chart-value[data-hardware][aria-expanded=true] { text-decoration-style: s
   #scale .subtable { margin-top: 24px; }
 }
 @media (max-width: 600px) {
-  #results, #scale, #speech, #devices { padding-block: 32px; }
+  #gpu, #results, #scale, #speech, #devices, #models { padding-block: 32px; }
   .performance-chart { grid-template-columns: 1fr; }
   .toolbar { gap: 12px; }
   .chart-row { padding-block: 12px; }
@@ -279,4 +279,48 @@ button.chart-value[data-hardware][aria-expanded=true] { text-decoration-style: s
   .chart-gain { font-size: 1.875rem; }
   .chart-value { width: 112px; font-size: 1.375rem; }
   .chart-track, #speech .chart-track { height: 34px; }
+}
+
+/* GPU MoE benchmark section */
+.gpu-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
+.gpu-stat { padding: 16px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.gpu-stat-value { display: block; font: 700 2.75rem/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.gpu-stat-value small { font-size: 1.25rem; font-weight: 700; letter-spacing: 0; }
+.gpu-stat-label { display: block; margin-top: 6px; color: var(--muted); font-size: var(--type-meta); line-height: 1.45; }
+.caption-note { color: var(--muted); font-size: var(--type-meta); font-weight: 400; }
+.scroll-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.progression-table { min-width: 680px; font-size: var(--type-label); }
+.progression-table th, .progression-table td { padding: 10px 0 10px 14px; text-align: right; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.progression-table tr > :first-child { padding-left: 0; text-align: left; white-space: nowrap; }
+.progression-table tr > :nth-child(2) { text-align: left; font-weight: 600; }
+.progression-table tr > :last-child { text-align: left; color: var(--muted); font-size: var(--type-meta); }
+.progression-table tbody td { font-size: var(--type-label); white-space: nowrap; }
+.progression-table code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; padding: 2px 5px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.progression-table .row-highlight { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.progression-table .row-highlight th, .progression-table .row-highlight td { font-weight: 700; color: var(--ink); border-bottom-color: var(--ink); }
+.progression-table .row-reference { background: color-mix(in srgb, var(--paper) 22%, transparent); }
+.progression-table .row-reference th, .progression-table .row-reference td { font-weight: 600; border-bottom: 2px solid var(--ink); }
+.section-note { max-width: 72ch; margin-top: 22px; color: var(--muted); font-size: var(--type-meta); line-height: 1.55; }
+.section-note code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .74rem; color: var(--ink); background: color-mix(in srgb, var(--ink) 10%, transparent); padding: 1px 4px; border-radius: 3px; }
+#gpu .performance-chart .chart-label { font-size: var(--type-label); }
+@media (max-width: 600px) {
+  .gpu-stats { grid-template-columns: 1fr; gap: 0; margin-bottom: 22px; }
+  .gpu-stat { padding: 12px 0; }
+  .gpu-stat-value { font-size: 2.25rem; }
+}
+
+/* Supported models / architectures section */
+.honesty-note { max-width: 70ch; margin: -10px 0 28px; padding: 12px 16px; border-left: 3px solid var(--acid); background: #1e1e1c; color: var(--muted); font-size: var(--type-meta); line-height: 1.55; }
+.honesty-note code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .74rem; color: var(--paper); }
+.model-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+.model-group { border-top: 2px solid var(--rule); padding-top: 16px; }
+.model-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.model-group-head h3 { margin: 0; font: 700 1.375rem/1.15 var(--display); letter-spacing: -.01em; color: var(--violet); }
+.model-group-head span { color: var(--acid); font-size: var(--type-meta); font-weight: 700; white-space: nowrap; }
+.model-list { margin: 0; padding: 0; list-style: none; }
+.model-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 7px 0; border-bottom: 1px solid #262623; font-size: var(--type-label); line-height: 1.45; }
+.model-list strong { color: var(--paper); font-weight: 700; white-space: nowrap; }
+.model-list span { color: var(--muted); font-size: var(--type-meta); }
+@media (max-width: 720px) {
+  .model-groups { grid-template-columns: 1fr; gap: 24px; }
 }

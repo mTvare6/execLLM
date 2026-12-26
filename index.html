@@ -14,12 +14,12 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><a class="brand" href="#">exec<strong>LLM</strong></a><nav aria-label="Main navigation"><a href="#features">Features</a><a href="#results">Performance</a></nav></header>
+<header class="wrap"><a class="brand" href="#">exec<strong>LLM</strong></a><nav aria-label="Main navigation"><a href="#features">Features</a><a href="#gpu">Performance</a><a href="#models">Models</a></nav></header>
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="hero-title">
     <h1 id="hero-title">Run AI on the hardware<br>you already own.</h1>
     <p>CPUs, GPUs, NPUs and TPUs.<br>Turn your hardware into private AI infrastructure.</p>
-    <div class="hero-actions"><a class="primary" id="primary-action" href="mailto:access@execllm.tech?subject=execLLM%20access">Request access</a><a class="text-action" href="#results">See performance</a></div>
+    <div class="hero-actions"><a class="primary" id="primary-action" href="mailto:access@execllm.tech?subject=execLLM%20access">Request access</a><a class="text-action" href="#gpu">See performance</a></div>
   </section>
   <section id="features" aria-labelledby="features-title">
     <h2 id="features-title">Your hardware. Local inference.</h2>
@@ -37,6 +37,37 @@
       <div><dt>Built for your model</dt><dd>Purpose-built execution. Optimized kernels. More from the hardware you own.</dd></div>
       <div><dt>Local speech</dt><dd>Give your applications ears. Keep the conversation local.</dd></div>
     </dl>
+  </section>
+  <section data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B-GSQ-RCO-IQ2_S · matched 128-token replay · back-to-back vs warm Strata" id="gpu" aria-labelledby="gpu-title">
+    <div class="heading"><h2 id="gpu-title">35B MoE. 8 GB VRAM.</h2></div>
+    <p class="benefit-line">Qwen4-35B-A3B-GSQ-RCO-IQ2_S on an RTX 4070 Laptop GPU, matched 128-token replay back-to-back against warm Strata. All-steps mean latency dropped from 16.70 to 13.157 ms/tok (76.01 tok/s) — narrowing the gap from 3.73 ms/tok (+29.4%) to 0.17 ms/tok (1.3%) behind warm Strata (12.952–12.986 ms/tok), while best tokens beat it (12.849 vs 12.952 ms/tok).</p>
+    <div class="gpu-stats" aria-label="Key GPU benchmark metrics">
+      <div class="gpu-stat"><span class="gpu-stat-value">13.157<small> ms/tok</small></span><span class="gpu-stat-label">All-steps mean (76.01 tok/s) · warm median 13.144</span></div>
+      <div class="gpu-stat"><span class="gpu-stat-value">1.3<small>%</small></span><span class="gpu-stat-label">Gap to warm Strata · down from 29.4% (min 12.849 beats 12.952)</span></div>
+      <div class="gpu-stat"><span class="gpu-stat-value">128/128</span><span class="gpu-stat-label">Bit-identical exact mode · 0 host-tier misses</span></div>
+    </div>
+    <div class="table-wrap"><table id="gpu-summary-table"><caption>Key milestones vs warm Strata <small class="caption-note">(higher tok/s is better)</small></caption><thead><tr><th>Milestone</th><th>Throughput <small>tok/s</small></th></tr></thead><tbody>
+      <tr><th scope="row">Baseline (2236afa)<span>16.70 ms/tok mean</span></th><td>59.90</td></tr>
+      <tr><th scope="row">Kernel overhaul (45e64d7)<span>14.87 ms/tok mean</span></th><td>67.20</td></tr>
+      <tr><th scope="row">Static cache + profile (f9da3cc)<span>13.74 ms/tok mean</span></th><td>72.90</td></tr>
+      <tr><th scope="row">Segment CUDA graphs (7f6052d)<span>13.653 ms/tok mean</span></th><td>73.57</td></tr>
+      <tr><th scope="row">ILP unroll + 0 misses (fb8a4aa)<span>13.157 ms/tok mean</span></th><td>76.01</td></tr>
+      <tr><th scope="row">Warm Strata (reference)<span>12.952–12.986 ms/tok</span></th><td>77.21</td></tr>
+    </tbody></table></div>
+    <div class="table-wrap subtable scroll-table"><table class="progression-table"><caption>Verified 10-step optimization progression</caption><thead><tr><th>Commit</th><th>Change</th><th>Mean <small>ms/tok</small></th><th>Warm med. <small>ms/tok</small></th><th>Speed <small>tok/s</small></th><th>Notes</th></tr></thead><tbody>
+      <tr><td><code>2236afa</code></td><th scope="row">Starting baseline</th><td>16.70</td><td>—</td><td>59.9</td><td>exact 128/128 bit-identical (18.14 ms/tok)</td></tr>
+      <tr><td><code>45e64d7</code></td><th scope="row">Same-format kernel overhaul</th><td>14.87</td><td>14.69</td><td>67.2</td><td>exact 16.67 ms/tok (128/128)</td></tr>
+      <tr><td><code>9dfef22</code></td><th scope="row">Opt-in Q8_DENSE=1</th><td>14.52</td><td>14.34</td><td>—</td><td>quantized dense projections</td></tr>
+      <tr><td><code>c1c10ae</code></td><th scope="row">Fused stream_inject + grouped_rms</th><td>14.42</td><td>14.21</td><td>—</td><td>reduced launch &amp; memory traffic</td></tr>
+      <tr><td><code>f9da3cc</code></td><th scope="row">STATIC_CACHE=1 + --expert-profile</th><td>13.74</td><td>13.72</td><td>72.9</td><td>99.25% VRAM hit rate</td></tr>
+      <tr><td><code>7f6052d</code></td><th scope="row">Multi-op layer segment CUDA graphs</th><td>13.653</td><td>13.593</td><td>73.57</td><td>lower dispatch overhead</td></tr>
+      <tr><td><code>74a6da2</code></td><th scope="row">Coalesced Q8_SPLIT + grouped_rms_inject_pack8</th><td>13.579</td><td>13.478</td><td>74.20</td><td>vectorized pack8 path</td></tr>
+      <tr><td><code>3b53c12</code></td><th scope="row">Fused q8_split_up_mix_mean</th><td>13.558</td><td>13.460</td><td>—</td><td>min 12.894 ms/tok</td></tr>
+      <tr><td><code>bdb4710</code></td><th scope="row">Fused q8_split_down_inj</th><td>13.302</td><td>13.167</td><td>—</td><td>min 12.749 ms/tok (78.44 tok/s)</td></tr>
+      <tr class="row-highlight"><td><code>fb8a4aa</code></td><th scope="row">ILP unroll + zero host-tier misses</th><td>13.157</td><td>13.144</td><td>76.01</td><td>min 12.849 (77.83 tok/s) · 0 misses · 128/128 exact</td></tr>
+      <tr class="row-reference"><td>—</td><th scope="row">Warm Strata (back-to-back)</th><td>12.952–12.986</td><td>—</td><td>77.00–77.21</td><td>same machine, same 128-token prompt</td></tr>
+    </tbody></table></div>
+    <p class="section-note">All optimizations are 100% generic CUDA with no model-specific hardcoding. Their fusion patterns (<code>InPlaceModifyReduce</code>, <code>SharedInputProjections</code>, <code>FusedEpilogueReduce</code>, <code>SegmentCapture</code>) and GPU tuning axes are lifted into <code>inferneon-uop::schedule</code> (<code>a44c02d</code>). On all-steps mean, execLLM trails warm Strata by 0.17 ms/tok (~1.3%); best single tokens already beat it.</p>
   </section>
   <section data-hardware="AMD Ryzen 9 8945HS · 4 CPU threads · Linux" id="results" aria-labelledby="results-title">
     <div class="heading"><h2 id="results-title">Get more from your CPU.</h2></div>
@@ -67,6 +98,67 @@
       <tr><th>LFM3-1.7B</th><td>1.73</td><td data-hardware="Raspberry Pi Compute Module 4 · 8 GB RAM · 4 Cortex-A72 cores · bare metal"></td></tr>
       <tr><th>Gemma 3n E4B</th><td>0.61</td><td data-hardware="Raspberry Pi Compute Module 4 · 8 GB RAM · NVMe storage · bare metal"></td></tr>
     </tbody></table></div>
+  </section>
+  <section id="models" aria-labelledby="models-title">
+    <div class="heading"><h2 id="models-title">One generic engine. Every architecture.</h2></div>
+    <p class="benefit-line">83 verified Hugging Face config fixtures across dense transformers, MoE, hybrid SSM / Mamba / linear attention, speech, vision-language, and robotics. Adding an architecture means importing its graph — not maintaining a separate model fork.</p>
+    <p class="honesty-note">Fixture status means config/architecture import is verified in <code>inferneon-import</code>. Published tok/s numbers appear only in the benchmark sections above for models measured end-to-end on target hardware.</p>
+    <div class="model-groups">
+      <div class="model-group">
+        <div class="model-group-head"><h3>Dense Transformers</h3><span>41 fixtures</span></div>
+        <ul class="model-list">
+          <li><strong>Llama</strong> <span>3.1 8B · 3.2 1B</span></li>
+          <li><strong>Qwen</strong> <span>Qwen2.5 0.5B · Qwen3 0.6B</span></li>
+          <li><strong>Gemma</strong> <span>Gemma 2 2B/9B/27B · Gemma 3 1B/4B</span></li>
+          <li><strong>Mistral</strong> <span>7B v0.3 · Ministral 8B · Devstral · Magistral · Small 3.1 24B</span></li>
+          <li><strong>OLMo</strong> <span>OLMo 2 1B/7B/32B · OLMo 3 7B/32B</span></li>
+          <li><strong>Cohere</strong> <span>Command R · Command R+ · Command A</span></li>
+          <li><strong>Phi</strong> <span>Phi-1.5 · Phi-2 · Phi-4 mini</span></li>
+          <li><strong>StarCoder2</strong> <span>3B · 7B · 15B</span></li>
+          <li><strong>Pythia</strong> <span>160M · 1B · 6.9B</span></li>
+          <li><strong>EXAONE 4.0</strong> <span>1.2B · 32B</span></li>
+          <li><strong>More</strong> <span>Granite 3.3 2B · ERNIE 4.5 0.3B · HunYuan 7B · Arcee AFM 4.5B · Seed-OSS 36B · SmolLM3 3B · dots.llm1</span></li>
+        </ul>
+      </div>
+      <div class="model-group">
+        <div class="model-group-head"><h3>Mixture-of-Experts &amp; MLA</h3><span>17 fixtures</span></div>
+        <ul class="model-list">
+          <li><strong>Qwen MoE</strong> <span>Qwen4 35B-A3B · Qwen3 30B-A3B · Qwen3-Next 80B-A3B · Ornith 1.5 35B-A3B</span></li>
+          <li><strong>DeepSeek</strong> <span>V2-Lite · Moonlight 16B-A3B (V3)</span></li>
+          <li><strong>Moonshot</strong> <span>Kimi K2</span></li>
+          <li><strong>Mixtral</strong> <span>8×7B Instruct</span></li>
+          <li><strong>OLMoE</strong> <span>1B-7B Instruct</span></li>
+          <li><strong>GLM-4.5</strong> <span>GLM-4.5 · GLM-4.5 Air</span></li>
+          <li><strong>MiniMax</strong> <span>M2</span></li>
+          <li><strong>GPT-OSS</strong> <span>20B</span></li>
+          <li><strong>More</strong> <span>ERNIE 4.5 21B-A3B · HunYuan A13B · LFM2 8B-A1B · Granite 4.0 H Tiny</span></li>
+        </ul>
+      </div>
+      <div class="model-group">
+        <div class="model-group-head"><h3>Hybrid SSM, Mamba &amp; Linear Attention</h3><span>20 fixtures</span></div>
+        <ul class="model-list">
+          <li><strong>Nemotron-H</strong> <span>4B · 8B · Nano 9B v2 · Nemotron 3 Nano 30B-A3B</span></li>
+          <li><strong>Mamba</strong> <span>Mamba 130M/1.4B · Mamba2 130M</span></li>
+          <li><strong>Jamba</strong> <span>Reasoning 3B</span></li>
+          <li><strong>Bamba</strong> <span>9B v2</span></li>
+          <li><strong>Zamba2</strong> <span>1.2B Instruct</span></li>
+          <li><strong>Falcon-H1</strong> <span>1.5B Instruct</span></li>
+          <li><strong>RWKV-7</strong> <span>Goose World3 1.5B</span></li>
+          <li><strong>Kimi Linear</strong> <span>48B-A3B Instruct</span></li>
+          <li><strong>LFM</strong> <span>LFM2 1.2B/2.6B · LFM3 1.7B</span></li>
+          <li><strong>Qwen3.5 &amp; Looped</strong> <span>Qwen3.5 0.8B/2B · Attis base · Inkling 2 Mini</span></li>
+        </ul>
+      </div>
+      <div class="model-group">
+        <div class="model-group-head"><h3>Speech, Vision-Language &amp; Robotics</h3><span>5 fixtures</span></div>
+        <ul class="model-list">
+          <li><strong>Whisper</strong> <span>whisper-tiny (benchmarked above)</span></li>
+          <li><strong>Cohere Transcribe</strong> <span>2.0 Nano (ASR v2)</span></li>
+          <li><strong>SmolVLM</strong> <span>256M Instruct · VLM2 500M Video</span></li>
+          <li><strong>SmolVLA</strong> <span>LeRobot SmolVLA base</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
   <section class="contact-section" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">Put your hardware to work.</h2>

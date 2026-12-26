@@ -153,6 +153,10 @@ function showScale(name) {
 }
 document.querySelectorAll('[data-scale]').forEach(button => button.addEventListener('click', () => showScale(button.dataset.scale)));
 showScale('llama');
+const gpuSummaryTable = document.querySelector('#gpu-summary-table');
+if (gpuSummaryTable) {
+  drawChart(gpuSummaryTable, [{ column: 1, label: 'Throughput' }], 'tok/s', 'higher');
+}
 const speechTables = document.querySelectorAll('#speech table');
 drawChart(speechTables[0], [{ column: 1, label: 'execLLM' }, { column: 2, label: 'Baseline' }], 's', 'lower', 3);
 drawChart(document.querySelector('#devices table'), [{ column: 1, label: 'Generation' }], 'tok/s', 'higher');
