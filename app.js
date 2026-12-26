@@ -127,7 +127,6 @@ function showMetric(metric) {
 document.querySelectorAll('[data-metric]').forEach(button => button.addEventListener('click', () => showMetric(button.dataset.metric)));
 showMetric('prefill');
 drawChart(document.querySelector('#gpu-comparison'), [{ column: 1, label: 'Replay throughput' }], 'tok/s', 'higher');
-drawChart(document.querySelector('#gpu-history'), [{ column: 1, label: 'Replay throughput' }], 'tok/s', 'higher');
 
 const largeTables = document.querySelectorAll('[aria-labelledby="large-title"] table');
 const scalingModels = {
