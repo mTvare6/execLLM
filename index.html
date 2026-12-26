@@ -3,81 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#d5ff00">
+  <meta name="theme-color" content="#101111">
   <meta name="description" content="Private AI on the hardware you own. Run language and speech models locally, connect your apps, and scale across machines. Request access.">
   <title>execLLM — Local AI on the hardware you already own</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="edge.css">
   <script src="app.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="fx.js" defer></script>
   <script src="model-scene.js" type="module"></script>
+  <script src="hero-devices.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><a class="brand" href="#">exec<strong>LLM</strong></a><nav aria-label="Main navigation"><a href="#features">Features</a><a href="#gpu">Performance</a><a href="#models">Models</a></nav></header>
+<header class="wrap"><a class="brand" href="#">exec<strong>LLM</strong></a><nav aria-label="Main navigation"><a class="nav-wide" href="#features">Features</a><a href="#gpu">Performance</a><a class="nav-wide" href="#models">Models</a><a href="evidence.html">Evidence</a><a class="nav-wide" href="engineering.html">Engineering log</a><a class="nav-cta" href="#contact">Request access</a></nav></header>
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title">Run AI on the hardware<br>you already own.</h1>
-    <p>CPUs, GPUs, NPUs and TPUs.<br>Turn your hardware into private AI infrastructure.</p>
-    <div class="hero-actions"><a class="primary" id="primary-action" href="mailto:access@execllm.tech?subject=execLLM%20access">Request access</a><a class="text-action" href="#gpu">See performance</a></div>
+    <div class="hero-copy">
+      <h1 id="hero-title">Run AI on <span>your hardware.</span></h1>
+      <p class="hero-lead">Run language and speech models privately on the machines you already own.</p>
+    <div class="hero-actions"><a class="primary" id="primary-action" href="mailto:access@execllm.tech?subject=execLLM%20access">Request access</a><a class="text-action" href="evidence.html">See the evidence</a></div>
+    </div>
+    <figure class="hero-visual" aria-hidden="true"></figure>
+  </section>
+  <section class="benchmark-strip" aria-labelledby="proof-title">
+    <div class="proof" aria-label="Measured results by hardware">
+      <h2 class="proof-title" id="proof-title">Measured on real hardware</h2>
+      <div class="proof-tabs" role="tablist" aria-label="Hardware"><button type="button" role="tab" id="proof-tab-gpu" aria-controls="proof-gpu" aria-selected="true" tabindex="0">8 GB laptop GPU</button><button type="button" role="tab" id="proof-tab-cpu" aria-controls="proof-cpu" aria-selected="false" tabindex="-1">Laptop CPU</button><button type="button" role="tab" id="proof-tab-pc" aria-controls="proof-pc" aria-selected="false" tabindex="-1">2017 office PC</button><button type="button" role="tab" id="proof-tab-pi" aria-controls="proof-pi" aria-selected="false" tabindex="-1">Raspberry Pi CM4</button><button type="button" role="tab" id="proof-tab-uno" aria-controls="proof-uno" aria-selected="false" tabindex="-1">Arduino Uno Q</button><button type="button" role="tab" id="proof-tab-multi" aria-controls="proof-multi" aria-selected="false" tabindex="-1">Four desktop PCs</button></div>
+      <div class="proof-panel" role="tabpanel" id="proof-gpu" aria-labelledby="proof-tab-gpu"><p class="proof-value">76.01<small>tok/s</small></p><p class="proof-text">Qwen4 35B MoE on an RTX 4070 Laptop GPU. 128-token replay.</p><a class="proof-link" href="#gpu">See the GPU results</a></div><div class="proof-panel" role="tabpanel" id="proof-cpu" aria-labelledby="proof-tab-cpu" hidden><p class="proof-value">2.37×<small></small></p><p class="proof-text">faster prompt processing than llama.cpp. Gemma 3 1B, Ryzen 9, 4 threads.</p><a class="proof-link" href="evidence.html#C40">Claim C40</a></div><div class="proof-panel" role="tabpanel" id="proof-pc" aria-labelledby="proof-tab-pc" hidden><p class="proof-value">0.344<small>s/token</small></p><p class="proof-text">Attis 27B on a 2-core i3, booted with no operating system.</p><a class="proof-link" href="evidence.html#C20">Claim C20</a></div><div class="proof-panel" role="tabpanel" id="proof-pi" aria-labelledby="proof-tab-pi" hidden><p class="proof-value">2.78<small>tok/s</small></p><p class="proof-text">Gemma 3 1B on a Pi compute module, bare metal.</p><a class="proof-link" href="evidence.html#C14">Claim C14</a></div><div class="proof-panel" role="tabpanel" id="proof-uno" aria-labelledby="proof-tab-uno" hidden><p class="proof-value">2.45×<small></small></p><p class="proof-text">faster speech-to-text than whisper.cpp at the same precision.</p><a class="proof-link" href="evidence.html#C33">Claim C33</a></div><div class="proof-panel" role="tabpanel" id="proof-multi" aria-labelledby="proof-tab-multi" hidden><p class="proof-value">1.50×<small></small></p><p class="proof-text">Qwen3-32B split across four PCs, against two.</p><a class="proof-link" href="evidence.html#C45">Claim C45</a></div>
+    </div>
+  </section>
+  <section data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B-GSQ-RCO-IQ2_S · matched 128-token replay · warm page cache" id="gpu" aria-labelledby="gpu-title">
+    <div class="heading"><h2 id="gpu-title">35B MoE on 8 GB VRAM.</h2></div>
+    <p class="benefit-line">Qwen4-35B-A3B on an RTX 4070 Laptop GPU. Every engine on the same laptop, using a matched 128-token replay with speculative drafting disabled.</p>
+    <div class="versus" aria-label="Decode speed by engine, Qwen4-35B-A3B on an RTX 4070 Laptop GPU">
+      <div class="vs-row vs-ours"><span class="vs-name">execLLM</span><span class="vs-track"><i style="--w:.984"></i></span><span class="vs-val">76.01<small> tok/s</small></span><span class="vs-note">13.157 ms/token, mean of all 128 tokens</span></div>
+      <div class="vs-row vs-strata"><span class="vs-name">Strata</span><span class="vs-track"><i style="--w:1"></i></span><span class="vs-val">75.9–77.2<small> tok/s</small></span><span class="vs-note">12.95–13.17 ms/token, engine run directly, warm</span></div>
+      <div class="vs-row vs-magnitude"><span class="vs-name">Magnitude</span><span class="vs-track"><i style="--w:.293"></i></span><span class="vs-val">14.3–22.6<small> tok/s</small></span><span class="vs-note">44–70 ms/token through its app's API, drafter off</span></div>
+      <div class="vs-row vs-llama"><span class="vs-name">llama.cpp</span><span class="vs-track vs-dnf"><b>DOES NOT LOAD</b></span><span class="vs-val">—</span><span class="vs-note">unknown pre-tokenizer 'qwen4' (builds 11143, fae9ac5)</span></div>
+    </div>
+    <div class="gpu-stats" aria-label="Key GPU benchmark metrics">
+      <div class="gpu-stat"><span class="gpu-stat-value">13.157<small> ms/tok</small></span><span class="gpu-stat-label">execLLM, mean over all 128 tokens (76.01 tok/s)</span></div>
+      <div class="gpu-stat"><span class="gpu-stat-value">12.95–13.17<small> ms/tok</small></span><span class="gpu-stat-label">Strata's warm runs on the same laptop</span></div>
+      <div class="gpu-stat"><span class="gpu-stat-value">128/128</span><span class="gpu-stat-label">Bit-identical tokens in exact mode</span></div>
+    </div>
+    <figure class="runs" aria-labelledby="runs-title">
+      <figcaption id="runs-title">Mean ms per token, every warm run <small>(lower is faster)</small></figcaption>
+      <div class="runs-plot" role="list">
+        <span class="run strata" role="listitem" style="--v:12.952" data-label="Strata, warm" data-value="12.952"><b>12.952</b></span>
+        <span class="run strata" role="listitem" style="--v:12.986" data-label="Strata, warm" data-value="12.986"><b>12.986</b></span>
+        <span class="run strata" role="listitem" style="--v:13.149" data-label="Strata, warm" data-value="13.149"><b>13.149</b></span>
+        <span class="run ours" role="listitem" style="--v:13.157" data-label="execLLM" data-value="13.157"><b>13.157</b></span>
+        <span class="run strata" role="listitem" style="--v:13.166" data-label="Strata, warm" data-value="13.166"><b>13.166</b></span>
+      </div>
+      <div class="runs-axis" aria-hidden="true"><span>12.90</span><span>13.00</span><span>13.10</span><span>13.20</span></div>
+      <div class="runs-legend"><span class="ours">execLLM</span><span class="strata">Strata</span></div>
+    </figure>
+    <a class="next-card" href="engineering.html"><span>Fourteen measured builds, from 16.70 to 13.157 ms per token.</span><b>Read the engineering log</b></a>
   </section>
   <section id="features" aria-labelledby="features-title">
-    <h2 id="features-title">Your hardware. Local inference.</h2>
-    <p class="feature-summary">Run language and speech models locally. Connect your apps through a streaming API.</p>
+    <h2 id="features-title">Point your apps at your own machines.</h2>
+    <p class="feature-summary">execLLM serves models from the computers you already have: a gaming laptop, an old office PC, a Raspberry Pi. Your apps call it the way they call a cloud API.</p>
     <div class="model-stage" hidden>
       <div class="model-language model-prompt" aria-hidden="true"><span class="model-language-label">Prompt</span><div class="model-tokens"><span>Explain</span><span>the</span><span>benefits</span><span>of</span><span>running</span><span>a</span><span>language</span><span>model</span><span>locally.</span></div></div>
       <canvas id="model-scene" role="slider" tabindex="0" aria-label="Spread model layers across machines" aria-description="Illustration of prompt tokens passing through language-model layers to produce a local response. Drag horizontally, or use the arrow keys, to spread or combine the layers." aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Model layers spread across four machines"></canvas>
       <div class="model-language model-response" aria-hidden="true"><span class="model-language-label">Response</span><div class="model-tokens"><span>Your</span><span>prompts</span><span>stay</span><span>on</span><span>your</span><span>machines.</span><span>Run</span><span>language</span><span>models</span><span>on</span><span>hardware</span><span>you</span><span>already</span><span>own,</span><span>without</span><span>sending</span><span>data</span><span>to</span><span>a</span><span>cloud</span><span>service.</span><span>Connect</span><span>your</span><span>apps</span><span>through</span><span>a</span><span>familiar</span><span>API,</span><span>and</span><span>distribute</span><span>larger</span><span>models</span><span>across</span><span>multiple</span><span>machines.</span></div></div>
     </div>
     <dl class="feature-index">
-      <div><dt>OpenAI-style API</dt><dd>Your apps. Your AI. A familiar API, served from your own infrastructure.</dd></div>
-      <div><dt>Bare-metal boot</dt><dd>Turn a machine into an AI appliance. Boot straight into inference.</dd></div>
-      <div><dt>Distributed models</dt><dd>Think beyond one machine. Pool your hardware for bigger models and more requests.</dd></div>
-      <div><dt>Hardware-aware execution</dt><dd>Purpose-built kernels. Local execution. Put your available compute to work.</dd></div>
-      <div><dt>Built for your model</dt><dd>Purpose-built execution. Optimized kernels. More from the hardware you own.</dd></div>
-      <div><dt>Local speech</dt><dd>Give your applications ears. Keep the conversation local.</dd></div>
+      <div class="spot"><dt>OpenAI-style API</dt><dd>Stream responses to your apps from your own infrastructure.</dd></div>
+      <div class="spot"><dt>Bare-metal boot</dt><dd>A PC or Raspberry Pi can boot straight into the model server, with no operating system underneath.</dd></div>
+      <div class="spot"><dt>Distributed models</dt><dd>A model too big for one PC runs across several. Qwen3-32B runs across four desktop PCs.</dd></div>
+      <div class="spot"><dt>Hardware-aware execution</dt><dd>Kernels are tuned on your machine when it first starts, instead of shipping settings tuned for ours.</dd></div>
+      <div class="spot"><dt>Model import</dt><dd>New models come in from their Hugging Face config. 83 architectures import today.</dd></div>
+      <div class="spot"><dt>Local speech</dt><dd>Whisper runs on an Arduino Uno Q, 2.45× faster than whisper.cpp at the same precision.</dd></div>
     </dl>
   </section>
-  <section data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B-GSQ-RCO-IQ2_S · matched 128-token replay · back-to-back vs warm Strata" id="gpu" aria-labelledby="gpu-title">
-    <div class="heading"><h2 id="gpu-title">35B MoE. 8 GB VRAM.</h2></div>
-    <p class="benefit-line">Qwen4-35B-A3B-GSQ-RCO-IQ2_S on an RTX 4070 Laptop GPU, matched 128-token replay back-to-back against warm Strata. All-steps mean latency dropped from 16.70 to 13.157 ms/tok (76.01 tok/s) — narrowing the gap from 3.73 ms/tok (+29.4%) to 0.17 ms/tok (1.3%) behind warm Strata (12.952–12.986 ms/tok), while best tokens beat it (12.849 vs 12.952 ms/tok).</p>
-    <div class="gpu-stats" aria-label="Key GPU benchmark metrics">
-      <div class="gpu-stat"><span class="gpu-stat-value">13.157<small> ms/tok</small></span><span class="gpu-stat-label">All-steps mean (76.01 tok/s) · warm median 13.144</span></div>
-      <div class="gpu-stat"><span class="gpu-stat-value">1.3<small>%</small></span><span class="gpu-stat-label">Gap to warm Strata · down from 29.4% (min 12.849 beats 12.952)</span></div>
-      <div class="gpu-stat"><span class="gpu-stat-value">128/128</span><span class="gpu-stat-label">Bit-identical exact mode · 0 host-tier misses</span></div>
-    </div>
-    <div class="table-wrap"><table id="gpu-summary-table"><caption>Key milestones vs warm Strata <small class="caption-note">(higher tok/s is better)</small></caption><thead><tr><th>Milestone</th><th>Throughput <small>tok/s</small></th></tr></thead><tbody>
-      <tr><th scope="row">Baseline (2236afa)<span>16.70 ms/tok mean</span></th><td>59.90</td></tr>
-      <tr><th scope="row">Kernel overhaul (45e64d7)<span>14.87 ms/tok mean</span></th><td>67.20</td></tr>
-      <tr><th scope="row">Static cache + profile (f9da3cc)<span>13.74 ms/tok mean</span></th><td>72.90</td></tr>
-      <tr><th scope="row">Segment CUDA graphs (7f6052d)<span>13.653 ms/tok mean</span></th><td>73.57</td></tr>
-      <tr><th scope="row">ILP unroll + 0 misses (fb8a4aa)<span>13.157 ms/tok mean</span></th><td>76.01</td></tr>
-      <tr><th scope="row">Warm Strata (reference)<span>12.952–12.986 ms/tok</span></th><td>77.21</td></tr>
-    </tbody></table></div>
-    <div class="table-wrap subtable scroll-table"><table class="progression-table"><caption>Verified 10-step optimization progression</caption><thead><tr><th>Commit</th><th>Change</th><th>Mean <small>ms/tok</small></th><th>Warm med. <small>ms/tok</small></th><th>Speed <small>tok/s</small></th><th>Notes</th></tr></thead><tbody>
-      <tr><td><code>2236afa</code></td><th scope="row">Starting baseline</th><td>16.70</td><td>—</td><td>59.9</td><td>exact 128/128 bit-identical (18.14 ms/tok)</td></tr>
-      <tr><td><code>45e64d7</code></td><th scope="row">Same-format kernel overhaul</th><td>14.87</td><td>14.69</td><td>67.2</td><td>exact 16.67 ms/tok (128/128)</td></tr>
-      <tr><td><code>9dfef22</code></td><th scope="row">Opt-in Q8_DENSE=1</th><td>14.52</td><td>14.34</td><td>—</td><td>quantized dense projections</td></tr>
-      <tr><td><code>c1c10ae</code></td><th scope="row">Fused stream_inject + grouped_rms</th><td>14.42</td><td>14.21</td><td>—</td><td>reduced launch &amp; memory traffic</td></tr>
-      <tr><td><code>f9da3cc</code></td><th scope="row">STATIC_CACHE=1 + --expert-profile</th><td>13.74</td><td>13.72</td><td>72.9</td><td>99.25% VRAM hit rate</td></tr>
-      <tr><td><code>7f6052d</code></td><th scope="row">Multi-op layer segment CUDA graphs</th><td>13.653</td><td>13.593</td><td>73.57</td><td>lower dispatch overhead</td></tr>
-      <tr><td><code>74a6da2</code></td><th scope="row">Coalesced Q8_SPLIT + grouped_rms_inject_pack8</th><td>13.579</td><td>13.478</td><td>74.20</td><td>vectorized pack8 path</td></tr>
-      <tr><td><code>3b53c12</code></td><th scope="row">Fused q8_split_up_mix_mean</th><td>13.558</td><td>13.460</td><td>—</td><td>min 12.894 ms/tok</td></tr>
-      <tr><td><code>bdb4710</code></td><th scope="row">Fused q8_split_down_inj</th><td>13.302</td><td>13.167</td><td>—</td><td>min 12.749 ms/tok (78.44 tok/s)</td></tr>
-      <tr class="row-highlight"><td><code>fb8a4aa</code></td><th scope="row">ILP unroll + zero host-tier misses</th><td>13.157</td><td>13.144</td><td>76.01</td><td>min 12.849 (77.83 tok/s) · 0 misses · 128/128 exact</td></tr>
-      <tr class="row-reference"><td>—</td><th scope="row">Warm Strata (back-to-back)</th><td>12.952–12.986</td><td>—</td><td>77.00–77.21</td><td>same machine, same 128-token prompt</td></tr>
-    </tbody></table></div>
-    <p class="section-note">All optimizations are 100% generic CUDA with no model-specific hardcoding. Their fusion patterns (<code>InPlaceModifyReduce</code>, <code>SharedInputProjections</code>, <code>FusedEpilogueReduce</code>, <code>SegmentCapture</code>) and GPU tuning axes are lifted into <code>inferneon-uop::schedule</code> (<code>a44c02d</code>). On all-steps mean, execLLM trails warm Strata by 0.17 ms/tok (~1.3%); best single tokens already beat it.</p>
-  </section>
   <section data-hardware="AMD Ryzen 9 8945HS · 4 CPU threads · Linux" id="results" aria-labelledby="results-title">
-    <div class="heading"><h2 id="results-title">Get more from your CPU.</h2></div>
+    <div class="heading"><h2 id="results-title">CPU inference</h2></div>
     <p class="benefit-line">Gemma 3 1B, compared with llama.cpp. Up to 2.37× faster prompt processing.</p>
     <div class="toolbar"><div class="switch" role="group" aria-label="Performance metric"><button type="button" aria-pressed="true" data-metric="prefill">Prompt processing</button><button type="button" aria-pressed="false" data-metric="decode">Generation</button></div><span class="highlight" id="peak">Up to 2.37× faster</span></div>
     <div class="table-wrap"><table><caption class="sr-only">Gemma 3 1B performance against llama.cpp</caption><thead><tr><th>Gemma 3 1B</th><th>execLLM <small>tok/s</small></th><th>llama.cpp <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody id="comparisons"></tbody></table></div>
     <noscript><p>Prompt processing: 760.20 vs 320.54 tok/s. 2.37× faster.</p></noscript>
   </section>
   <section data-hardware="Intel Core i7-13700 workstations · 31 GiB RAM per node · 8 performance-core workers per node · Linux" id="scale" aria-labelledby="large-title">
-    <div class="heading"><h2 id="large-title">Bigger models. More machines.</h2></div>
+    <div class="heading"><h2 id="large-title">Distributed inference</h2></div>
     <p class="benefit-line" id="scale-summary">Llama 2 70B across CPU workstations. A 68 GiB model payload, with 31 GiB RAM per machine.</p>
     <div class="scale-models switch" role="group" aria-label="Distributed model"><button type="button" data-scale="llama" aria-pressed="true">Llama 2 70B</button><button type="button" data-scale="qwen" aria-pressed="false">Qwen3 32B</button></div>
     <div class="table-wrap"><table><caption>Generation</caption><thead><tr><th>Nodes</th><th>Decode <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody><tr><th>4</th><td>0.289</td><td>1.00</td></tr><tr><th>8</th><td>0.409</td><td>1.42</td></tr></tbody></table></div>
@@ -88,8 +99,8 @@
     <div class="table-wrap"><table><caption>Whisper tiny</caption><thead><tr><th>Compared with</th><th>execLLM <small>s</small></th><th>Baseline <small>s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody><tr><th>whisper.cpp FP32</th><td>2.10</td><td>5.17</td><td>2.45</td></tr><tr><th>whisper.cpp Q8</th><td>2.10</td><td>2.61</td><td>1.24</td></tr><tr><th>ONNX Runtime</th><td>2.25</td><td>3.37</td><td>1.50</td></tr></tbody></table></div>
   </section>
   <section id="devices" aria-labelledby="devices-title">
-    <div class="heading"><h2 id="devices-title">Old hardware. Working inference.</h2></div>
-    <p class="benefit-line">Real models running on CPUs. See the hardware behind each result.</p>
+    <div class="heading"><h2 id="devices-title">Inference on older hardware</h2></div>
+    <p class="benefit-line">CPU-only generation on a 2017 office PC and compact boards.</p>
     <div class="table-wrap"><table><caption class="sr-only">On-device generation speeds</caption><thead><tr><th>Model</th><th>Generation <small>tok/s</small></th><th class="hardware-column"><span class="sr-only">Hardware details</span></th></tr></thead><tbody>
       <tr><th>LFM3-1.7B</th><td>9.01</td><td data-hardware="Lenovo ThinkCentre M710q · Intel Core i3-7100T · bare metal"></td></tr>
       <tr><th>Attis 27B</th><td>2.91</td><td data-hardware="Lenovo ThinkCentre M710q · Intel Core i3-7100T · dual-channel RAM · bare metal"></td></tr>
@@ -100,8 +111,8 @@
     </tbody></table></div>
   </section>
   <section id="models" aria-labelledby="models-title">
-    <div class="heading"><h2 id="models-title">One generic engine. Every architecture.</h2></div>
-    <p class="benefit-line">83 verified Hugging Face config fixtures across dense transformers, MoE, hybrid SSM / Mamba / linear attention, speech, vision-language, and robotics. Adding an architecture means importing its graph — not maintaining a separate model fork.</p>
+    <div class="heading"><h2 id="models-title">One engine across model families.</h2></div>
+    <p class="benefit-line">83 verified Hugging Face config fixtures across dense transformers, MoE, hybrid SSM / Mamba / linear attention, speech, vision-language, and robotics. The engine imports architectures as graphs.</p>
     <p class="honesty-note">Fixture status means config/architecture import is verified in <code>inferneon-import</code>. Published tok/s numbers appear only in the benchmark sections above for models measured end-to-end on target hardware.</p>
     <div class="model-groups">
       <div class="model-group">
@@ -160,8 +171,19 @@
       </div>
     </div>
   </section>
+  <section class="evidence-band" id="evidence" aria-labelledby="evidence-title">
+    <div class="heading"><h2 id="evidence-title">Every number has a record.</h2></div>
+    <p class="benefit-line">49 claims from measured runs on Raspberry Pis, an old office PC, an Arduino, desktop PCs and laptops. Each one states its limits and its sources.</p>
+    <div class="evidence-links">
+      <a class="spot" href="evidence.html?place=Measured+on+the+CM4"><b>11</b><span>Raspberry Pi CM4</span></a>
+      <a class="spot" href="evidence.html?place=Measured+on+the+ThinkCentre"><b>9</b><span>2017 office PC</span></a>
+      <a class="spot" href="evidence.html?place=Measured+on+the+Uno+Q"><b>9</b><span>Arduino Uno Q</span></a>
+      <a class="spot" href="evidence.html?place=Measured+off-board"><b>14</b><span>Laptop</span></a>
+    </div>
+    <a class="primary" href="evidence.html">Browse the evidence</a>
+  </section>
   <section class="contact-section" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Put your hardware to work.</h2>
+    <h2 id="contact-title">Run it on your hardware.</h2>
     <p>Tell us your hardware, the model you want to run, and what you’re building.</p>
     <a class="primary" href="mailto:access@execllm.tech?subject=execLLM%20access&body=Hardware%20%28compute%20and%20memory%29%3A%0A%0AModel%3A%0A%0AWhat%20I%27m%20building%3A%0A">Request access</a>
     <a class="contact-address" href="mailto:access@execllm.tech">access@execllm.tech</a>
