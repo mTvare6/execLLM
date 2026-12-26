@@ -102,6 +102,7 @@ if (renderer) {
   const clamp = value => Math.max(0, Math.min(1, value));
   const layerX = (layer, amount) => (layer - 15.5) * (.125 + amount * .015) + (Math.floor(layer / 8) - 1.5) * amount * .91;
   function updateValue() {
+    if (target < .95) stage.classList.add('has-interacted');
     canvas.setAttribute('aria-valuenow', String(Math.round(target * 100)));
     canvas.setAttribute('aria-valuetext', target < .15 ? 'Model layers combined' : target > .8 ? 'Model layers spread across four machines' : 'Model layers partially spread across four machines');
   }
