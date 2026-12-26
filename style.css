@@ -310,9 +310,10 @@ header.wrap { border-bottom: 1px solid #d1c5b1; }
 main > section { position: relative; isolation: isolate; }
 main > section::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('assets/stone-brick.svg') repeat; background-size: 384px; opacity: .72; mask-image: linear-gradient(to right, #000, transparent 20%, transparent 80%, #000); }
 #features::before, #speech::before { background-image: url('assets/stone-key.svg'); opacity: .48; }
-#scale::before, .contact-section::before { background-image: url('assets/stone-mosaic.svg'); opacity: .6; }
+#scale::before, .contact-section::before { background-image: url('assets/carthage-mosaic.jpg'); background-size: 720px auto; background-position: center; opacity: .22; }
 a:focus-visible, button:focus-visible, #model-scene:focus-visible { outline-color: #275e83; }
 @media (max-width: 600px) {
   main > section::before { opacity: .28; mask-image: linear-gradient(to right, #000, transparent 16%, transparent 84%, #000); }
-  #features::before, #speech::before, #scale::before, .contact-section::before { opacity: .18; }
+  #features::before, #speech::before { opacity: .18; }
+  #scale::before, .contact-section::before { opacity: .12; }
 }
