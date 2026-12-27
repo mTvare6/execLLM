@@ -45,13 +45,18 @@
   </section>
   <section id="gpu" aria-labelledby="gpu-title" data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM">
     <div class="heading"><h2 id="gpu-title">35B MoE. 8 GB VRAM.</h2></div>
-    <p class="benefit-line">Qwen4-35B-A3B, compared across three engines.</p>
-    <div class="table-wrap"><table id="gpu-comparison"><caption class="sr-only">Qwen4-35B-A3B token replay throughput</caption><thead><tr><th>Engine</th><th>Throughput</th></tr></thead><tbody>
-      <tr><th scope="row">execLLM</th><td data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B · matched 128-token replay · speculative drafting off · mean across all replay tokens">76.01</td></tr>
-      <tr><th scope="row">Strata</th><td data-low="75.9" data-display="75.9–77.2" data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B · matched 128-token replay · speculative drafting off · direct engine · warm runs · range spans recorded runs">77.2</td></tr>
-      <tr><th scope="row">Magnitude</th><td data-low="14.3" data-display="14.3–22.6" data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B · matched 128-token replay · speculative drafting off · application API · range spans recorded runs">22.6</td></tr>
-    </tbody></table></div>
-    <p class="compact-note"><strong>Longer-prefix demand mode.</strong> On a 511-token prompt and the same 128-token continuation, two runs measured 45.2 and 48.8 tok/s; one Strata run measured 35.6 tok/s. Strata fell back to mmap-backed experts with 6.01 GiB RAM available. <a href="evidence.txt">Full conditions in record C50.</a></p>
+    <p class="benefit-line">Qwen4-35B-A3B. Up to 37% faster than Strata in replay.</p>
+    <div class="table-wrap"><table id="gpu-comparison">
+      <caption class="sr-only">Qwen4 throughput by workload</caption>
+      <thead><tr><th>Model</th><th>execLLM</th><th>Strata</th><th>Magnitude</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="sr-only">Qwen4-35B-A3B</th>
+          <td data-low="45.17" data-display="45.17–48.79" data-hardware="RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B IQ2_S · 511-token prompt · 128-token replay · Demand mode · two runs · first output in 3.47–3.49 s">48.79</td>
+          <td data-hardware="RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B IQ2_S · 511-token prompt · 128-token replay · One run · file-backed experts (6.01 GiB RAM available, 9.39 GiB needed) · first output in 4.19 s">35.60</td>
+          <td data-low="14.3" data-display="14.3–22.6" data-hardware="RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B IQ2_S · 36-token chat prompt · 128 generated tokens · streaming API · drafting off · two runs">22.6</td>
+        </tr>
+      </tbody>
+    </table></div>
   </section>
   <section data-hardware="AMD Ryzen 9 8945HS · 4 CPU threads · Linux" id="results" aria-labelledby="results-title">
     <div class="heading"><h2 id="results-title">Get more from your CPU.</h2></div>

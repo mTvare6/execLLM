@@ -133,7 +133,7 @@ main > .hero { padding-block: 64px 72px; border: 0; background: var(--acid); col
 .performance-chart figcaption { margin-bottom: 18px; font-size: var(--type-title); font-weight: 600; line-height: 1.35; letter-spacing: -.015em; }
 .chart-meta { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 16px; color: var(--muted); font-size: var(--type-meta); }
 .chart-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-block: 4px; }
-.chart-legend span, #gpu-comparison + .performance-chart .chart-label { display: inline-block; padding: 5px 14px 7px; border: 2px solid var(--ink); border-radius: 4px 12px 7px 4px; background: var(--chart-primary); color: var(--ink); font: 700 1.375rem/1 var(--display); box-shadow: inset 0 3px 0 #ffffff26, inset 0 -3px 0 #00000018; transform: rotate(-2deg); }
+.chart-legend span { display: inline-block; padding: 5px 14px 7px; border: 2px solid var(--ink); border-radius: 4px 12px 7px 4px; background: var(--chart-primary); color: var(--ink); font: 700 1.375rem/1 var(--display); box-shadow: inset 0 3px 0 #ffffff26, inset 0 -3px 0 #00000018; transform: rotate(-2deg); }
 .chart-legend .series-1 { background: var(--chart-secondary); transform: rotate(1deg); }
 .chart-row { padding: 22px 0; border-bottom: 1px solid var(--rule); }
 .chart-row-heading { display: flex; align-items: baseline; gap: 16px; min-height: 24px; margin-bottom: 14px; }
@@ -329,20 +329,18 @@ a:focus-visible, button:focus-visible, #model-scene:focus-visible { outline-colo
   #scale::before, .contact-section::before { opacity: .12; }
 }
 
-/* Archived results, folded into the same visual language. */
+/* Qwen4 workloads share a single engine legend. */
 #gpu { padding-block: 40px; }
 #gpu .heading { margin-bottom: 18px; }
 #gpu .benefit-line { margin-bottom: 16px; }
 #gpu .performance-chart { grid-template-columns: 1fr; }
-#gpu .chart-row { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: center; gap: 18px; padding-block: 12px; }
-#gpu .chart-row-heading { min-height: 0; margin: 0; }
-#gpu .chart-line { margin: 0; }
-#gpu .chart-value { width: 176px; }
-#gpu-comparison + .performance-chart .chart-label { margin-right: 0; color: #fffaf0; white-space: nowrap; }
-#gpu-comparison + .performance-chart .chart-row:not(:first-of-type) .chart-label { background: var(--chart-secondary); color: var(--ink); transform: rotate(1deg); }
-#gpu-comparison + .performance-chart .chart-row:not(:first-of-type) .chart-bar { background-color: #a98b68; }
+#gpu .chart-value { width: 178px; }
+#gpu .chart-legend .series-2, #gpu .series-2 .chart-bar { background: #913849; }
+@media (max-width: 390px) {
+  #gpu .chart-legend span { padding-inline: 8px; font-size: 1.2rem; }
+}
 .chart-bar.has-range { position: relative; }
-.chart-bar.has-range::after { content: ''; position: absolute; top: 2px; bottom: 2px; left: var(--range-start); right: 2px; min-width: 3px; background: #f4f0e8aa; border-left: 2px solid #30332e; border-radius: 0 7px 0 0; }
+.chart-bar.has-range::after { content: ''; position: absolute; top: 2px; bottom: 2px; left: min(var(--range-start), 100% - 5px); right: 2px; background: #f4f0e8aa; border-left: 2px solid #30332e; border-radius: 0 7px 0 0; }
 .compact-note { margin-top: 16px; max-width: 65ch; color: var(--muted); font-size: var(--type-label); line-height: 1.6; }
 .model-coverage { border-top: 2px solid var(--rule); margin-top: 24px; padding-top: 16px; }
 summary:focus-visible { outline: 2px solid #275e83; outline-offset: 5px; }
@@ -353,8 +351,8 @@ summary:focus-visible { outline: 2px solid #275e83; outline-offset: 5px; }
 #gpu::before { background-image: url('assets/carthage-mosaic.svg'); background-size: 720px auto; background-position: center; opacity: .16; }
 @media (max-width: 600px) {
   #gpu { padding-block: 32px; }
-  #gpu .chart-row { grid-template-columns: 1fr; gap: 6px; }
-  #gpu .chart-value { width: 164px; font-size: 1.375rem; }
+
+  #gpu .chart-value { width: 170px; font-size: 1.25rem; }
   .coverage-list { grid-template-columns: 1fr; }
   #gpu::before { opacity: .1; }
 }

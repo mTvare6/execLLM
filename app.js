@@ -69,10 +69,11 @@ function drawChart(table, series, unit, direction, gainColumn = null) {
       gain.textContent = `${row.cells[gainColumn].textContent}×`;
       heading.append(gain);
     }
-    const hardware = row.querySelector('[data-hardware]')?.dataset.hardware || table.closest('section').dataset.hardware;
-    group.append(heading);
+    const rowHardware = row.querySelector('td:empty[data-hardware]')?.dataset.hardware || table.closest('section').dataset.hardware;
+    if (!row.cells[0].classList.contains('sr-only')) group.append(heading);
     series.forEach((item, index) => {
       const cell = row.cells[item.column];
+      const hardware = cell.dataset.hardware || rowHardware;
       const numeric = Number(cell.textContent.trim());
       const text = cell.dataset.display || cell.textContent.trim();
       const line = document.createElement('div');
@@ -126,7 +127,11 @@ function showMetric(metric) {
 }
 document.querySelectorAll('[data-metric]').forEach(button => button.addEventListener('click', () => showMetric(button.dataset.metric)));
 showMetric('prefill');
-drawChart(document.querySelector('#gpu-comparison'), [{ column: 1, label: 'Replay throughput' }], 'tok/s', 'higher');
+const gpu = document.querySelector('#gpu-comparison');
+const engines = [...gpu.tHead.rows[0].cells].slice(1).map(cell => ({
+  column: cell.cellIndex, label: cell.textContent,
+}));
+drawChart(gpu, engines, 'tok/s', 'higher');
 
 const largeTables = document.querySelectorAll('[aria-labelledby="large-title"] table');
 const scalingModels = {
