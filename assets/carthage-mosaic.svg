@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="576" height="360" viewBox="0 0 576 360">
+  <title>Roman lozenge mosaic from Carthage</title>
+  <defs>
+    <!-- Six-unit tesserae. The outer field repeats across the panel edges. -->
+    <pattern id="limestone" width="36" height="24" patternUnits="userSpaceOnUse">
+      <rect width="36" height="24" fill="#d8c3a3"/>
+      <path fill="#c3aa8b" d="M6 6h6v6H6zM18 12h6v6h-6zM0 18h6v6H0zM24 0h6v6h-6zM30 12h6v6h-6z"/>
+      <path fill="#ebd9bd" d="M12 0h6v6h-6zM24 6h6v6h-6zM12 18h6v6h-6zM0 12h6v6H0z"/>
+      <path stroke="#8c785f" stroke-width=".85" d="M.5 0V24M6.5 0V24M12.5 0V24M18.5 0V24M24.5 0V24M30.5 0V24M0 .5H36M0 6.5H36M0 12.5H36M0 18.5H36"/>
+    </pattern>
+    <pattern id="diagonal" xlink:href="#limestone" patternTransform="rotate(-29)"/>
+    <pattern id="ochre" width="24" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-29)">
+      <rect width="24" height="18" fill="#754a33"/>
+      <path fill="#b87e4b" d="M0 0h5v5H0zM6 0h5v5H6zM18 0h5v5h-5zM12 6h5v5h-5zM0 12h5v5H0zM12 12h5v5h-5z"/>
+      <path fill="#a46641" d="M12 0h5v5h-5zM0 6h5v5H0zM18 6h5v5h-5zM6 12h5v5H6z"/>
+      <path fill="#d09d60" d="M6 6h5v5H6zM18 12h5v5h-5z"/>
+    </pattern>
+
+    <!-- Each corner has two inlaid bands pointing towards the long diagonal. -->
+    <g id="corner" stroke-width="5" stroke-dasharray="5 1" fill="none">
+      <path d="M54 144V60H210Z" fill="#49382c"/>
+      <path d="M57 138V63H198M60 137L198 63" stroke="#302922"/>
+      <path d="M63 66V126M75 66V120" stroke="#8e816b"/>
+      <path d="M69 66V120" stroke="#bbac91"/>
+      <path d="M78 69H180M78 75H168" stroke="#974d38"/>
+      <path d="M78 81H156" stroke="#dfc6a3"/>
+      <path d="M78 87H144M81 90V114M87 90V108M93 90V102" stroke="#251f1b"/>
+      <path d="M96 93H132M96 99H120M96 105H108" stroke="#251f1b"/>
+      <path d="M60 134 151 85H113L60 113Z" fill="#49382c"/>
+      <path d="M61 129L142 86M61 122L129 86" stroke="#bc8650"/>
+      <path d="M61 115L116 86" stroke="#d7bc8f"/>
+    </g>
+    <g id="point">
+      <path d="M74 180 187 118 158 161 177 180 158 199 187 242Z" fill="url(#ochre)"/>
+    </g>
+    <g id="roundel" fill="none" stroke-dasharray="5 1" stroke-width="5">
+      <circle r="53" fill="#755e4c" stroke="#302724"/>
+      <circle r="47" stroke="#302724"/>
+      <circle r="41" stroke="#e3d0b1"/>
+      <circle r="35" stroke="#d5bf9f"/>
+      <circle r="29" stroke="#e6d5b9"/>
+      <circle r="23" stroke="#c9af8f" fill="#8c785f"/>
+      <path d="M-14.5 -18H15M-14.5 18H15M-20.5 -12H21M-20.5 12H21M-20.5 -6H21M-20.5 6H21M-20.5 0H21" stroke="#d6bea1"/>
+      <path d="M-14.5 -6H-3M-8.5 -12H-3M3.5 6H15M3.5 12H9" stroke="#924633"/>
+      <path d="M3.5 -12H9M3.5 -6H15M-14.5 6H-3M-8.5 12H-3" stroke="#6b6b57"/>
+      <path d="M-14.5 0H15M0 -14.5V15" stroke="#251f1a"/>
+    </g>
+  </defs>
+
+  <rect width="576" height="360" fill="url(#limestone)"/>
+  <g fill="none" stroke="#302922" stroke-width="5" stroke-dasharray="5 1">
+    <path d="M27 33H549V327H27ZM33 39H543V321H33Z"/>
+    <path d="M33 180 288 39 543 180 288 321Z M45 180 288 46 531 180 288 314Z"/>
+  </g>
+  <use xlink:href="#corner"/>
+  <use xlink:href="#corner" transform="translate(576 0) scale(-1 1)"/>
+  <use xlink:href="#corner" transform="translate(0 360) scale(1 -1)"/>
+  <use xlink:href="#corner" transform="translate(576 360) scale(-1 -1)"/>
+  <use xlink:href="#point"/>
+  <use xlink:href="#point" transform="translate(576 0) scale(-1 1)"/>
+
+  <circle cx="288" cy="180" r="96" fill="#667060"/>
+  <path d="M288 84A96 96 0 0 1 288 276Z" fill="#9d4a39"/>
+  <circle cx="288" cy="180" r="96" fill="url(#diagonal)" opacity=".3"/>
+  <g stroke="#302922" stroke-width="5" stroke-dasharray="5 1" fill="none">
+    <circle cx="288" cy="180" r="99"/>
+    <circle cx="288" cy="180" r="93"/>
+  </g>
+  <use xlink:href="#roundel" x="288" y="132"/>
+  <use xlink:href="#roundel" x="288" y="228"/>
+</svg>

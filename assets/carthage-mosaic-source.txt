@@ -3,4 +3,4 @@ Late Roman lozenge design; British Museum MLA 1857,12-18,143.
 Photograph: 14GTR, 6 November 2025.
 License: CC0 1.0 Universal Public Domain Dedication
 Source: https://commons.wikimedia.org/wiki/File:Mosaic_pavement_panel_from_Carthage,_British_Museum.jpg
-Original photograph retained; background scale, opacity and edge mask applied in CSS.
+The SVG redraw uses the photograph as a reference. The site displays only the vector panel.

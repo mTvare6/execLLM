@@ -151,11 +151,11 @@ main > .hero { padding-block: 64px 72px; border: 0; background: var(--acid); col
 #scale .performance-chart, #devices .performance-chart { --chart-primary: var(--ink); --chart-secondary: #657b75; }
 #scale .hardware:hover, #scale .hardware[aria-expanded=true], #devices .hardware:hover, #devices .hardware[aria-expanded=true] { color: var(--ink); }
 .contact-section { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; background: var(--acid); color: var(--ink); }
-.contact-arch { grid-area: 1 / 2 / 4 / 3; align-self: center; width: clamp(156px, 23vw, 220px); height: auto; margin-block: -16px; }
+.contact-arch { grid-area: 1 / 2 / 4 / 3; align-self: center; width: clamp(196px, 31vw, 306px); height: auto; margin-block: -48px; opacity: .76; }
 .contact-section > p { text-wrap: balance; }
 @media (max-width: 740px) {
   .contact-section { display: block; }
-  .contact-arch { display: block; width: 124px; margin: -24px 0 2px -9px; }
+  .contact-arch { display: block; width: 168px; margin: -25px 0 0 -16px; }
 }
 .contact-section p { max-width: 55ch; margin-top: 20px; }
 header a:focus-visible, .hero a:focus-visible, .ownership a:focus-visible, #scale button:focus-visible, #devices button:focus-visible, .contact-section a:focus-visible { outline-color: var(--ink); }
@@ -314,12 +314,17 @@ header.wrap { border-bottom: 1px solid #d1c5b1; }
 .switch button[aria-pressed=true], #scale .switch button[aria-pressed=true] { background: #275e83; color: #fffaf0; }
 .contact-section { background: #eee9df; }
 main > section { position: relative; isolation: isolate; }
-main > section::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('assets/stone-brick.svg') repeat; background-size: 384px; opacity: .72; mask-image: linear-gradient(to right, #000, transparent 20%, transparent 80%, #000); }
-#features::before, #speech::before { background-image: url('assets/stone-key.svg'); opacity: .48; }
-#scale::before, .contact-section::before { background-image: url('assets/carthage-mosaic.jpg'); background-size: 720px auto; background-position: center; opacity: .22; }
+main > section::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('assets/stone-brick.svg') repeat; background-size: 480px 432px; opacity: .55; mask-image: linear-gradient(to right, #000, transparent 20%, transparent 80%, #000); }
+.hero::before, #results::before, #devices::before {
+  --edge: clamp(52px, calc(50% - 440px), 20%);
+  mask-image: linear-gradient(to right, #000, transparent var(--edge), transparent calc(100% - var(--edge)), #000);
+}
+#features::before, #speech::before { background-image: url('assets/stone-key.svg'); background-size: 384px; opacity: .48; }
+#scale::before, .contact-section::before { background-image: url('assets/carthage-mosaic.svg'); background-size: 720px auto; background-position: center; opacity: .22; }
 a:focus-visible, button:focus-visible, #model-scene:focus-visible { outline-color: #275e83; }
 @media (max-width: 600px) {
   main > section::before { opacity: .28; mask-image: linear-gradient(to right, #000, transparent 16%, transparent 84%, #000); }
+  .hero::before, #results::before, #devices::before { --edge: 36px; }
   #features::before, #speech::before { opacity: .18; }
   #scale::before, .contact-section::before { opacity: .12; }
 }
@@ -345,7 +350,7 @@ summary:focus-visible { outline: 2px solid #275e83; outline-offset: 5px; }
 .coverage-list dt { color: #275e83; font-size: var(--type-body); font-weight: 800; line-height: 1.3; }
 .coverage-list dt small { display: block; margin-top: 6px; color: var(--muted); font-size: var(--type-meta); font-weight: 400; }
 .coverage-list dd { margin: 8px 0 0; font-size: var(--type-label); line-height: 1.6; color: var(--muted); }
-#gpu::before { background-image: url('assets/carthage-mosaic.jpg'); background-size: 720px auto; background-position: center; opacity: .16; }
+#gpu::before { background-image: url('assets/carthage-mosaic.svg'); background-size: 720px auto; background-position: center; opacity: .16; }
 @media (max-width: 600px) {
   #gpu { padding-block: 32px; }
   #gpu .chart-row { grid-template-columns: 1fr; gap: 6px; }
