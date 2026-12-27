@@ -62,8 +62,9 @@ main.wrap { width: 100%; }
 main > section { padding: 64px max(32px, calc((100% - 880px)/2)); border-top: 1px solid var(--rule); }
 
 header.wrap { width: 100%; height: 90px; padding-inline: max(32px, calc((100% - 880px)/2)); display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--acid); color: var(--ink); }
-.brand { font-size: 22px; letter-spacing: -.7px; line-height: 1; white-space: nowrap; }
-.brand strong { color: var(--acid); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; letter-spacing: -.7px; line-height: 1; white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand strong { font-weight: 850; color: var(--acid); }
 header .brand strong { color: var(--ink); }
 nav { display: flex; gap: 24px; font-size: var(--type-label); line-height: 1.4; }
 .nav-contact { font-weight: 700; }
@@ -149,7 +150,13 @@ main > .hero { padding-block: 64px 72px; border: 0; background: var(--acid); col
 #scale, #devices { --muted: #3d493e; --rule: #849080; background: var(--violet); color: var(--ink); }
 #scale .performance-chart, #devices .performance-chart { --chart-primary: var(--ink); --chart-secondary: #657b75; }
 #scale .hardware:hover, #scale .hardware[aria-expanded=true], #devices .hardware:hover, #devices .hardware[aria-expanded=true] { color: var(--ink); }
-.contact-section { background: var(--acid); color: var(--ink); }
+.contact-section { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; background: var(--acid); color: var(--ink); }
+.contact-arch { grid-area: 1 / 2 / 4 / 3; align-self: center; width: clamp(156px, 23vw, 220px); height: auto; margin-block: -16px; }
+.contact-section > p { text-wrap: balance; }
+@media (max-width: 740px) {
+  .contact-section { display: block; }
+  .contact-arch { display: block; width: 124px; margin: -24px 0 2px -9px; }
+}
 .contact-section p { max-width: 55ch; margin-top: 20px; }
 header a:focus-visible, .hero a:focus-visible, .ownership a:focus-visible, #scale button:focus-visible, #devices button:focus-visible, .contact-section a:focus-visible { outline-color: var(--ink); }
 
@@ -179,7 +186,8 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
   main > section, header.wrap { padding-inline: 20px; }
   main > section { padding-block: 44px; }
   header.wrap { height: 76px; gap: 16px; }
-  .brand { font-size: 20px; }
+  .brand { font-size: 20px; gap: 7px; }
+  .brand img { width: 28px; height: auto; }
   nav { gap: 12px; font-size: var(--type-meta); }
   .nav-contact { font-weight: 400; }
   main > .hero { padding-block: 40px 48px; }

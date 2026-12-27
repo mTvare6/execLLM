@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82 72" role="img" aria-label="execLLM">
+  <path id="marble" fill="#F6E8D2" d="M0 40H24V72H0Z"/>
+  <path id="limestone" fill="#CF9C6A" d="M0 36A36 36 0 0 1 36 0H60L36 24A12 12 0 0 0 24 36Z"/>
+  <path id="porphyry" fill="#CD4453" d="M66 0L75 9L43 41L34 32Z"/>
+  <path id="lapis" fill="#3876A4" d="M78 12L82 16L50 48L46 44Z"/>
+  <path id="gold" fill="#F5B538" d="M58 46L82 22V72H58Z"/>
+</svg>
