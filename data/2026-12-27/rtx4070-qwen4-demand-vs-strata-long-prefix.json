@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-27",
+  "source": "S45",
+  "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU (sm_89, 8188 MiB VRAM)",
+  "model": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S",
+  "checkpoint_bytes": 35146879456,
+  "protocol": "511-token prompt prefix followed by the same 128-token teacher-forced continuation",
+  "inferneon": {
+    "mode": "host-tier demand",
+    "prefill_batch": 512,
+    "runs": [
+      {
+        "prompt_prefix_seconds": 3.454859647,
+        "first_output_seconds_after_load": 3.490691007,
+        "mean_decode_seconds_per_token": 0.022137664835937498,
+        "mean_decode_tokens_per_second": 45.17188273519417,
+        "tokens": 128
+      },
+      {
+        "prompt_prefix_seconds": 3.432201138,
+        "first_output_seconds_after_load": 3.46789015,
+        "mean_decode_seconds_per_token": 0.020495555007812496,
+        "mean_decode_tokens_per_second": 48.791067117666245,
+        "tokens": 128
+      }
+    ]
+  },
+  "strata": {
+    "runs": 1,
+    "prompt_prefix_tokens": 511,
+    "prefill_seconds": 2.1047,
+    "first_token_seconds": 4.1903,
+    "decode_seconds": 3.5957,
+    "decode_tokens_per_second": 35.60,
+    "expert_arena_required_gib": 9.39,
+    "system_ram_available_gib": 6.01,
+    "expert_storage_fallback": "mmap"
+  },
+  "limits": [
+    "The Strata result is one run and used file-backed experts after its expert arena did not fit in available system RAM.",
+    "This is a 511-token prompt workload. It does not reproduce the separate 72-token code prompt result in the 2026-12-27 comparison PDF.",
+    "The result supports a win for this constrained long-prompt replay, not a general speed claim across workloads."
+  ]
+}

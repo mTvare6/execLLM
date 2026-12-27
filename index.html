@@ -51,6 +51,7 @@
       <tr><th scope="row">Strata</th><td data-low="75.9" data-display="75.9–77.2" data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B · matched 128-token replay · speculative drafting off · direct engine · warm runs · range spans recorded runs">77.2</td></tr>
       <tr><th scope="row">Magnitude</th><td data-low="14.3" data-display="14.3–22.6" data-hardware="NVIDIA RTX 4070 Laptop GPU · 8 GB VRAM · Qwen4-35B-A3B · matched 128-token replay · speculative drafting off · application API · range spans recorded runs">22.6</td></tr>
     </tbody></table></div>
+    <p class="compact-note"><strong>Longer-prefix demand mode.</strong> On a 511-token prompt and the same 128-token continuation, two runs measured 45.2 and 48.8 tok/s; one Strata run measured 35.6 tok/s. Strata fell back to mmap-backed experts with 6.01 GiB RAM available. <a href="evidence.txt">Full conditions in record C50.</a></p>
   </section>
   <section data-hardware="AMD Ryzen 9 8945HS · 4 CPU threads · Linux" id="results" aria-labelledby="results-title">
     <div class="heading"><h2 id="results-title">Get more from your CPU.</h2></div>

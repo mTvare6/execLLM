@@ -1,0 +1,14 @@
+S45 — RTX 4070 Laptop GPU: Qwen4 demand-mode replay against Strata (2026-12-27)
+
+Evidence type: same RTX 4070 Laptop GPU, same Qwen4-35B-A3B-GSQ-RCO IQ2_S checkpoint, same 511-token prompt prefix, and the same 128-token teacher-forced continuation.
+Published record: data/2026-12-27/rtx4070-qwen4-demand-vs-strata-long-prefix.json
+
+InferNEON demand mode, prefill batch 512:
+  Run 1: first output after load 3.4907 s; 45.17 tok/s over 128 decode tokens.
+  Run 2: first output after load 3.4679 s; 48.79 tok/s over 128 decode tokens.
+
+Strata, one run:
+  First token 4.1903 s; 35.60 tok/s over 128 decode tokens.
+  Strata reported that its 9.39 GiB expert arena did not fit with 6.01 GiB system RAM available and fell back to mmap-backed experts.
+
+The two InferNEON runs were faster on this long-prompt replay. The Strata run's memory fallback is part of the measured conditions and limits generalization. This result does not reproduce the separate 72-token code prompt in the 2026-12-27 comparison PDF, which reported 157.1 tok/s for Strata.
