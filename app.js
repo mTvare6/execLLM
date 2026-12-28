@@ -6,11 +6,12 @@ const benchmarks = [
 ];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function animateChart(figure, previousWidths = null) {
+  figure.classList.remove('chart-pending');
   if (reducedMotion.matches) return;
   figure.querySelectorAll('.chart-bar').forEach((bar, index) => {
     bar.animate(
       [{ width: previousWidths?.[index] || '0%' }, { width: bar.style.width }],
-      { duration: previousWidths ? 480 : 780, delay: previousWidths ? 0 : index * 35, easing: 'cubic-bezier(.16,1,.3,1)' }
+      { duration: previousWidths ? 480 : 780, delay: previousWidths ? 0 : index * 35, fill: 'backwards', easing: 'cubic-bezier(.16,1,.3,1)' }
     );
   });
 }
@@ -31,6 +32,7 @@ function drawChart(table, series, unit, direction, gainColumn = null) {
   const maximum = Math.max(...rows.flatMap(row => series.map(item => Number(row.cells[item.column].textContent))));
   const figure = document.createElement('figure');
   figure.className = 'performance-chart';
+  if (!previousWidths) figure.classList.add('chart-pending');
   const caption = table.caption?.classList.contains('sr-only') ? '' : table.caption?.textContent.trim();
   if (caption) {
     const title = document.createElement('figcaption');
