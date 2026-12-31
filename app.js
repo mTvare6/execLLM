@@ -1,56 +1,56 @@
 const benchmarkSets = {
   school: {
     hardware: "Intel Core i7-13700 · csews170 · 4 P-core threads · Linux · 1 warmup + 3 timed repeats",
-    note: "School portable-build baseline · 31 Dec 2026. A native-CPU comparison is running; this recorded baseline is retained separately. Generation counts 63 decode updates.",
+    note: "School native-CPU comparison · 31 Dec 2026. AVX-VNNI enabled in llama.cpp. Generation counts 63 decode updates in both engines.",
     rows: [
-    {
-        "label": "Q8",
-        "prompt": 64,
-        "prefill": [
-            407.07,
-            246.6
-        ],
-        "decode": [
-            29.94,
-            29.9
-        ]
-    },
-    {
-        "label": "Q8",
-        "prompt": 512,
-        "prefill": [
-            363.75,
-            279.16
-        ],
-        "decode": [
-            28.71,
-            29.14
-        ]
-    },
-    {
-        "label": "Q4",
-        "prompt": 64,
-        "prefill": [
-            480.0,
-            251.85
-        ],
-        "decode": [
-            44.53,
-            43.87
-        ]
-    },
-    {
-        "label": "Q4",
-        "prompt": 512,
-        "prefill": [
-            490.33,
-            258.46
-        ],
-        "decode": [
-            42.3,
-            42.47
-        ]
-    }
+  {
+    "label": "Q8",
+    "prompt": 64,
+    "prefill": [
+      368.14,
+      297.58
+    ],
+    "decode": [
+      30.55,
+      29.07
+    ]
+  },
+  {
+    "label": "Q8",
+    "prompt": 512,
+    "prefill": [
+      363.84,
+      324.33
+    ],
+    "decode": [
+      29.22,
+      28.3
+    ]
+  },
+  {
+    "label": "Q4",
+    "prompt": 64,
+    "prefill": [
+      480.11,
+      346.23
+    ],
+    "decode": [
+      45.03,
+      41.68
+    ]
+  },
+  {
+    "label": "Q4",
+    "prompt": 512,
+    "prefill": [
+      490.2,
+      361.83
+    ],
+    "decode": [
+      42.28,
+      38.74
+    ]
+  }
 ],
   },
   ryzen: {

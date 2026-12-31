@@ -20,6 +20,17 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 handler = functools.partial(QuietHandler, directory=str(ROOT))
 records = []
+gemma=json.loads((ROOT/'data/2026-12-31/gemma-school/gemma-summary.json').read_text())
+first=gemma['comparisons'][0]
+school_prefill=f"{first['prefill'][0]:.2f}"
+school_decode=f"{first['decode'][0]:.2f}"
+distributed_path=ROOT/'data/2026-12-31/distributed-school/distributed-summary.json'
+scale_expected={'qwen':'0.782','llama':'0.289'}
+if distributed_path.exists():
+    measured=json.loads(distributed_path.read_text())
+    for family,layout in [('qwen','tp2'),('llama','tp4')]:
+        item=next(v for v in measured['comparisons'] if v['family']==family and v['layout']==layout)
+        scale_expected[family]=f"{item['execLLM']['decode_tok_s']:.3f}"
 with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     address = f"http://127.0.0.1:{server.server_address[1]}"
@@ -38,28 +49,31 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
                 row = page.locator("#gemma-engine-support tbody tr").filter(has_text=name)
                 assert row.locator("td").all_text_contents() == [
                     "Gemma 3 unsupported", "Gemma 3 unsupported"]
-            assert page.locator("#results .chart-value").first.text_content().startswith("407.07")
+            assert page.locator("#results .chart-value").first.text_content().startswith(school_prefill)
             page.locator('[data-metric="decode"]').click()
-            assert page.locator("#results .chart-value").first.text_content().startswith("29.94")
+            assert page.locator("#results .chart-value").first.text_content().startswith(school_decode)
             page.locator('#cpu-system').select_option('ryzen')
             assert page.locator("#results .chart-value").first.text_content().startswith("54.25")
             assert 'Ryzen' in page.locator('#results').get_attribute('data-hardware')
             page.locator('[data-metric="prefill"]').click()
             assert page.locator("#results .chart-value").first.text_content().startswith("760.20")
             page.locator('#cpu-system').select_option('school')
-            assert page.locator("#results .chart-value").first.text_content().startswith("407.07")
+            assert page.locator("#results .chart-value").first.text_content().startswith(school_prefill)
             page.locator('#results button.chart-value').first.click()
             assert page.locator('#hardware-tooltip').is_visible()
             assert 'i7-13700' in page.locator('#hardware-tooltip').inner_text()
             page.keyboard.press('Escape')
             assert page.locator('#hardware-tooltip').is_hidden()
             assert page.locator('#gemma-engine-support').is_visible()
-            for model, first_value in [("qwen", "0.782"), ("llama", "0.289")]:
+            for model, first_value in scale_expected.items():
                 page.locator(f'[data-scale="{model}"]').click()
                 assert page.locator("#scale .chart-value").first.text_content().startswith(first_value)
                 assert page.locator("#distributed-engines tbody tr").count() == 3
                 assert page.locator("#distributed-engines").is_visible()
                 assert page.locator("#scale .performance-chart").count() == 2
+                if distributed_path.exists():
+                    assert page.locator('#scale .chart-value').count()==8
+                    assert 'Measured via CPU RPC' in page.locator('#distributed-engines').inner_text()
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), width
             page.locator('[data-metric="prefill"]').click()
             page.locator("#performance").screenshot(path=str(OUTPUT / f"performance-{width}.png"))

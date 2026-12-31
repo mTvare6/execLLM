@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://huggingface.co/unsloth/gemma-3-1b-it/resolve/5b11413a10db4e486ef16a20101fd028f8f2499c/chat_template.jinja",
+    "file": "hf/chat_template.jinja",
+    "bytes": 1532,
+    "sha256": null,
+    "actual_sha256": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4",
+    "verified": true
+  },
+  {
+    "url": "https://huggingface.co/unsloth/gemma-3-1b-it/resolve/5b11413a10db4e486ef16a20101fd028f8f2499c/config.json",
+    "file": "hf/config.json",
+    "bytes": 902,
+    "sha256": null,
+    "actual_sha256": "c5b2136c452797c0c52cba5793ced59d95453dfdc3444433b03e27699ff1c2cd",
+    "verified": true
+  },
+  {
+    "url": "https://huggingface.co/unsloth/gemma-3-1b-it/resolve/5b11413a10db4e486ef16a20101fd028f8f2499c/generation_config.json",
+    "file": "hf/generation_config.json",
+    "bytes": 233,
+    "sha256": null,
+    "actual_sha256": "faa83f23a56aee7b9722f2a7263f6419341b62496d604a78775aeff9660701c3",
+    "verified": true
+  },
+  {
+    "url": "https://huggingface.co/unsloth/gemma-3-1b-it/resolve/5b11413a10db4e486ef16a20101fd028f8f2499c/model.safetensors",
+    "file": "hf/model.safetensors",
+    "bytes": 1999811208,
+    "sha256": "3d4ef8d71c14db7e448a09ebe891cfb6bf32c57a9b44499ae0d1c098e48516b6",
+    "actual_sha256": "3d4ef8d71c14db7e448a09ebe891cfb6bf32c57a9b44499ae0d1c098e48516b6",
+    "verified": true
+  },
+  {
+    "url": "https://huggingface.co/unsloth/gemma-3-1b-it/resolve/5b11413a10db4e486ef16a20101fd028f8f2499c/special_tokens_map.json",
+    "file": "hf/special_tokens_map.json",
+    "bytes": 670,
+    "sha256": null,
+    "actual_sha256": "45a857d8a2495d0be30a5d2d6de03278195eb028b6e0b8efc248bfa697d65f05",
+    "verified": true
+  },
+  {
+    "url": "https://huggingface.co/unsloth/gemma-3-1b-it/resolve/5b11413a10db4e486ef16a20101fd028f8f2499c/tokenizer.json",
+    "file": "hf/tokenizer.json",
+    "bytes": 33384568,
+    "sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+    "actual_sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+    "verified": true
+  },
+  {
+    "url": "https://huggingface.co/unsloth/gemma-3-1b-it/resolve/5b11413a10db4e486ef16a20101fd028f8f2499c/tokenizer_config.json",
+    "file": "hf/tokenizer_config.json",
+    "bytes": 1158491,
+    "sha256": null,
+    "actual_sha256": "a622f3103725cffe1f19deed01e8675cea4443bc3eff27680f9484e5dc4acf7b",
+    "verified": true
+  },
+  {
+    "url": "https://huggingface.co/bartowski/google_gemma-3-1b-it-GGUF/resolve/116f76234503685a98f572982177b11d44ec8ff1/google_gemma-3-1b-it-Q4_0.gguf",
+    "file": "gguf/google_gemma-3-1b-it-Q4_0.gguf",
+    "bytes": 721918720,
+    "sha256": "4c62ce8950bc6d5ba5124a70fc13ece971fabd4dc5705477f305a6c3eb6294cd",
+    "actual_sha256": "4c62ce8950bc6d5ba5124a70fc13ece971fabd4dc5705477f305a6c3eb6294cd",
+    "verified": true
+  },
+  {
+    "url": "https://huggingface.co/bartowski/google_gemma-3-1b-it-GGUF/resolve/116f76234503685a98f572982177b11d44ec8ff1/google_gemma-3-1b-it-Q8_0.gguf",
+    "file": "gguf/google_gemma-3-1b-it-Q8_0.gguf",
+    "bytes": 1069306624,
+    "sha256": "375e12a4a18929a641f9744b060d4a7cf4e279530750555828ec0c117870bc96",
+    "actual_sha256": "375e12a4a18929a641f9744b060d4a7cf4e279530750555828ec0c117870bc96",
+    "verified": true
+  }
+]

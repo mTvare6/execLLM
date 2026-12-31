@@ -11,12 +11,13 @@
   "kind": "fresh school-host measurements; historical Ryzen values excluded",
   "timed_requests": 24,
   "warmups": 8,
+  "llama_cpu_build": "native AVX-VNNI",
   "prompt_ids_match": true,
   "repeats_stable": true,
   "resource_guard_passed": true,
-  "foreign_busy_samples": 6,
-  "resource_samples": 176,
-  "minimum_available_gib": 26.750831604003906,
+  "foreign_busy_samples": 0,
+  "resource_samples": 171,
+  "minimum_available_gib": 26.85643768310547,
   "generation_metric": "63 decode updates / recorded decode seconds; first output comes from prefill",
   "prefill_metric": "all 64 or 512 prompt tokens / recorded prefill seconds",
   "reference_complete": true,
@@ -26,15 +27,15 @@
       "precision": "q8",
       "prompt": "prompt64",
       "prompt_tokens": 64,
-      "prefill_tok_s": 407.06547358744547,
-      "decode_tok_s": 29.938709118279853,
+      "prefill_tok_s": 368.1399789686232,
+      "decode_tok_s": 30.54555550499485,
       "prefill_range": [
-        406.4741681220347,
-        407.3633108004986
+        367.4149845930267,
+        406.85646465647744
       ],
       "decode_range": [
-        29.843852204461264,
-        30.027231639178844
+        30.545201075822348,
+        30.55695686553147
       ],
       "reference_prefix_match": 10,
       "reference_position_matches": 12
@@ -44,15 +45,15 @@
       "precision": "q8",
       "prompt": "prompt64",
       "prompt_tokens": 64,
-      "prefill_tok_s": 246.60342316376776,
-      "decode_tok_s": 29.90007679099087,
+      "prefill_tok_s": 297.5789165337636,
+      "decode_tok_s": 29.07135032269199,
       "prefill_range": [
-        245.9920590688432,
-        258.39584628677096
+        275.0617814548189,
+        297.8060073055536
       ],
       "decode_range": [
-        29.87524949389905,
-        29.971626859905957
+        28.966542723581483,
+        29.107992500302633
       ],
       "reference_prefix_match": 16,
       "reference_position_matches": 42
@@ -62,15 +63,15 @@
       "precision": "q8",
       "prompt": "prompt512",
       "prompt_tokens": 512,
-      "prefill_tok_s": 363.7502580273467,
-      "decode_tok_s": 28.710404821055555,
+      "prefill_tok_s": 363.8352711904571,
+      "decode_tok_s": 29.220079904033874,
       "prefill_range": [
-        346.0713463012702,
-        364.6337249247904
+        363.73640406425704,
+        364.30214365677136
       ],
       "decode_range": [
-        28.612118754366364,
-        28.723975901727705
+        29.061488337156288,
+        29.223883485783
       ],
       "reference_prefix_match": 0,
       "reference_position_matches": 1
@@ -80,15 +81,15 @@
       "precision": "q8",
       "prompt": "prompt512",
       "prompt_tokens": 512,
-      "prefill_tok_s": 279.1623819966435,
-      "decode_tok_s": 29.140750286435072,
+      "prefill_tok_s": 324.3308301158913,
+      "decode_tok_s": 28.300145049473596,
       "prefill_range": [
-        279.0508564735711,
-        283.9191939356635
+        320.43739704696907,
+        328.0055914703171
       ],
       "decode_range": [
-        29.065408703475164,
-        29.147437454457123
+        28.170865690702673,
+        28.324090538180197
       ],
       "reference_prefix_match": 64,
       "reference_position_matches": 64
@@ -98,15 +99,15 @@
       "precision": "q4",
       "prompt": "prompt64",
       "prompt_tokens": 64,
-      "prefill_tok_s": 480.00234481145435,
-      "decode_tok_s": 44.526667246827934,
+      "prefill_tok_s": 480.1131326582968,
+      "decode_tok_s": 45.027318717513324,
       "prefill_range": [
-        470.22360109415445,
-        480.44458420043577
+        479.25946983388883,
+        480.46042522549357
       ],
       "decode_range": [
-        44.28325293515463,
-        44.82019922476109
+        45.026624950894714,
+        45.03976016730924
       ],
       "reference_prefix_match": 5,
       "reference_position_matches": 7
@@ -116,15 +117,15 @@
       "precision": "q4",
       "prompt": "prompt64",
       "prompt_tokens": 64,
-      "prefill_tok_s": 251.851502058099,
-      "decode_tok_s": 43.86511546621307,
+      "prefill_tok_s": 346.2304163420756,
+      "decode_tok_s": 41.68155293557223,
       "prefill_range": [
-        251.6732337651102,
-        252.06377213434996
+        346.0319863317365,
+        346.9003908049715
       ],
       "decode_range": [
-        43.84493646659921,
-        43.8724467802847
+        41.67871269672517,
+        41.701804298065966
       ],
       "reference_prefix_match": 2,
       "reference_position_matches": 4
@@ -134,15 +135,15 @@
       "precision": "q4",
       "prompt": "prompt512",
       "prompt_tokens": 512,
-      "prefill_tok_s": 490.33254324352356,
-      "decode_tok_s": 42.30080738644613,
+      "prefill_tok_s": 490.1971470769224,
+      "decode_tok_s": 42.28001606471491,
       "prefill_range": [
-        490.27878387335875,
-        490.69805500603104
+        484.582758202848,
+        490.4539151559519
       ],
       "decode_range": [
-        42.09740562262318,
-        42.32966469856234
+        42.20481261196849,
+        42.31097460608671
       ],
       "reference_prefix_match": 0,
       "reference_position_matches": 2
@@ -152,15 +153,15 @@
       "precision": "q4",
       "prompt": "prompt512",
       "prompt_tokens": 512,
-      "prefill_tok_s": 258.46485004242965,
-      "decode_tok_s": 42.47295046103376,
+      "prefill_tok_s": 361.83489869329543,
+      "decode_tok_s": 38.73885950338012,
       "prefill_range": [
-        258.2866113704627,
-        258.7518256659574
+        360.9550928155131,
+        362.04188796359216
       ],
       "decode_range": [
-        41.355787118788264,
-        42.50429934361218
+        38.38507295905654,
+        39.04485137856214
       ],
       "reference_prefix_match": 0,
       "reference_position_matches": 0
@@ -171,57 +172,57 @@
       "precision": "q8",
       "prompt_tokens": 64,
       "prefill": [
-        407.06547358744547,
-        246.60342316376776
+        368.1399789686232,
+        297.5789165337636
       ],
       "decode": [
-        29.938709118279853,
-        29.90007679099087
+        30.54555550499485,
+        29.07135032269199
       ],
-      "prefill_speedup": 1.6506886577852404,
-      "decode_speedup": 1.0012920477615839
+      "prefill_speedup": 1.237117142762544,
+      "decode_speedup": 1.0507098970615119
     },
     {
       "precision": "q8",
       "prompt_tokens": 512,
       "prefill": [
-        363.7502580273467,
-        279.1623819966435
+        363.8352711904571,
+        324.3308301158913
       ],
       "decode": [
-        28.710404821055555,
-        29.140750286435072
+        29.220079904033874,
+        28.300145049473596
       ],
-      "prefill_speedup": 1.3030059975334365,
-      "decode_speedup": 0.9852321762085913
+      "prefill_speedup": 1.1218029166713812,
+      "decode_speedup": 1.032506365354385
     },
     {
       "precision": "q4",
       "prompt_tokens": 64,
       "prefill": [
-        480.00234481145435,
-        251.851502058099
+        480.1131326582968,
+        346.2304163420756
       ],
       "decode": [
-        44.526667246827934,
-        43.86511546621307
+        45.027318717513324,
+        41.68155293557223
       ],
-      "prefill_speedup": 1.9058943102937056,
-      "decode_speedup": 1.0150815009508962
+      "prefill_speedup": 1.386686755400326,
+      "decode_speedup": 1.0802697007741697
     },
     {
       "precision": "q4",
       "prompt_tokens": 512,
       "prefill": [
-        490.33254324352356,
-        258.46485004242965
+        490.1971470769224,
+        361.83489869329543
       ],
       "decode": [
-        42.30080738644613,
-        42.47295046103376
+        42.28001606471491,
+        38.73885950338012
       ],
-      "prefill_speedup": 1.897095652128444,
-      "decode_speedup": 0.9959469951411649
+      "prefill_speedup": 1.354753642744758,
+      "decode_speedup": 1.0914109658036217
     }
   ]
 }
