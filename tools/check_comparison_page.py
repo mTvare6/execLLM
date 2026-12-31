@@ -48,6 +48,11 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
             assert page.locator("#results .chart-value").first.text_content().startswith("760.20")
             page.locator('#cpu-system').select_option('school')
             assert page.locator("#results .chart-value").first.text_content().startswith("407.07")
+            page.locator('#results button.chart-value').first.click()
+            assert page.locator('#hardware-tooltip').is_visible()
+            assert 'i7-13700' in page.locator('#hardware-tooltip').inner_text()
+            page.keyboard.press('Escape')
+            assert page.locator('#hardware-tooltip').is_hidden()
             assert page.locator('#gemma-engine-support').is_visible()
             for model, first_value in [("qwen", "0.782"), ("llama", "0.289")]:
                 page.locator(f'[data-scale="{model}"]').click()

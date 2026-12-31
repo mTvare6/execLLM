@@ -207,15 +207,15 @@ function showMetric(metric) {
   document.querySelectorAll('[data-metric]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.metric === metric)));
 }
 document.querySelectorAll('[data-metric]').forEach(button => button.addEventListener('click', () => showMetric(button.dataset.metric)));
-function showHardware(name) {
+function showCPUHardware(name) {
   const data = benchmarkSets[name];
   benchmarks = data.rows;
   document.querySelector('#results').dataset.hardware = data.hardware;
   document.querySelector('#cpu-method').textContent = data.note;
   showMetric(currentMetric);
 }
-document.querySelector('#cpu-system').addEventListener('change', event => showHardware(event.target.value));
-showHardware('school');
+document.querySelector('#cpu-system').addEventListener('change', event => showCPUHardware(event.target.value));
+showCPUHardware('school');
 const gpu = document.querySelector('#gpu-comparison');
 const engines = [...gpu.tHead.rows[0].cells].slice(1).map(cell => ({
   column: cell.cellIndex, label: cell.textContent,
