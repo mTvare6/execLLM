@@ -63,39 +63,91 @@ differences are retained. This is not a general accuracy benchmark.
 No fabricated Strata/Magnitude timings or zero-height performance bars. Support
 claims are specific to these revisions; consult retained sources before updating.
 
-## Distributed campaign status
+## Distributed campaign: complete
 
-Planned accepted matrix: Qwen3 32B at two/four nodes and two concurrent two-node
-groups; Llama 2 70B at four/eight nodes and two concurrent four-node groups.
-Two engines, one warmup plus three timed bursts per layout: 36 timed bursts,
-48 timed requests, 1,536 outputs. Models exceed a single node's 31 GiB RAM.
+All twelve deployments completed and passed analysis: **36 timed bursts, 48
+requests, 1,536 outputs**, plus twelve warmup bursts / sixteen requests. The
+detached supervisor has exited. Registered benchmark jobs are stopped on all
+eleven hosts used across accepted/rejected attempts; owned control sockets are
+closed. VPN/SSH access was recovered and collection is complete.
 
-Final pool: 174/171/173/175/166/172/169/200; Qwen uses 174/171/172/169.
-csews170 drives requests without model work. Each model host uses eight P-cores.
-execLLM uses fixed-eight hidden shards/v1/baseline workers/chunks4; llama.cpp
-uses CPU RPC layer splitting. Both use owned dedicated SSH payload forwards.
-Fresh states, 32 outputs, 31 timed decode updates; total throughput uses one
-primary-controller monotonic barrier-to-all-replies interval. No cross-host
-timestamp subtraction. Initialization and collection are excluded from timing.
+Each engine/layout uses one correctness warmup and three resident timed bursts.
+Fresh states, fixed original prompt IDs, 32 outputs, 31 timed decode updates.
+Aggregate throughput uses one primary-controller monotonic barrier-to-all-replies
+interval; no cross-host timestamp subtraction. Initialization, snapshots and
+collection are excluded. Medians below are tokens/second.
 
-At the last successful check, three cases had completed on this pool and the
-four-node execLLM Qwen case was initializing. **The full matrix is not yet
-collected or validated. Do not publish partial values as final results.**
-`DISTRIBUTED_COMPLETE` plus a passing `analyze_distributed.py` are required before
-using the final summary. The remote supervisor is detached; local VPN loss does
-not establish that it stopped.
+| Model | Deployment | Requests | exec decode/request | llama decode/request | exec aggregate | llama aggregate |
+|---|---|---:|---:|---:|---:|---:|
+| Qwen3 32B | 2 nodes | 1 | 1.2653 | 0.9673 | 0.9059 | 0.9054 |
+| Qwen3 32B | 4 nodes | 1 | 1.6975 | 0.9622 | 0.9573 | 0.9028 |
+| Qwen3 32B | 2 × 2 nodes | 2 | 1.2686 | 0.9696 | 1.8066 | 1.8152 |
+| Llama 2 70B | 4 nodes | 1 | 0.8842 | 0.4549 | 0.6338 | 0.4379 |
+| Llama 2 70B | 8 nodes | 1 | 0.3878 | 0.4500 | 0.3236 | 0.4333 |
+| Llama 2 70B | 2 × 4 nodes | 2 | 0.8702 | 0.4548 | 1.2489 | 0.8746 |
 
-Earlier csews170 attempts were rejected by contention guards. csews199 rebooted
-during staging and was excluded. Replacement models passed full hashes. Repeated
-fresh control SSH sessions caused polkitd load: the corrected same-host phase
-control observed median/peak 47.1/54.9% during fresh calls versus 0/13.7% idle.
-Control connections now reuse owned sockets with two-hour lifetime and initial
-settling; payload forwards and contention guard thresholds are unchanged.
+- Separate groups nearly double aggregate throughput in **both** engines: Qwen
+  exec/llama gains 1.994×/2.005×; Llama 1.971×/1.997×. This is independent
+  request capacity, not proof that one request becomes twice as fast.
+- Qwen single-request decode gains 1.342× for execLLM at 2→4 nodes; llama.cpp
+  stays nearly flat (0.995×). Prefill is slower for execLLM, so its aggregate
+  comparison is much closer than decode alone.
+- Llama execLLM single-request decode **slows down** at 4→8 nodes (0.439×),
+  while llama.cpp remains nearly flat (0.989×). Recorded execLLM decode/blocked
+  medians are 35.061/17.105 s at four nodes and 79.929/67.362 s at eight.
+  Those totals implicate longer coordinator waits but cannot separate peer
+  execution, delivery and scheduling causes.
+- Qwen cross-engine greedy output agrees 32/32; Llama has only a nine-token
+  common prefix (9/32 position matches). Each engine matches its own references
+  across repeats/layouts; execLLM also matches original winning-score bits.
+  Quantization/arithmetic differ. Do not imply equal accuracy or bit identity.
 
-Current access blocker: VPN tunnel absent, SSH to csews170 and csews174 timed out.
-User has been asked to reconnect. Restore access, check the registered supervisor
-with `status.py`, then finish/collect/analyze/package. Final raw results stay in
-the private campaign; this site's changes are deferred to the other agent.
+Accepted placement:
+
+- Primary controller: csews170, E-core driver/API forwards, no model work.
+- Qwen: `[174,171]`, `[174,171,172,169]`, or `[174,171] + [172,169]`.
+- Llama single request: `[174,171,173,175]`, then that group plus
+  `[166,172,169,200]` for eight nodes.
+- Llama concurrent groups: `[174,171,173,175] + [166,172,169,168]` in **both**
+  engines. The added-group placement differs by one node from the eight-node
+  single-request placement. All are matching-specification i7-13700 / 1 GbE.
+- Each model node allows eight P-cores. Each process requests eight compute
+  threads. llama.cpp has N plus group-count model processes (coordinator plus
+  local RPC worker share a mask); execLLM has N. Helper/service thread counts
+  and exact PIDs/affinity are retained. Hidden Q8B32/v1/baseline/chunks4 versus
+  Q8_0 CPU RPC layer splitting, both through dedicated owned SSH forwards.
+- Model-host guards passed; minimum sampled available RAM 10.89 GiB. There were
+  320/69,382 transient busy intervals, below the sustained rejection threshold.
+  Primary driver activity is included in aggregate wall time but the separate
+  driver is outside model-host resource sampling. Three repeats on a shared LAN
+  do not establish a universal speedup.
+
+Rejected setup history relevant to reproduction: csews170 contention, csews199
+reboot during staging, csews200 repeated `kswapd0` guard during shard loading,
+and csews191 another-account Python load. csews168 replaced the last peer after
+full model/binary/library hashes and eligibility checks. Rejected attempts are
+not pooled. A first Llama tp8 setup lasted 531 s and hit the first peer’s
+300-second idle read limit; remaining execLLM deployments use the existing
+1800-second timeout. No inference arithmetic changed. Fresh control SSH
+sessions caused polkitd load in a same-host phase control; owned control
+connections now reuse sockets, with startup settling and unchanged load guards.
+
+Authoritative private-campaign artifacts:
+
+- `DISTRIBUTED_REPORT.md`: results, scaling, placement and limitations.
+- `distributed-summary.json`: exact medians/ranges, per-group rates, resource
+  summaries and output consistency; `distributed-runs.csv` retains repetitions.
+- `distributed-school-raw.tar.gz`: all accepted/rejected raw records, harnesses,
+  settings, TCP/NIC/CPU/memory records and input/source/binary identities.
+- `distributed-file-manifest.jsonl`, `distributed-archive.json`: per-file and
+  whole-archive SHA-256 verification. Pretrained weights are kept separately.
+- `collection-cleanup.json`, `control-ssh-cleanup.json`: verified shutdown.
+
+Extract the raw archive inside the campaign directory before rerunning
+`analyze_distributed.py` in a fresh checkout. `COLLECTED` and
+`DISTRIBUTED_COMPLETE` are present; analysis passed. Current measurements are
+complete; no access blocker remains. The site implementation is deferred to
+the other agent, per the user’s instruction.
 
 ## UI cautions for the later agent
 
