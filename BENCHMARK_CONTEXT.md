@@ -149,6 +149,22 @@ Extract the raw archive inside the campaign directory before rerunning
 complete; no access blocker remains. The site implementation is deferred to
 the other agent, per the user’s instruction.
 
+## Gemma 4 follow-up — compatibility only
+
+The user suggested Gemma 4 to include Magnitude. Checked source confirms a
+Magnitude `gemma4` adapter and llama.cpp implementation. Strata's actual
+compiled dispatcher returns `Unknown` for `gemma4`. Current execLLM packer
+rejects the official E2B and 12B configs: `gemma4_text` and
+`gemma4_unified_text` have no importer. No Gemma 4 inference timings exist.
+
+Private evidence: `results/kd-gemma4-check-20270101/README.md`, pinned official
+configs, exact packer errors and the compiled Strata dispatch probe. Gemma 4
+could broaden a Magnitude/llama.cpp comparison, but execLLM needs architecture
+implementation and reference validation first. E2B has about 5.1B parameters
+including embeddings; it is not a Gemma 3 1B replacement of the same size.
+School SSH is currently unavailable. Existing completed measurements above
+are unchanged. Keep this finding as context, without adding timing bars.
+
 ## UI cautions for the later agent
 
 Preserve original interactive charts and hardware tooltips. A previous draft
