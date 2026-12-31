@@ -9,7 +9,7 @@
   <link rel="icon" href="img/execllm-arch.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=school-20261231-2">
   <script src="horizon.js" defer></script>
-  <script src="app.js?v=school-20261231-2" defer></script>
+  <script src="app.js?v=school-native-pending-20261231" defer></script>
   <script src="model-scene.js" type="module"></script>
   <script data-goatcounter="https://execllm.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -85,10 +85,10 @@
     </section>
     <section data-hardware="Intel Core i7-13700 · csews170 · 4 P-core threads · Linux" id="results" aria-labelledby="results-title">
       <div class="heading"><h3 id="results-title">Gemma 3 1B on CPU</h3></div>
-      <label class="hardware-choice">Hardware <select id="cpu-system"><option value="school">School · Core i7-13700</option><option value="ryzen">Historical · Ryzen 9 8945HS</option></select></label>
+      <label class="hardware-choice">Hardware <select id="cpu-system"><option value="school">School · i7-13700 (portable build)</option><option value="ryzen">Historical · Ryzen 9 8945HS</option></select></label>
       <div class="toolbar"><div class="switch" role="group" aria-label="Performance metric"><button type="button" aria-pressed="true" data-metric="prefill">Prompt processing</button><button type="button" aria-pressed="false" data-metric="decode">Generation</button></div><span class="highlight" id="peak">Up to 1.91× faster</span></div>
       <div class="table-wrap"><table><caption class="sr-only">Gemma 3 1B performance against llama.cpp</caption><thead><tr><th>Gemma 3 1B</th><th>execLLM <small>tok/s</small></th><th>llama.cpp <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody id="comparisons"></tbody></table></div>
-      <p class="benchmark-note" id="cpu-method">School hardware · 31 Dec 2026. Generation counts 63 decode updates after the first output from prefill.</p>
+      <p class="benchmark-note" id="cpu-method">School portable-build baseline · 31 Dec 2026. Native-CPU remeasurement is in progress. Generation counts 63 decode updates.</p>
       <p class="benchmark-note"><a href="data/2026-12-31/gemma-school/GEMMA_REPORT.md">School results and numerical checks</a> · <a href="data/2026-12-31/gemma-school/gemma-school-raw.tgz">Raw runs</a></p>
       <noscript><p>School Q4, 64-token prompt: 480.00 vs 251.85 prompt tok/s; 44.53 vs 43.87 decode tok/s. Historical Ryzen results remain in the evidence archive.</p></noscript>
       <div class="support-wrap"><table class="support-table" id="gemma-engine-support">

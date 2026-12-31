@@ -17,7 +17,7 @@
 <main class="audit">
   <a href="../index.html#performance">← Performance</a>
   <h1>Which engines cover these tests?</h1>
-  <p>Checked 31 December 2026. This is a versioned source audit, not a new timing benchmark. The site's distributed plots contain execLLM results only; they do not establish a speedup over llama.cpp, Strata or Magnitude.</p>
+  <p>Checked 31 December 2026. The support findings are a versioned source audit; the separate school reports contain actual timing measurements. The site's distributed plots contain execLLM results only; they do not establish a speedup over llama.cpp, Strata or Magnitude.</p>
 
   <h2>Cross-machine CPU inference</h2>
   <p>The existing tests use Llama 2 70B and dense Qwen3 32B across separate i7-13700 machines with 31 GiB RAM and 1 GbE links. Their generation metric counts 31 decode updates; total throughput includes prefill and 32 generated outputs. Concurrent groups are independent requests, not a faster single request.</p>
@@ -40,7 +40,7 @@
     </tbody>
   </table></div>
   <p>There is no honest Gemma 3 timing to add for those Strata and Magnitude revisions without first implementing model support. Gemma 4 or a different Qwen model would be a different workload. “Unavailable” does not mean zero throughput. These support findings make no claim about other versions or future releases.</p>
-  <p>The original Ryzen machine is unavailable, so the user requested fresh school measurements. The site defaults to the school results. Generation is normalized to 63 decode updates for both engines; the raw native replies are retained. See the <a href="../data/2026-12-31/gemma-school/GEMMA_REPORT.md">new report, formats and FP32 reference checks</a>. No Intel Ultra laptop timing was substituted.</p>
+  <p>The original Ryzen machine is unavailable, so the user requested fresh school measurements. The site currently shows the measured portable-build school baseline. A remeasurement using native CPU instructions (including AVX-VNNI) is underway; the portable measurements will remain separately identifiable. Generation is normalized to 63 decode updates for both engines; the raw native replies are retained. See the <a href="../data/2026-12-31/gemma-school/GEMMA_REPORT.md">new report, formats and FP32 reference checks</a>. No Intel Ultra laptop timing was substituted.</p>
 
   <h2>Versions and reproducibility</h2>
   <ul>

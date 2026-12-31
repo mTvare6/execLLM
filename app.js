@@ -1,7 +1,7 @@
 const benchmarkSets = {
   school: {
     hardware: "Intel Core i7-13700 · csews170 · 4 P-core threads · Linux · 1 warmup + 3 timed repeats",
-    note: "School hardware · 31 Dec 2026. Generation counts 63 decode updates after the first output from prefill.",
+    note: "School portable-build baseline · 31 Dec 2026. A native-CPU comparison is running; this recorded baseline is retained separately. Generation counts 63 decode updates.",
     rows: [
     {
         "label": "Q8",
