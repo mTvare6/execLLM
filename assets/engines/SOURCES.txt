@@ -1,0 +1,7 @@
+Third-party engine marks used for identification in benchmark charts.
+
+Strata https://raw.githubusercontent.com/Niko1221/Strata/HEAD/app/desktop/src-tauri/icons/128x128.png
+Magnitude https://raw.githubusercontent.com/magnitudedev/magnitude/HEAD/assets/brand/icon-dark.svg
+llama.cpp https://raw.githubusercontent.com/ggml-org/llama-brand/master/logo/svg/icon/icon-dark.svg
+whisper.cpp is represented by an original audio waveform symbol.
+ONNX Runtime https://raw.githubusercontent.com/microsoft/onnxruntime/HEAD/ORT_icon_for_light_bg.png

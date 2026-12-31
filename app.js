@@ -5,13 +5,13 @@ const benchmarks = [
   { label: 'Q4', prompt: 512, prefill: [841.42, 458.52], decode: [74.47, 65.46] },
 ];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-function animateChart(figure, previousWidths = null) {
+function animateChart(figure, previousHeights = null) {
   figure.classList.remove('chart-pending');
   if (reducedMotion.matches) return;
   figure.querySelectorAll('.chart-bar').forEach((bar, index) => {
     bar.animate(
-      [{ width: previousWidths?.[index] || '0%' }, { width: bar.style.width }],
-      { duration: previousWidths ? 480 : 780, delay: previousWidths ? 0 : index * 35, fill: 'backwards', easing: 'cubic-bezier(.16,1,.3,1)' }
+      [{ height: previousHeights?.[index] || '0%' }, { height: bar.style.height }],
+      { duration: previousHeights ? 480 : 780, delay: previousHeights ? 0 : index * 35, fill: 'backwards', easing: 'cubic-bezier(.16,1,.3,1)' }
     );
   });
 }
@@ -22,37 +22,47 @@ const chartObserver = new IntersectionObserver(entries => {
     chartObserver.unobserve(entry.target);
   });
 }, { threshold: .15 });
-function drawChart(table, series, unit, direction, gainColumn = null) {
+const engineMarks = {
+  'execLLM': 'img/execllm-arch.svg',
+  'llama.cpp': 'assets/engines/llama.svg',
+  'Strata': 'assets/engines/strata.png',
+  'Magnitude': 'assets/engines/magnitude.svg',
+  'whisper.cpp': 'assets/engines/audio.svg',
+  'ONNX Runtime': 'assets/engines/onnx.png',
+};
+
+function engineLabel(name, showName = false) {
+  const label = document.createElement('span');
+  label.className = 'engine';
+  label.title = name;
+  const mark = new Image();
+  mark.alt = showName ? '' : name;
+  mark.src = engineMarks[name];
+  mark.addEventListener('error', () => label.replaceChildren(name));
+  label.append(mark);
+  if (showName) label.append(name);
+  return label;
+}
+document.querySelector('#engine-key').append(...Object.keys(engineMarks).map(name => engineLabel(name, true)));
+
+function drawChart(table, series, unit, gainColumn = null) {
   const holder = table.parentElement;
   const previousFigure = holder.querySelector('.performance-chart');
-  const previousWidths = previousFigure ? [...previousFigure.querySelectorAll('.chart-bar')].map(bar => `${bar.getBoundingClientRect().width / bar.parentElement.getBoundingClientRect().width * 100}%`) : null;
+  const previousHeights = previousFigure ? [...previousFigure.querySelectorAll('.chart-bar')].map(bar => `${bar.getBoundingClientRect().height / bar.parentElement.getBoundingClientRect().height * 100}%`) : null;
   if (previousFigure) chartObserver.unobserve(previousFigure);
   previousFigure?.remove();
   const rows = [...table.tBodies[0].rows];
   const maximum = Math.max(...rows.flatMap(row => series.map(item => Number(row.cells[item.column].textContent))));
   const figure = document.createElement('figure');
   figure.className = 'performance-chart';
-  if (!previousWidths) figure.classList.add('chart-pending');
+  figure.style.setProperty('--series', series.length);
+  if (!previousHeights) figure.classList.add('chart-pending');
   const caption = table.caption?.classList.contains('sr-only') ? '' : table.caption?.textContent.trim();
   if (caption) {
     const title = document.createElement('figcaption');
     title.textContent = caption;
     figure.append(title);
   }
-  const meta = document.createElement('div');
-  meta.className = 'chart-meta';
-  if (series.length > 1) {
-    const legend = document.createElement('div');
-    legend.className = 'chart-legend';
-    series.forEach((item, index) => {
-      const key = document.createElement('span');
-      key.className = `series-${index}`;
-      key.textContent = item.label;
-      legend.append(key);
-    });
-    meta.append(legend);
-  }
-  if (series.length > 1) figure.append(meta);
   rows.forEach(row => {
     const group = document.createElement('div');
     group.className = 'chart-row';
@@ -71,22 +81,22 @@ function drawChart(table, series, unit, direction, gainColumn = null) {
       gain.textContent = `${row.cells[gainColumn].textContent}×`;
       heading.append(gain);
     }
-    const rowHardware = row.querySelector('td:empty[data-hardware]')?.dataset.hardware || table.closest('section').dataset.hardware;
+    const rowHardware = table.closest('section').dataset.hardware;
     if (!row.cells[0].classList.contains('sr-only')) group.append(heading);
     series.forEach((item, index) => {
       const cell = row.cells[item.column];
+      const name = item.label === 'Baseline' ? label.textContent.replace(/ (FP32|Q8)$/, '') : item.label;
       const hardware = cell.dataset.hardware || rowHardware;
       const numeric = Number(cell.textContent.trim());
       const text = cell.dataset.display || cell.textContent.trim();
       const line = document.createElement('div');
       line.className = `chart-line series-${index}`;
-      line.setAttribute('aria-label', `${item.label}: ${text} ${unit}`);
+      line.setAttribute('aria-label', `${name}: ${text} ${unit}`);
       const track = document.createElement('div');
       track.className = 'chart-track';
-      track.setAttribute('aria-hidden', 'true');
       const bar = document.createElement('div');
       bar.className = 'chart-bar';
-      bar.style.width = `${numeric / maximum * 100}%`;
+      bar.style.height = `${numeric / maximum * 100}%`;
       if (cell.dataset.low) {
         const low = Number(cell.dataset.low);
         bar.style.setProperty('--range-start', `${low / numeric * 100}%`);
@@ -99,21 +109,24 @@ function drawChart(table, series, unit, direction, gainColumn = null) {
         value.type = 'button';
         value.dataset.hardware = hardware;
         value.setAttribute('aria-expanded', 'false');
-        value.setAttribute('aria-label', `${item.label}: ${text} ${unit}. Hardware details`);
+        value.setAttribute('aria-label', `${name}: ${text} ${unit}. Hardware details`);
       }
       value.append(document.createTextNode(text));
       const unitLabel = document.createElement('small');
       unitLabel.className = 'value-unit';
       unitLabel.textContent = unit;
       value.append(document.createTextNode(' '), unitLabel);
-      line.append(track, value);
+      bar.append(value);
+      line.append(track);
+      if (engineMarks[name]) line.append(engineLabel(name));
       group.append(line);
     });
+    if (table.closest('#speech')) label.textContent = label.textContent.replace('whisper.cpp ', '');
     figure.append(group);
   });
   table.hidden = true;
   holder.append(figure);
-  if (previousWidths) animateChart(figure, previousWidths);
+  if (previousHeights) animateChart(figure, previousHeights);
   else chartObserver.observe(figure);
 }
 const chart = document.querySelector('#comparisons');
@@ -123,7 +136,7 @@ function showMetric(metric) {
     row.innerHTML = `<th scope="row">${label}<span>${prompt}-token prompt</span></th><td>${values[0].toFixed(2)}</td><td>${values[1].toFixed(2)}</td><td>${(values[0] / values[1]).toFixed(2)}</td>`;
     return row;
   }));
-  drawChart(chart.closest('table'), [{ column: 1, label: 'execLLM' }, { column: 2, label: 'llama.cpp' }], 'tok/s', 'higher', 3);
+  drawChart(chart.closest('table'), [{ column: 1, label: 'execLLM' }, { column: 2, label: 'llama.cpp' }], 'tok/s', 3);
   document.querySelector('#peak').textContent = metric === 'prefill' ? 'Up to 2.37× faster' : 'Up to 1.15× faster';
   document.querySelectorAll('[data-metric]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.metric === metric)));
 }
@@ -133,19 +146,19 @@ const gpu = document.querySelector('#gpu-comparison');
 const engines = [...gpu.tHead.rows[0].cells].slice(1).map(cell => ({
   column: cell.cellIndex, label: cell.textContent,
 }));
-drawChart(gpu, engines, 'tok/s', 'higher');
+drawChart(gpu, engines, 'tok/s');
 
 const largeTables = document.querySelectorAll('[aria-labelledby="large-title"] table');
 const scalingModels = {
   llama: {
-    summary: 'Llama 2 70B across CPU workstations. A 68 GiB model payload, with 31 GiB RAM per machine.',
+    summary: '68 GiB of weights, 31 GiB of RAM per machine.',
     generation: [['4', '0.289', '1.00'], ['8', '0.409', '1.42']],
-    throughput: [['One four-node group', '0.208', '1.00'], ['Two four-node groups', '0.370', '1.78']],
+    throughput: [['1 × 4 PCs', '0.208', '1.00'], ['2 × 4 PCs', '0.370', '1.78']],
   },
   qwen: {
-    summary: 'Qwen3-32B runs across CPU workstations, with a model payload larger than the memory of any one node.',
+    summary: '32.42 GiB of weights, 31 GiB of RAM per machine.',
     generation: [['2', '0.782', '1.00'], ['4', '1.174', '1.50']],
-    throughput: [['One two-node group', '0.541', '1.00'], ['Two two-node groups', '1.041', '1.92']],
+    throughput: [['1 × 2 PCs', '0.541', '1.00'], ['2 × 2 PCs', '1.041', '1.92']],
   },
 };
 function showScale(name) {
@@ -162,15 +175,15 @@ function showScale(name) {
       });
       return row;
     }));
-    drawChart(largeTables[index], [{ column: 1, label: index ? 'Aggregate throughput' : 'Decode' }], 'tok/s', 'higher', 2);
+    drawChart(largeTables[index], [{ column: 1, label: index ? 'Aggregate throughput' : 'Decode' }], 'tok/s', 2);
   });
   document.querySelectorAll('[data-scale]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scale === name)));
 }
 document.querySelectorAll('[data-scale]').forEach(button => button.addEventListener('click', () => showScale(button.dataset.scale)));
 showScale('llama');
 const speechTables = document.querySelectorAll('#speech table');
-drawChart(speechTables[0], [{ column: 1, label: 'execLLM' }, { column: 2, label: 'Baseline' }], 's', 'lower', 3);
-drawChart(document.querySelector('#devices table'), [{ column: 1, label: 'Generation' }], 'tok/s', 'higher');
+drawChart(speechTables[0], [{ column: 1, label: 'execLLM' }, { column: 2, label: 'Baseline' }], 's', 3);
+
 
 const tooltip = document.querySelector('#hardware-tooltip');
 let activeHardware = null;

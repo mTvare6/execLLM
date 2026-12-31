@@ -46,9 +46,9 @@ if (renderer) {
 
   const model = new THREE.Group();
   scene.add(model);
-  const violet = new THREE.Color('#b5c5c9');
-  const acid = new THREE.Color('#bb9568');
-  const muted = new THREE.Color('#50738a');
+  const crystal = new THREE.Color('#75b5c4');
+  const pulse = new THREE.Color('#ffac6d');
+  const muted = new THREE.Color('#163648');
   const white = new THREE.Color('#eeeae0');
   const matrix = new THREE.Object3D();
   const tint = new THREE.Color();
@@ -67,16 +67,16 @@ if (renderer) {
 
   // Four compute surfaces sit beneath the actual layer groups.
   const machines = [];
-  const edgeMaterial = new THREE.LineBasicMaterial({ color: '#7c827b', transparent: true, opacity: .65 });
+  const edgeMaterial = new THREE.LineBasicMaterial({ color: '#7cb9cb', transparent: true, opacity: .65 });
   const baseGeometry = new THREE.BoxGeometry(1.28, .065, 1.95);
   for (let i = 0; i < 4; i++) {
     const machine = new THREE.Group();
-    const base = new THREE.Mesh(baseGeometry, new THREE.MeshStandardMaterial({ color: '#b7b3a6', roughness: .8 }));
+    const base = new THREE.Mesh(baseGeometry, new THREE.MeshStandardMaterial({ color: '#1d323c', roughness: .8 }));
     machine.add(base);
     machine.add(new THREE.LineSegments(new THREE.EdgesGeometry(baseGeometry), edgeMaterial));
     // Small physical contacts, without numbering or simulated hardware readings.
     for (let pin = 0; pin < 9; pin++) {
-      const contact = new THREE.Mesh(new THREE.BoxGeometry(.045, .016, .14), new THREE.MeshBasicMaterial({ color: '#b5c5c9' }));
+      const contact = new THREE.Mesh(new THREE.BoxGeometry(.045, .016, .14), new THREE.MeshBasicMaterial({ color: '#75b5c4' }));
       contact.position.set((pin - 4) * .12, -.015, .98);
       machine.add(contact);
     }
@@ -152,9 +152,9 @@ if (renderer) {
           matrix.updateMatrix();
           cells.setMatrixAt(index, matrix.matrix);
           const pattern = ((layer * 13 + row * 7 + col * 17) % 29) / 29;
-          tint.copy(muted).lerp(violet, .25 + pattern * .65);
+          tint.copy(muted).lerp(crystal, .25 + pattern * .65);
           const active = activation * (pattern > .25 ? 1 : .55 + combined * .35);
-          tint.lerp(acid, active);
+          tint.lerp(pulse, active);
           if (pattern > .94 && activation < .1) tint.lerp(white, .25);
           cells.setColorAt(index, tint);
         }
