@@ -1,0 +1,180 @@
+{
+  "id": "KD-gemma",
+  "title": "Gemma 3 1B on Intel Core i7-13700",
+  "hardware": "Linux, CPU only, four P-core threads",
+  "method": "Matched 64 or 512 prompt tokens. 64 output tokens with 63 timed generation updates. Medians of three timed requests per setting after warmup. No prefix reuse or drafting.",
+  "result": "execLLM led on both metrics for all four settings. Up to 1.39x prompt throughput and 1.09x decode versus native llama.cpp.",
+  "limits": "Different quantizers and formats. Identical source tensor bytes across mirrors were not independently verified. No claim of equal answers. Historical AMD Ryzen measurements use a separate protocol.",
+  "rows": [
+    {
+      "engine": "execLLM",
+      "precision": "q8",
+      "prompt_tokens": 64,
+      "prefill_tok_s": 368.1399789686232,
+      "decode_tok_s": 30.54555550499485,
+      "runs": [
+        {
+          "prefill_s": 0.157303633,
+          "decode_s": 2.061723629
+        },
+        {
+          "prefill_s": 0.173846916,
+          "decode_s": 2.062517115
+        },
+        {
+          "prefill_s": 0.174189956,
+          "decode_s": 2.062493183
+        }
+      ]
+    },
+    {
+      "engine": "llama.cpp",
+      "precision": "q8",
+      "prompt_tokens": 64,
+      "prefill_tok_s": 297.5789165337636,
+      "decode_tok_s": 29.07135032269199,
+      "runs": [
+        {
+          "prefill_s": 0.23267500000000002,
+          "decode_s": 2.1670819999999997
+        },
+        {
+          "prefill_s": 0.214905,
+          "decode_s": 2.164354
+        },
+        {
+          "prefill_s": 0.21506899999999998,
+          "decode_s": 2.1749229999999997
+        }
+      ]
+    },
+    {
+      "engine": "execLLM",
+      "precision": "q8",
+      "prompt_tokens": 512,
+      "prefill_tok_s": 363.8352711904571,
+      "decode_tok_s": 29.220079904033874,
+      "runs": [
+        {
+          "prefill_s": 1.40761275,
+          "decode_s": 2.156051599
+        },
+        {
+          "prefill_s": 1.4054268109999999,
+          "decode_s": 2.155770982
+        },
+        {
+          "prefill_s": 1.407230251,
+          "decode_s": 2.167817397
+        }
+      ]
+    },
+    {
+      "engine": "llama.cpp",
+      "precision": "q8",
+      "prompt_tokens": 512,
+      "prefill_tok_s": 324.3308301158913,
+      "decode_tok_s": 28.300145049473596,
+      "runs": [
+        {
+          "prefill_s": 1.578635,
+          "decode_s": 2.2242550000000003
+        },
+        {
+          "prefill_s": 1.5609490000000001,
+          "decode_s": 2.226137
+        },
+        {
+          "prefill_s": 1.5978160000000001,
+          "decode_s": 2.2363530000000003
+        }
+      ]
+    },
+    {
+      "engine": "execLLM",
+      "precision": "q4",
+      "prompt_tokens": 64,
+      "prefill_tok_s": 480.1131326582968,
+      "decode_tok_s": 45.027318717513324,
+      "runs": [
+        {
+          "prefill_s": 0.133539354,
+          "decode_s": 1.3991506
+        },
+        {
+          "prefill_s": 0.133301915,
+          "decode_s": 1.399172158
+        },
+        {
+          "prefill_s": 0.13320556,
+          "decode_s": 1.398764109
+        }
+      ]
+    },
+    {
+      "engine": "llama.cpp",
+      "precision": "q4",
+      "prompt_tokens": 64,
+      "prefill_tok_s": 346.2304163420756,
+      "decode_tok_s": 41.68155293557223,
+      "runs": [
+        {
+          "prefill_s": 0.18449100000000002,
+          "decode_s": 1.5115630000000002
+        },
+        {
+          "prefill_s": 0.184848,
+          "decode_s": 1.51146
+        },
+        {
+          "prefill_s": 0.184954,
+          "decode_s": 1.510726
+        }
+      ]
+    },
+    {
+      "engine": "execLLM",
+      "precision": "q4",
+      "prompt_tokens": 512,
+      "prefill_tok_s": 490.1971470769224,
+      "decode_tok_s": 42.28001606471491,
+      "runs": [
+        {
+          "prefill_s": 1.044477723,
+          "decode_s": 1.4900656589999999
+        },
+        {
+          "prefill_s": 1.043930906,
+          "decode_s": 1.488975392
+        },
+        {
+          "prefill_s": 1.05657907,
+          "decode_s": 1.492720761
+        }
+      ]
+    },
+    {
+      "engine": "llama.cpp",
+      "precision": "q4",
+      "prompt_tokens": 512,
+      "prefill_tok_s": 361.83489869329543,
+      "decode_tok_s": 38.73885950338012,
+      "runs": [
+        {
+          "prefill_s": 1.4184590000000001,
+          "decode_s": 1.641263
+        },
+        {
+          "prefill_s": 1.414201,
+          "decode_s": 1.613529
+        },
+        {
+          "prefill_s": 1.41501,
+          "decode_s": 1.626274
+        }
+      ]
+    }
+  ],
+  "revision": "5d5e1df",
+  "raw_archive_sha256": "1c0037ded9b35c82ae5bc67ae5b48835bdb6971fb9769d4bf3401530bfebc401"
+}

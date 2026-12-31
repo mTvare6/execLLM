@@ -91,7 +91,7 @@ dd { color: var(--soft); font-size: 15px; margin-top: 8px; }
 .family-list { padding: 0; list-style: none; }
 .family-list li { display: inline; }
 .family-list li:not(:last-child)::after { content: ', '; }
-.toolbar,.scale-models { margin-top: 6px; }
+.toolbar,#scale .switch { margin-top: 6px; }
 .switch { gap: 24px; width: fit-content; border-bottom: 1px solid var(--rule); }
 .switch button { font-size: 14px; color: var(--soft); padding: 10px 0; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .switch button[aria-pressed=true],.switch button:hover { color: var(--text); border-color: var(--ice); }
@@ -136,13 +136,11 @@ button.chart-value:hover,button.chart-value:focus-visible { text-decoration: und
 #gpu .value-unit, #results .value-unit { display:block; }
 #results .chart-row-heading, #speech .chart-row-heading { flex-direction: column; align-items: flex-start; font-size: 12px; gap: 2px; }
 #results .chart-label { font-size: 11px; }
-#scale { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap: 18px; }
-#scale > :not(.table-wrap) { grid-column: 1/-1; }
-#scale .performance-chart { grid-template-columns: repeat(2,minmax(0,80px)); justify-content: center; gap: 32px 0; --pitch: 80px; }
-figcaption { border-bottom: 1px solid var(--rule); padding-bottom: 7px; }
-#scale .chart-row-heading { grid-row:3; border:0; padding:0; margin:0; flex-direction:column; gap:1px; padding-top:5px; height:38px; justify-content:flex-start; font-size:12px; }
-#scale .chart-row:first-of-type .chart-gain { display:none; }
-#speech .performance-chart { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#scale .performance-chart, #speech .performance-chart { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#scale .performance-chart { column-gap: 12px; }
+#scale .value-unit { display: block; }
+#scale .chart-row-heading { font-size: 12px; gap: 2px; margin-bottom: 38px; }
+#scale .chart-label, #scale .chart-gain { white-space: nowrap; }
 @media(max-width:960px) {
   #performance { column-gap:24px; }
   .performance-chart { column-gap:14px; }
@@ -155,6 +153,7 @@ figcaption { border-bottom: 1px solid var(--rule); padding-bottom: 7px; }
   #scale .performance-chart,#results .performance-chart { --plot:100px; }
   #gpu .performance-chart { --plot:122px; }
   #gpu .table-wrap { margin-top:14px; }
+  #results .toolbar { flex-wrap: wrap; }
   #engine-key { display:grid; grid-template-columns:repeat(3,1fr); gap:12px 6px; }
   #engine-key .engine { justify-content:flex-start; }
 }
@@ -163,8 +162,10 @@ figcaption { border-bottom: 1px solid var(--rule); padding-bottom: 7px; }
   .chart-row-heading,figcaption,.legend,#performance .switch button,.highlight { font-size:12px; }
   .chart-value .value-unit { display:block; }
   .chart-row-heading { margin-bottom:38px; }
-  #scale { column-gap:14px; }
-  #scale .performance-chart { row-gap:38px; }
+  #scale .performance-chart { column-gap: 8px; }
+  #scale .chart-row-heading { flex-direction: column; align-items: flex-start; }
+  #scale .chart-value { font-size: 11px; }
+  #results .toolbar { justify-content: flex-start; column-gap: 24px; }
   #speech .performance-chart { --plot:85px; column-gap:10px; }
 
   .highlight { display:none; }

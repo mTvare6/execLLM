@@ -7,9 +7,9 @@
   <meta name="description" content="Private AI on the hardware you own. Run language and speech models locally, connect your apps, and scale across machines. Request access.">
   <title>execLLM — Local AI on the hardware you already own</title>
   <link rel="icon" href="img/execllm-arch.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=kd-20270101">
   <script src="horizon.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=kd-20270101" defer></script>
   <script src="model-scene.js" type="module"></script>
   <script data-goatcounter="https://execllm.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -67,15 +67,26 @@
     </section>
     <section data-hardware="Intel Core i7-13700 workstations · 31 GiB RAM per node · 8 performance-core workers per node · Linux" id="scale" aria-labelledby="large-title">
       <div class="heading"><h3 id="large-title">Distributed inference</h3></div>
-      <p class="benefit-line" id="scale-summary">Llama 2 70B across CPU workstations. A 68 GiB model payload, with 31 GiB RAM per machine.</p>
-      <div class="scale-models switch" role="group" aria-label="Distributed model"><button type="button" data-scale="llama" aria-pressed="true">Llama 2 70B</button><button type="button" data-scale="qwen" aria-pressed="false">Qwen3 32B</button></div>
-      <div class="table-wrap"><table><caption>Generation</caption><thead><tr><th>Nodes</th><th>Decode <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody><tr><th>4</th><td>0.289</td><td>1.00</td></tr><tr><th>8</th><td>0.409</td><td>1.42</td></tr></tbody></table></div>
-      <div class="table-wrap subtable"><table><caption>Total throughput</caption><thead><tr><th>Deployment</th><th>Throughput <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody><tr><th>One four-node group</th><td>0.208</td><td>1.00</td></tr><tr><th>Two four-node groups</th><td>0.370</td><td>1.78</td></tr></tbody></table></div>
+      <div class="switch" role="group" aria-label="Distributed model"><button type="button" data-scale="llama" aria-pressed="true">Llama 2 70B</button><button type="button" data-scale="qwen" aria-pressed="false">Qwen3 32B</button></div>
+      <div class="switch" role="group" aria-label="Distributed metric"><button type="button" data-rate="decode" aria-pressed="true">Generation per request</button><button type="button" data-rate="aggregate" aria-pressed="false">Total throughput</button></div>
+      <div class="table-wrap"><table>
+        <caption class="sr-only">Llama 2 70B generation per request</caption>
+        <thead><tr><th>Deployment</th><th>execLLM (tok/s)</th><th>llama.cpp (tok/s)</th><th>Ratio</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">4 PCs</th><td>0.8842</td><td>0.4549</td><td>1.94</td></tr>
+          <tr><th scope="row">8 PCs</th><td>0.3878</td><td>0.4500</td><td>0.86</td></tr>
+          <tr><th scope="row">2 × 4 PCs</th><td>0.8702</td><td>0.4548</td><td>1.91</td></tr>
+        </tbody>
+      </table></div>
     </section>
     <section data-hardware="AMD Ryzen 9 8945HS · 4 CPU threads · Linux" id="results" aria-labelledby="results-title">
       <div class="heading"><h3 id="results-title">Gemma 3 1B on CPU</h3></div>
 
-      <div class="toolbar"><div class="switch" role="group" aria-label="Performance metric"><button type="button" aria-pressed="true" data-metric="prefill">Prompt processing</button><button type="button" aria-pressed="false" data-metric="decode">Generation</button></div><span class="highlight" id="peak">Up to 2.37× faster</span></div>
+      <div class="toolbar">
+        <div class="switch" role="group" aria-label="CPU"><button type="button" data-cpu="amd" aria-pressed="true">AMD Ryzen 9</button><button type="button" data-cpu="intel" aria-pressed="false">Intel Core i7</button></div>
+        <div class="switch" role="group" aria-label="Performance metric"><button type="button" aria-pressed="true" data-metric="prefill">Prompt processing</button><button type="button" aria-pressed="false" data-metric="decode">Generation</button></div>
+        <span class="highlight" id="peak" aria-live="polite">Up to 2.37× faster</span>
+      </div>
       <div class="table-wrap"><table><caption class="sr-only">Gemma 3 1B performance against llama.cpp</caption><thead><tr><th>Gemma 3 1B</th><th>execLLM <small>tok/s</small></th><th>llama.cpp <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody id="comparisons"></tbody></table></div>
       <noscript><p>Prompt processing: 760.20 vs 320.54 tok/s. 2.37× faster.</p></noscript>
     </section>

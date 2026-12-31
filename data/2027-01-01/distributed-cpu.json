@@ -1,0 +1,376 @@
+{
+  "id": "KD-distributed",
+  "title": "Qwen3 32B and Llama 2 70B on Intel Core i7-13700 CPU workstations",
+  "hardware": "Linux, 8 P-cores per model host, 31 GiB RAM per host, gigabit Ethernet",
+  "method": "Three timed bursts per layout and engine after warmup. One request per group. Median per-request decode uses 31 updates. Aggregate throughput counts 32 outputs per request divided by time from release to all replies including prompt and dispatch. Each two-group layout uses independent copies.",
+  "models": {
+    "qwen": "Qwen3-32B",
+    "llama": "Llama 2 70B"
+  },
+  "result": "On four machines execLLM achieved 1.94x the Llama decode rate and 1.76x the Qwen decode rate of llama.cpp. Splitting Llama across eight machines slowed execLLM. Two four-machine groups achieved 1.43x the aggregate output of llama.cpp.",
+  "limits": "Same source checkpoints. execLLM Q8B32 hidden splitting and llama.cpp GGUF Q8_0 RPC layer placement use different arithmetic. Greedy tokens agreed across engines at 32 of 32 positions for Qwen and 9 of 32 for Llama. Within each engine, layouts and repeats matched. No equivalent distributed CPU measurement for Strata or Magnitude.",
+  "rows": [
+    {
+      "family": "qwen",
+      "layout": "tp2",
+      "engine": "execLLM",
+      "nodes": 2,
+      "concurrent_requests": 1,
+      "aggregate_tok_s": 0.9058748974818654,
+      "decode_tok_s": 1.26530008691592,
+      "bursts": [
+        {
+          "wall_seconds": 34.992695713,
+          "decode_seconds": [
+            24.359306346
+          ]
+        },
+        {
+          "wall_seconds": 35.324966051,
+          "decode_seconds": [
+            24.500116866
+          ]
+        },
+        {
+          "wall_seconds": 35.654704309,
+          "decode_seconds": [
+            24.68758878
+          ]
+        }
+      ]
+    },
+    {
+      "family": "qwen",
+      "layout": "tp2",
+      "engine": "llama.cpp",
+      "nodes": 2,
+      "concurrent_requests": 1,
+      "aggregate_tok_s": 0.9053595068181107,
+      "decode_tok_s": 0.9672794933502343,
+      "bursts": [
+        {
+          "wall_seconds": 35.345075364,
+          "decode_seconds": [
+            32.048648
+          ]
+        },
+        {
+          "wall_seconds": 35.256486751,
+          "decode_seconds": [
+            32.0331
+          ]
+        },
+        {
+          "wall_seconds": 35.365752058,
+          "decode_seconds": [
+            32.059152
+          ]
+        }
+      ]
+    },
+    {
+      "family": "qwen",
+      "layout": "tp4",
+      "engine": "execLLM",
+      "nodes": 4,
+      "concurrent_requests": 1,
+      "aggregate_tok_s": 0.9573468049672694,
+      "decode_tok_s": 1.6974856761452233,
+      "bursts": [
+        {
+          "wall_seconds": 33.425713476,
+          "decode_seconds": [
+            18.194472209
+          ]
+        },
+        {
+          "wall_seconds": 33.105991609,
+          "decode_seconds": [
+            18.262304322
+          ]
+        },
+        {
+          "wall_seconds": 34.127781842,
+          "decode_seconds": [
+            18.529402229
+          ]
+        }
+      ]
+    },
+    {
+      "family": "qwen",
+      "layout": "tp4",
+      "engine": "llama.cpp",
+      "nodes": 4,
+      "concurrent_requests": 1,
+      "aggregate_tok_s": 0.9027731884711081,
+      "decode_tok_s": 0.9621610609197552,
+      "bursts": [
+        {
+          "wall_seconds": 35.446334039,
+          "decode_seconds": [
+            32.203564
+          ]
+        },
+        {
+          "wall_seconds": 35.470771501,
+          "decode_seconds": [
+            32.22134
+          ]
+        },
+        {
+          "wall_seconds": 35.44622224,
+          "decode_seconds": [
+            32.219138
+          ]
+        }
+      ]
+    },
+    {
+      "family": "qwen",
+      "layout": "two_tp2",
+      "engine": "execLLM",
+      "nodes": 4,
+      "concurrent_requests": 2,
+      "aggregate_tok_s": 1.806618321267755,
+      "decode_tok_s": 1.2686177687868354,
+      "bursts": [
+        {
+          "wall_seconds": 35.425302205,
+          "decode_seconds": [
+            24.335592527,
+            24.527173352
+          ]
+        },
+        {
+          "wall_seconds": 35.300886278,
+          "decode_seconds": [
+            24.472227985,
+            24.39996746
+          ]
+        },
+        {
+          "wall_seconds": 36.143769921,
+          "decode_seconds": [
+            24.311394573,
+            24.563024194
+          ]
+        }
+      ]
+    },
+    {
+      "family": "qwen",
+      "layout": "two_tp2",
+      "engine": "llama.cpp",
+      "nodes": 4,
+      "concurrent_requests": 2,
+      "aggregate_tok_s": 1.8151851318838181,
+      "decode_tok_s": 0.9695890843053859,
+      "bursts": [
+        {
+          "wall_seconds": 35.258111625,
+          "decode_seconds": [
+            31.983875,
+            31.980027
+          ]
+        },
+        {
+          "wall_seconds": 35.228710268,
+          "decode_seconds": [
+            31.964591,
+            31.91563
+          ]
+        },
+        {
+          "wall_seconds": 35.318870498,
+          "decode_seconds": [
+            32.018095,
+            31.940055
+          ]
+        }
+      ]
+    },
+    {
+      "family": "llama",
+      "layout": "tp4",
+      "engine": "execLLM",
+      "nodes": 4,
+      "concurrent_requests": 1,
+      "aggregate_tok_s": 0.6338122111602739,
+      "decode_tok_s": 0.8841722286932298,
+      "bursts": [
+        {
+          "wall_seconds": 50.488140551,
+          "decode_seconds": [
+            34.995247253
+          ]
+        },
+        {
+          "wall_seconds": 50.273551219,
+          "decode_seconds": [
+            35.061042401
+          ]
+        },
+        {
+          "wall_seconds": 51.56313752,
+          "decode_seconds": [
+            35.110270262
+          ]
+        }
+      ]
+    },
+    {
+      "family": "llama",
+      "layout": "tp4",
+      "engine": "llama.cpp",
+      "nodes": 4,
+      "concurrent_requests": 1,
+      "aggregate_tok_s": 0.43791251931941827,
+      "decode_tok_s": 0.4549173995471576,
+      "bursts": [
+        {
+          "wall_seconds": 73.255730067,
+          "decode_seconds": [
+            68.115694
+          ]
+        },
+        {
+          "wall_seconds": 73.073955615,
+          "decode_seconds": [
+            68.144239
+          ]
+        },
+        {
+          "wall_seconds": 73.037681941,
+          "decode_seconds": [
+            68.14929099999999
+          ]
+        }
+      ]
+    },
+    {
+      "family": "llama",
+      "layout": "tp8",
+      "engine": "execLLM",
+      "nodes": 8,
+      "concurrent_requests": 1,
+      "aggregate_tok_s": 0.32356169230793375,
+      "decode_tok_s": 0.3878423978860394,
+      "bursts": [
+        {
+          "wall_seconds": 98.899223118,
+          "decode_seconds": [
+            79.92937381
+          ]
+        },
+        {
+          "wall_seconds": 100.867787793,
+          "decode_seconds": [
+            80.293436678
+          ]
+        },
+        {
+          "wall_seconds": 94.662266639,
+          "decode_seconds": [
+            76.042086763
+          ]
+        }
+      ]
+    },
+    {
+      "family": "llama",
+      "layout": "tp8",
+      "engine": "llama.cpp",
+      "nodes": 8,
+      "concurrent_requests": 1,
+      "aggregate_tok_s": 0.4332620127506113,
+      "decode_tok_s": 0.4499823236782368,
+      "bursts": [
+        {
+          "wall_seconds": 74.053898184,
+          "decode_seconds": [
+            68.86747
+          ]
+        },
+        {
+          "wall_seconds": 73.858309887,
+          "decode_seconds": [
+            68.891595
+          ]
+        },
+        {
+          "wall_seconds": 73.831136709,
+          "decode_seconds": [
+            68.893326
+          ]
+        }
+      ]
+    },
+    {
+      "family": "llama",
+      "layout": "two_tp4",
+      "engine": "execLLM",
+      "nodes": 8,
+      "concurrent_requests": 2,
+      "aggregate_tok_s": 1.2489419008124432,
+      "decode_tok_s": 0.8702420508685973,
+      "bursts": [
+        {
+          "wall_seconds": 50.883005025,
+          "decode_seconds": [
+            35.180546804,
+            35.93632625
+          ]
+        },
+        {
+          "wall_seconds": 51.779985553,
+          "decode_seconds": [
+            34.879108565,
+            36.107301112
+          ]
+        },
+        {
+          "wall_seconds": 51.24337646,
+          "decode_seconds": [
+            35.313661516,
+            36.375316099
+          ]
+        }
+      ]
+    },
+    {
+      "family": "llama",
+      "layout": "two_tp4",
+      "engine": "llama.cpp",
+      "nodes": 8,
+      "concurrent_requests": 2,
+      "aggregate_tok_s": 0.8745653362673017,
+      "decode_tok_s": 0.4548307790425434,
+      "bursts": [
+        {
+          "wall_seconds": 73.328386988,
+          "decode_seconds": [
+            68.12290700000001,
+            68.14357399999999
+          ]
+        },
+        {
+          "wall_seconds": 73.179209541,
+          "decode_seconds": [
+            68.170865,
+            68.233216
+          ]
+        },
+        {
+          "wall_seconds": 73.175404965,
+          "decode_seconds": [
+            68.142045,
+            68.192338
+          ]
+        }
+      ]
+    }
+  ],
+  "revision": "5d5e1df",
+  "raw_archive_sha256": "9c8a69ceab42f6507dd670043e18600d197498878982255e0e2c7e1f5eef6f1f"
+}

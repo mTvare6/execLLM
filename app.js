@@ -1,9 +1,29 @@
-const benchmarks = [
+const ryzen = [
   { label: 'Q8', prompt: 64, prefill: [760.20, 320.54], decode: [54.25, 47.52] },
   { label: 'Q8', prompt: 512, prefill: [776.01, 384.35], decode: [51.97, 45.88] },
   { label: 'Q4', prompt: 64, prefill: [815.98, 407.14], decode: [78.82, 68.27] },
   { label: 'Q4', prompt: 512, prefill: [841.42, 458.52], decode: [74.47, 65.46] },
 ];
+// data/2027-01-01/gemma-cpu.json and distributed-cpu.json. Rates are
+// ordered [execLLM, llama.cpp]. Round only after computing the ratios.
+const intel = [
+  { label: 'Q8', prompt: 64, prefill: [368.139979, 297.578917], decode: [30.545556, 29.07135] },
+  { label: 'Q8', prompt: 512, prefill: [363.835271, 324.33083], decode: [29.22008, 28.300145] },
+  { label: 'Q4', prompt: 64, prefill: [480.113133, 346.230416], decode: [45.027319, 41.681553] },
+  { label: 'Q4', prompt: 512, prefill: [490.197147, 361.834899], decode: [42.280016, 38.73886] },
+];
+const scalingModels = {
+  llama: [
+    { label: '4 PCs', decode: [0.884172, 0.454917], aggregate: [0.633812, 0.437913] },
+    { label: '8 PCs', decode: [0.387842, 0.449982], aggregate: [0.323562, 0.433262] },
+    { label: '2 × 4 PCs', decode: [0.870242, 0.454831], aggregate: [1.248942, 0.874565] },
+  ],
+  qwen: [
+    { label: '2 PCs', decode: [1.2653, 0.967279], aggregate: [0.905875, 0.90536] },
+    { label: '4 PCs', decode: [1.697486, 0.962161], aggregate: [0.957347, 0.902773] },
+    { label: '2 × 2 PCs', decode: [1.268618, 0.969589], aggregate: [1.806618, 1.815185] },
+  ],
+};
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function animateChart(figure, previousHeights = null) {
   figure.classList.remove('chart-pending');
@@ -58,6 +78,7 @@ function drawChart(table, series, unit, gainColumn = null) {
   figure.style.setProperty('--series', series.length);
   if (!previousHeights) figure.classList.add('chart-pending');
   const caption = table.caption?.classList.contains('sr-only') ? '' : table.caption?.textContent.trim();
+  if (table.caption) figure.setAttribute('aria-label', table.caption.textContent.trim());
   if (caption) {
     const title = document.createElement('figcaption');
     title.textContent = caption;
@@ -71,9 +92,6 @@ function drawChart(table, series, unit, gainColumn = null) {
     const label = document.createElement('span');
     label.className = 'chart-label';
     label.textContent = [...row.cells[0].childNodes].map(node => node.textContent.trim()).filter(Boolean).join(' · ');
-    if (table.tHead.rows[0].cells[0].textContent.trim() === 'Nodes') {
-      label.textContent += label.textContent === '1' ? ' node' : ' nodes';
-    }
     heading.append(label);
     if (gainColumn !== null) {
       const gain = document.createElement('span');
@@ -81,7 +99,7 @@ function drawChart(table, series, unit, gainColumn = null) {
       gain.textContent = `${row.cells[gainColumn].textContent}×`;
       heading.append(gain);
     }
-    const rowHardware = table.closest('section').dataset.hardware;
+    const rowHardware = row.dataset.hardware || table.closest('section').dataset.hardware;
     if (!row.cells[0].classList.contains('sr-only')) group.append(heading);
     series.forEach((item, index) => {
       const cell = row.cells[item.column];
@@ -109,7 +127,7 @@ function drawChart(table, series, unit, gainColumn = null) {
         value.type = 'button';
         value.dataset.hardware = hardware;
         value.setAttribute('aria-expanded', 'false');
-        value.setAttribute('aria-label', `${name}: ${text} ${unit}. Hardware details`);
+        value.setAttribute('aria-label', `${label.textContent}, ${name}: ${text} ${unit}. Hardware details`);
       }
       value.append(document.createTextNode(text));
       const unitLabel = document.createElement('small');
@@ -129,58 +147,69 @@ function drawChart(table, series, unit, gainColumn = null) {
   if (previousHeights) animateChart(figure, previousHeights);
   else chartObserver.observe(figure);
 }
-const chart = document.querySelector('#comparisons');
-function showMetric(metric) {
-  chart.replaceChildren(...benchmarks.map(({ label, prompt, [metric]: values }) => {
+const comparisonEngines = [{ column: 1, label: 'execLLM' }, { column: 2, label: 'llama.cpp' }];
+function compare(section, data, metric, decimals, hardware) {
+  const table = section.querySelector('table');
+  const selected = [...section.querySelectorAll('[aria-pressed=true]')];
+  table.caption.textContent = [section.querySelector('h3').textContent, ...selected.map(b => b.textContent)].join(', ');
+  table.tBodies[0].replaceChildren(...data.map(({ label, prompt, [metric]: rates }) => {
     const row = document.createElement('tr');
-    row.innerHTML = `<th scope="row">${label}<span>${prompt}-token prompt</span></th><td>${values[0].toFixed(2)}</td><td>${values[1].toFixed(2)}</td><td>${(values[0] / values[1]).toFixed(2)}</td>`;
+    const title = document.createElement('th');
+    title.scope = 'row';
+    title.textContent = label;
+    if (prompt) {
+      const length = document.createElement('span');
+      length.textContent = prompt + '-token prompt';
+      title.append(length);
+    }
+    row.append(title);
+    row.dataset.hardware = hardware + (label.includes('×') ? ' · Two independent groups, one request each' : '');
+    for (const value of [...rates.map(rate => rate.toFixed(decimals)), (rates[0] / rates[1]).toFixed(2)]) {
+      row.insertCell().textContent = value;
+    }
     return row;
   }));
-  drawChart(chart.closest('table'), [{ column: 1, label: 'execLLM' }, { column: 2, label: 'llama.cpp' }], 'tok/s', 3);
-  document.querySelector('#peak').textContent = metric === 'prefill' ? 'Up to 2.37× faster' : 'Up to 1.15× faster';
-  document.querySelectorAll('[data-metric]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.metric === metric)));
+  drawChart(table, comparisonEngines, 'tok/s', 3);
 }
-document.querySelectorAll('[data-metric]').forEach(button => button.addEventListener('click', () => showMetric(button.dataset.metric)));
-showMetric('prefill');
+
+function bindComparison(selector, render) {
+  const section = document.querySelector(selector);
+  const active = key => section.querySelector('[data-' + key + '][aria-pressed=true]').dataset[key];
+  section.querySelectorAll('.switch button').forEach(button => {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      button.parentElement.querySelector('[aria-pressed=true]').setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-pressed', 'true');
+      render(section, active);
+    });
+  });
+  render(section, active);
+}
+
+bindComparison('#results', (section, active) => {
+  const metric = active('metric');
+  const useIntel = active('cpu') === 'intel';
+  const data = useIntel ? intel : ryzen;
+  const hardware = useIntel ? 'Intel Core i7-13700 · 4 P-core threads · Linux · native CPU builds' : section.dataset.hardware;
+  compare(section, data, metric, 2, hardware);
+  const peak = Math.max(...data.map(row => row[metric][0] / row[metric][1]));
+  document.querySelector('#peak').textContent = 'Up to ' + peak.toFixed(2) + '× faster';
+});
+
+bindComparison('#scale', (section, active) => {
+  const metric = active('rate');
+  const model = active('scale');
+  const weights = model === 'llama' ? '68.26 GiB' : '32.42 GiB';
+  const timing = metric === 'decode' ? 'Decode per request' : 'Combined output including prompt time';
+  compare(section, scalingModels[model], metric, 4, section.dataset.hardware + ' · ' + weights + ' Q8 weights · ' + timing);
+});
+
 const gpu = document.querySelector('#gpu-comparison');
 const engines = [...gpu.tHead.rows[0].cells].slice(1).map(cell => ({
   column: cell.cellIndex, label: cell.textContent,
 }));
 drawChart(gpu, engines, 'tok/s');
 
-const largeTables = document.querySelectorAll('[aria-labelledby="large-title"] table');
-const scalingModels = {
-  llama: {
-    summary: '68 GiB of weights, 31 GiB of RAM per machine.',
-    generation: [['4', '0.289', '1.00'], ['8', '0.409', '1.42']],
-    throughput: [['1 × 4 PCs', '0.208', '1.00'], ['2 × 4 PCs', '0.370', '1.78']],
-  },
-  qwen: {
-    summary: '32.42 GiB of weights, 31 GiB of RAM per machine.',
-    generation: [['2', '0.782', '1.00'], ['4', '1.174', '1.50']],
-    throughput: [['1 × 2 PCs', '0.541', '1.00'], ['2 × 2 PCs', '1.041', '1.92']],
-  },
-};
-function showScale(name) {
-  const data = scalingModels[name];
-  document.querySelector('#scale-summary').textContent = data.summary;
-  [data.generation, data.throughput].forEach((rows, index) => {
-    largeTables[index].tBodies[0].replaceChildren(...rows.map(values => {
-      const row = document.createElement('tr');
-      values.forEach((value, col) => {
-        const cell = document.createElement(col ? 'td' : 'th');
-        cell.textContent = value;
-        if (!col) cell.scope = 'row';
-        row.append(cell);
-      });
-      return row;
-    }));
-    drawChart(largeTables[index], [{ column: 1, label: index ? 'Aggregate throughput' : 'Decode' }], 'tok/s', 2);
-  });
-  document.querySelectorAll('[data-scale]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scale === name)));
-}
-document.querySelectorAll('[data-scale]').forEach(button => button.addEventListener('click', () => showScale(button.dataset.scale)));
-showScale('llama');
 const speechTables = document.querySelectorAll('#speech table');
 drawChart(speechTables[0], [{ column: 1, label: 'execLLM' }, { column: 2, label: 'Baseline' }], 's', 3);
 
