@@ -1,2 +1,0 @@
-# Evidence snapshots and CSVs retain the exact bytes their SHA256 describes.
-/data/** -text

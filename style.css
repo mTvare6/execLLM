@@ -142,18 +142,6 @@ button.chart-value:hover,button.chart-value:focus-visible { text-decoration: und
 figcaption { border-bottom: 1px solid var(--rule); padding-bottom: 7px; }
 #scale .chart-row-heading { grid-row:3; border:0; padding:0; margin:0; flex-direction:column; gap:1px; padding-top:5px; height:38px; justify-content:flex-start; font-size:12px; }
 #scale .chart-row:first-of-type .chart-gain { display:none; }
-.support-wrap { margin-top: 24px; min-width: 0; overflow-x: auto; }
-.support-table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.45; text-align: left; }
-.support-table caption { text-align: left; color: var(--text); padding-bottom: 9px; }
-.support-table th,.support-table td { border-bottom: 1px solid var(--rule); padding: 9px 8px 9px 0; vertical-align: top; }
-.support-table thead th { color: var(--soft); font-weight: 400; }
-.support-table tbody th { font-weight: 500; white-space: nowrap; }
-.support-table strong { font-weight: 500; }
-.support-table td span { display: block; color: var(--soft); margin-top: 3px; }
-.benchmark-note { color: var(--soft); font-size: 12px; line-height: 1.5; margin-top: 12px; }
-.benchmark-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-.hardware-choice { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:14px 0; color:var(--soft); font-size:12px; }
-.hardware-choice select { font:inherit; color:var(--text); background:var(--night); border:1px solid var(--rule); border-radius:3px; padding:6px 8px; max-width:100%; }
 #speech .performance-chart { grid-template-columns: repeat(3,minmax(0,1fr)); }
 @media(max-width:960px) {
   #performance { column-gap:24px; }

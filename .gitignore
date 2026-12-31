@@ -1,5 +1,2 @@
 .agents/
 .impeccable/
-
-__pycache__/
-*.pyc
