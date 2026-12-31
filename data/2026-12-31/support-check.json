@@ -1,0 +1,24 @@
+{
+  "scope": "Pinned source audit and architecture-dispatch check; no inference timings",
+  "magnitude_registered_families": [
+    "deepseek41",
+    "ergo",
+    "gemma4",
+    "glm5next",
+    "inkling2",
+    "lfm2",
+    "llama",
+    "muse_glimmer",
+    "nemochonk",
+    "nemotron_h",
+    "qwen35",
+    "qwen4exp"
+  ],
+  "gemma3_registered_in_magnitude": false,
+  "strata_architecture_probe": [
+    "gemma3: unknown",
+    "llama: unknown",
+    "qwen3: unknown"
+  ],
+  "all_source_hashes_match": true
+}

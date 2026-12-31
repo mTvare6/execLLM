@@ -1,0 +1,237 @@
+[
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/Cargo.toml",
+    "bytes": 3623,
+    "sha256": "ac5eed3abff5ef973497220c4178bb628da013d4fed815e5b528b6518af16c1b"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/common/src/lib.rs",
+    "bytes": 831,
+    "sha256": "1f5973ee903a9861fdf5275e4c7031fdfbc0964da89d06ccd15e867842a07278"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/contracts/src/family.rs",
+    "bytes": 6036,
+    "sha256": "d5801850d3cb71a08582ff4e65633532b64f5ae6d8897021f0cdc6c98ec9be67"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/contracts/src/lib.rs",
+    "bytes": 144732,
+    "sha256": "5e4599bdbeac1ca728ead40d1b2851bd69376a96555a0c394f0581331738bf64"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/deepseek41/src/family.rs",
+    "bytes": 2240,
+    "sha256": "62eec2247b887d06fd1df969ab5c937e2b11df8eb9fd7a229f45972e11f2afa7"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/deepseek41/src/lib.rs",
+    "bytes": 37417,
+    "sha256": "3199c073bfdadf2b4517e8ba6009b9cf683dc534d07110d40f15095894522049"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/dflash/src/lib.rs",
+    "bytes": 47894,
+    "sha256": "906d4225d8617a0250c0a41f2399eb41941443b8290fbc7d7d5dc0c4c2e5285b"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/ergo/src/family.rs",
+    "bytes": 1107,
+    "sha256": "ee8e9026f246e26b223cceaad60243d41e79064dba3c5e0c1f0c8d6fbef5f095"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/ergo/src/lib.rs",
+    "bytes": 30555,
+    "sha256": "e7634e19d4b5ee7ca99ee2c7d80a3655af65134d2d274f1e22a2b1eb683af487"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/gemma4/src/family.rs",
+    "bytes": 1634,
+    "sha256": "7e13e71a86236c8174585885634fb6d9d8efbd99948ccbae0cf0a820f4b1df85"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/gemma4/src/lib.rs",
+    "bytes": 29155,
+    "sha256": "764a625455c6762e47366d8364ba2a42849974e9041fc9cbc0ece7f702bd80c0"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/glm5next/src/family.rs",
+    "bytes": 2354,
+    "sha256": "05b2e96e30deffac5638385a5fee912bec9638240948967cda06255ddf37d88c"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/glm5next/src/lib.rs",
+    "bytes": 29903,
+    "sha256": "4fe21c0b643fcb2cc52cd7793962f1c640bc41d61e23442590a95d07bf5deea3"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/inkling2/src/family.rs",
+    "bytes": 7239,
+    "sha256": "9cff9890ff1f6d0f2ede077e67e90fd8b82762c4b6896f8f586ba54b6ddd6562"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/inkling2/src/lib.rs",
+    "bytes": 40416,
+    "sha256": "17c35f0d57debd59cfaa06c325dbf16c5604821d90c7e8fbe4d899ef250bf3c3"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/lfm2/src/family.rs",
+    "bytes": 1752,
+    "sha256": "60dd0c2d7a02d338cefe91d464a1d86dfebf5d409e31db6ec4fcf659e59e20d9"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/lfm2/src/lib.rs",
+    "bytes": 21874,
+    "sha256": "530ebcd92a568146088bb760444ec4b1c92ea4586648ff4b9f34ed6256d1f085"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/llama/src/family.rs",
+    "bytes": 1203,
+    "sha256": "3a831fb8a1869be1b24eedc6021daa720ff9f5e608df67ca7d530f6184376fd0"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/llama/src/lib.rs",
+    "bytes": 16673,
+    "sha256": "22a3e5d58665fb3619b2a2aae925d182bc6a3255dae4c7cd2f82874f08d8f37f"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/muse_glimmer/src/family.rs",
+    "bytes": 1614,
+    "sha256": "ef74acd6befbeeda1fff213ffd7c3e18667553bdffb8a1f5188a6d57ff019e91"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/muse_glimmer/src/lib.rs",
+    "bytes": 11564,
+    "sha256": "8c61b71611103e4fa21936eed0be25074f7a798f81fea21a2a4fc213b1afe1c4"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/nemochonk/src/family.rs",
+    "bytes": 7992,
+    "sha256": "7ac79b4aa623645c210417546fd51e40613ad8a479e92672015c3cb063109794"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/nemochonk/src/lib.rs",
+    "bytes": 41688,
+    "sha256": "e724b085f89f0d6c9b9959f54dddd58547db74c440241aa2068748ad90337587"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/nemotron_h/src/family.rs",
+    "bytes": 2683,
+    "sha256": "a9d894911cd720d47b6b60a0989bcfbd2e2914dc4111d7d0cead99897661313b"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/nemotron_h/src/lib.rs",
+    "bytes": 28940,
+    "sha256": "bc905fbd1c4d2ed0c1e01c013820b0730d239703ced6e45f899c3337ce25c734"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/qwen/src/lib.rs",
+    "bytes": 25746,
+    "sha256": "b2d93de160d44fbb7075094c206f78a5c9c6a42099be6f51c092b980bca91030"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/qwen35/src/family.rs",
+    "bytes": 2460,
+    "sha256": "a0c4f151c5cc896fe4408d68be921cf0c57303b7e2722aa00bfd8a3cf15ad9a5"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/qwen35/src/lib.rs",
+    "bytes": 9538,
+    "sha256": "33b14343b63d108fa42e838b574a8cf296cc3cb812658ca8f8faed58a65b3e67"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/qwen4exp/src/family.rs",
+    "bytes": 3252,
+    "sha256": "be020e4f8711b7b60e23715ba467d20df8cc6fd65088d1374c7455ff62c5640b"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/qwen4exp/src/lib.rs",
+    "bytes": 18369,
+    "sha256": "7fd95d55f8b2d3af72fb6bd18179f2bfbd29895e7bebc92931654c3919d928c7"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/families/registry/src/lib.rs",
+    "bytes": 1585,
+    "sha256": "f97d44e27afe256cc15c389749a159992ce8652ef1a6156aae7529daa794cf01"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/src/execution.rs",
+    "bytes": 347264,
+    "sha256": "5c7ed77a8266462b09e7d68be538c380434fbc7f6e2688b12e1dbb729b302b02"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/src/families.rs",
+    "bytes": 6072,
+    "sha256": "38cca3156f69f0ae57ea83f5737fbae3f1a47de32fd7a4f50938a2eddc70e460"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/src/lib.rs",
+    "bytes": 979,
+    "sha256": "65d02b3dacfcd16ece7619f4f875dd5685c2f710c882d6aa442a8243e58357d7"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/engine/src/options.rs",
+    "bytes": 82534,
+    "sha256": "0bfd6efdf83bf8795e1b38c0701a1b0dfef16bbd5b369841c919a9905315bd36"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/seismic/collectives/src/group.rs",
+    "bytes": 449823,
+    "sha256": "1fc0ca5a8308316e5258750b837bde28bc796ee3f3acef8082359997ac188452"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/inference/seismic/collectives/src/links.rs",
+    "bytes": 29536,
+    "sha256": "4d492a29c9c0d709601be3366371257ed14be632034a5d30cf50b9f0126e52ce"
+  },
+  {
+    "path": "data/2026-12-31/support-source/strata/docs/AI_REFERENCE.md",
+    "bytes": 15552,
+    "sha256": "84205eed3fa943e3d2672f844f9206326089c3cd722610302768b018daf5ebea"
+  },
+  {
+    "path": "data/2026-12-31/support-source/strata/docs/MODELS.md",
+    "bytes": 36041,
+    "sha256": "6d1b18e1e663fb0e669db4f82e77ebbceafbf9a165ea98be4cddc9c5675a3c47"
+  },
+  {
+    "path": "data/2026-12-31/support-source/strata/engine/CMakeLists.txt",
+    "bytes": 110316,
+    "sha256": "eaaaf2262f3235ef9aa0c5df4be16d974c8802ff62c608e4ee910b1e3e8afe28"
+  },
+  {
+    "path": "data/2026-12-31/support-source/strata/engine/include/strata/artifact/model_family.hpp",
+    "bytes": 4839,
+    "sha256": "04b7bea47325e072c428f0710c2138718ffda988332953faa62e678038c0f12c"
+  },
+  {
+    "path": "data/2026-12-31/support-source/strata/engine/include/strata/models/model_family.hpp",
+    "bytes": 1807,
+    "sha256": "6bbc0f53c7283afffa85aba0bffe8af4a549d80449dd27d01ae81402c0d62251"
+  },
+  {
+    "path": "data/2026-12-31/support-source/strata/terminal/strata_control/model_scan.py",
+    "bytes": 47938,
+    "sha256": "6cc722db099e152191566b4109af6aa0e7241282028a898a214b4e6ec720dec1"
+  },
+  {
+    "path": "data/2026-12-31/support-source/strata/LICENSE",
+    "bytes": 1093,
+    "sha256": "949b9b0aada7476006469e58ee4ffb0e0f68c2d9137e90a356757b61a09d37f0"
+  },
+  {
+    "path": "data/2026-12-31/support-source/magnitude/LICENSE",
+    "bytes": 10762,
+    "sha256": "ff06b65b2540c6700ee2b4731f50b565fba00b7c4207ddb8e25bd5948e75ac86"
+  },
+  {
+    "path": "data/2026-12-31/support-source/llama/LICENSE",
+    "bytes": 1078,
+    "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+  },
+  {
+    "path": "data/2026-12-31/support-source/llama/tools/rpc/README.md",
+    "bytes": 5787,
+    "sha256": "0a0defd60fac434baa467375ee7c3c12f952d6685cda6a9b5e91b6edbb67d20a"
+  }
+]

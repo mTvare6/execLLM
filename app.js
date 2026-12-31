@@ -1,9 +1,71 @@
-const benchmarks = [
+const benchmarkSets = {
+  school: {
+    hardware: "Intel Core i7-13700 · csews170 · 4 P-core threads · Linux · 1 warmup + 3 timed repeats",
+    note: "School hardware · 31 Dec 2026. Generation counts 63 decode updates after the first output from prefill.",
+    rows: [
+    {
+        "label": "Q8",
+        "prompt": 64,
+        "prefill": [
+            407.07,
+            246.6
+        ],
+        "decode": [
+            29.94,
+            29.9
+        ]
+    },
+    {
+        "label": "Q8",
+        "prompt": 512,
+        "prefill": [
+            363.75,
+            279.16
+        ],
+        "decode": [
+            28.71,
+            29.14
+        ]
+    },
+    {
+        "label": "Q4",
+        "prompt": 64,
+        "prefill": [
+            480.0,
+            251.85
+        ],
+        "decode": [
+            44.53,
+            43.87
+        ]
+    },
+    {
+        "label": "Q4",
+        "prompt": 512,
+        "prefill": [
+            490.33,
+            258.46
+        ],
+        "decode": [
+            42.3,
+            42.47
+        ]
+    }
+],
+  },
+  ryzen: {
+    hardware: "AMD Ryzen 9 8945HS · 4 CPU threads · Linux · historical 21 Dec 2026 measurements",
+    note: "Historical Ryzen benchmark · 21 Dec 2026. Original server-reported rates; these are not pooled with the school results.",
+    rows: [
   { label: 'Q8', prompt: 64, prefill: [760.20, 320.54], decode: [54.25, 47.52] },
   { label: 'Q8', prompt: 512, prefill: [776.01, 384.35], decode: [51.97, 45.88] },
   { label: 'Q4', prompt: 64, prefill: [815.98, 407.14], decode: [78.82, 68.27] },
   { label: 'Q4', prompt: 512, prefill: [841.42, 458.52], decode: [74.47, 65.46] },
-];
+],
+  },
+};
+let benchmarks = benchmarkSets.school.rows;
+let currentMetric = "prefill";
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function animateChart(figure, previousHeights = null) {
   figure.classList.remove('chart-pending');
@@ -131,24 +193,36 @@ function drawChart(table, series, unit, gainColumn = null) {
 }
 const chart = document.querySelector('#comparisons');
 function showMetric(metric) {
+  currentMetric = metric;
   chart.replaceChildren(...benchmarks.map(({ label, prompt, [metric]: values }) => {
     const row = document.createElement('tr');
     row.innerHTML = `<th scope="row">${label}<span>${prompt}-token prompt</span></th><td>${values[0].toFixed(2)}</td><td>${values[1].toFixed(2)}</td><td>${(values[0] / values[1]).toFixed(2)}</td>`;
     return row;
   }));
   drawChart(chart.closest('table'), [{ column: 1, label: 'execLLM' }, { column: 2, label: 'llama.cpp' }], 'tok/s', 3);
-  document.querySelector('#peak').textContent = metric === 'prefill' ? 'Up to 2.37× faster' : 'Up to 1.15× faster';
+  const peak = Math.max(...benchmarks.map(row => row[metric][0] / row[metric][1]));
+  const floor = Math.min(...benchmarks.map(row => row[metric][0] / row[metric][1]));
+  document.querySelector('#peak').textContent = metric === 'decode' && peak < 1.03 && floor > .97
+    ? 'Similar generation speed' : `Up to ${peak.toFixed(2)}× faster`;
   document.querySelectorAll('[data-metric]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.metric === metric)));
 }
 document.querySelectorAll('[data-metric]').forEach(button => button.addEventListener('click', () => showMetric(button.dataset.metric)));
-showMetric('prefill');
+function showHardware(name) {
+  const data = benchmarkSets[name];
+  benchmarks = data.rows;
+  document.querySelector('#results').dataset.hardware = data.hardware;
+  document.querySelector('#cpu-method').textContent = data.note;
+  showMetric(currentMetric);
+}
+document.querySelector('#cpu-system').addEventListener('change', event => showHardware(event.target.value));
+showHardware('school');
 const gpu = document.querySelector('#gpu-comparison');
 const engines = [...gpu.tHead.rows[0].cells].slice(1).map(cell => ({
   column: cell.cellIndex, label: cell.textContent,
 }));
 drawChart(gpu, engines, 'tok/s');
 
-const largeTables = document.querySelectorAll('[aria-labelledby="large-title"] table');
+const largeTables = document.querySelectorAll('[aria-labelledby="large-title"] > .table-wrap > table');
 const scalingModels = {
   llama: {
     summary: '68 GiB of weights, 31 GiB of RAM per machine.',

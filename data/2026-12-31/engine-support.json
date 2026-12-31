@@ -1,0 +1,87 @@
+{
+  "checked_at": "2026-12-31T22:03:21+0530",
+  "kind": "source audit, not an inference benchmark",
+  "engines": {
+    "Strata": {
+      "repository": "https://github.com/Niko1221/Strata",
+      "revision": "0ad1f3d24c201765f14a0946cff9b4547b2c0daf",
+      "gemma3_1b": {
+        "status": "unsupported_in_checked_revision",
+        "prefill_tok_s": null,
+        "decode_tok_s": null,
+        "reason": "Neither model dispatcher nor documented shape catalog includes Gemma 3. Architecture probe returns Unknown for gemma3."
+      },
+      "distributed_cpu": {
+        "status": "no_matching_model_or_cross_machine_backend_found",
+        "llama2_70b_model": "not in checked families",
+        "qwen3_32b_model": "not in checked families",
+        "transport": "Documented tensor parallelism is between local GPUs, not remote CPU machines."
+      }
+    },
+    "Magnitude": {
+      "repository": "https://github.com/magnitudedev/magnitude",
+      "revision": "1691bf504ded3b44e77471c876579bf64304a24b",
+      "gemma3_1b": {
+        "status": "unsupported_in_checked_revision",
+        "prefill_tok_s": null,
+        "decode_tok_s": null,
+        "reason": "Registered Gemma family architecture is gemma4. All 12 target family declarations use the common architecture membership guard; none admits gemma3."
+      },
+      "distributed_cpu": {
+        "status": "no_cross_machine_backend_found",
+        "llama2_70b_model": "llama architecture registered; this checkpoint not executed",
+        "qwen3_32b_model": "qwen3 not among registered architectures checked",
+        "transport": "Sharded mesh is in one process, sharing a physical host-RAM budget; collectives use DirectP2p or HostStaged. No remote CPU endpoint in the inspected execution path."
+      }
+    },
+    "llama.cpp": {
+      "repository": "https://github.com/ggml-org/llama.cpp",
+      "revision": "08b5e678f21599aaee453a555ee0007fb18d773e",
+      "gemma3_1b": {
+        "status": "historical_measurements_retained",
+        "source": "C40 / S33, Ryzen 9 8945HS, 2026-12-21"
+      },
+      "distributed_cpu": {
+        "status": "documented_backend_not_measured_here",
+        "transport": "RPC server exposes CPU devices on remote hosts. Layer/tensor placement must be recorded; this is not execLLM hidden-split arithmetic.",
+        "reason_no_measurement": "VPN restored; fresh host survey complete. Original checkpoints are being converted for matched school-host RPC runs."
+      }
+    }
+  },
+  "gemma_protocol": {
+    "model": "Gemma 3 1B",
+    "metrics": [
+      "prompt_processing_tok_s",
+      "generation_tok_s"
+    ],
+    "precisions": [
+      "Q4",
+      "Q8"
+    ],
+    "prompt_tokens": [
+      64,
+      512
+    ],
+    "generated_tokens": 64,
+    "cpu_threads": 4,
+    "gpu_offload": false,
+    "speculative_decoding": false,
+    "prefix_cache": false,
+    "warmup": 1,
+    "timed_repeats": 3,
+    "aggregation": "median",
+    "historical_cpu": "AMD Ryzen 9 8945HS",
+    "current_cpu": "Intel Core Ultra 9 185H",
+    "rule": "Do not append timings from another host to the historical Ryzen comparison.",
+    "measured_school_cpu": "Intel Core i7-13700, csews170",
+    "new_results": "gemma-school/gemma-summary.json",
+    "generation_metric": "63 decode updates / decode seconds for both engines"
+  },
+  "limitations": [
+    "Source audit does not prove runtime performance or checkpoint admission.",
+    "No new inference speed or speedup measured. Null means unavailable or unmeasured, never zero.",
+    "A loopback/multiple-process experiment would not count as a multi-node result.",
+    "No claim that these support limitations apply to future or other historical releases."
+  ],
+  "updated_at": "2026-12-31T22:25:42+0530"
+}

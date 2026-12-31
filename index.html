@@ -71,13 +71,37 @@
       <div class="scale-models switch" role="group" aria-label="Distributed model"><button type="button" data-scale="llama" aria-pressed="true">Llama 2 70B</button><button type="button" data-scale="qwen" aria-pressed="false">Qwen3 32B</button></div>
       <div class="table-wrap"><table><caption>Generation</caption><thead><tr><th>Nodes</th><th>Decode <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody><tr><th>4</th><td>0.289</td><td>1.00</td></tr><tr><th>8</th><td>0.409</td><td>1.42</td></tr></tbody></table></div>
       <div class="table-wrap subtable"><table><caption>Total throughput</caption><thead><tr><th>Deployment</th><th>Throughput <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody><tr><th>One four-node group</th><td>0.208</td><td>1.00</td></tr><tr><th>Two four-node groups</th><td>0.370</td><td>1.78</td></tr></tbody></table></div>
+      <p class="benchmark-note">The plotted results are execLLM measurements. Other engines are checked below; an unmeasured engine is not a zero-speed result.</p>
+      <div class="support-wrap"><table class="support-table" id="distributed-engines">
+        <caption>Other engines · cross-machine CPU inference</caption>
+        <thead><tr><th>Engine</th><th>For this workload</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">llama.cpp</th><td><strong>Available via RPC · not measured here</strong><span>Exposes remote CPU devices and can split weights across hosts. No matched 4/8-node result yet.</span></td></tr>
+          <tr><th scope="row">Strata</th><td><strong>No matching model/backend found</strong><span>Llama 2 and dense Qwen3 are absent from the checked model families. Its multi-GPU support is within one machine.</span></td></tr>
+          <tr><th scope="row">Magnitude</th><td><strong>No cross-machine backend found</strong><span>The checked mesh uses local devices with peer access or host-memory staging. This is not a multi-node CPU result.</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="benchmark-note">Source audit, 31 Dec 2026. Support is specific to the checked revisions. <a href="sources/engine-comparison-20261231.html">Versions, evidence and outstanding measurements</a>.</p>
     </section>
-    <section data-hardware="AMD Ryzen 9 8945HS · 4 CPU threads · Linux" id="results" aria-labelledby="results-title">
+    <section data-hardware="Intel Core i7-13700 · csews170 · 4 P-core threads · Linux" id="results" aria-labelledby="results-title">
       <div class="heading"><h3 id="results-title">Gemma 3 1B on CPU</h3></div>
-
-      <div class="toolbar"><div class="switch" role="group" aria-label="Performance metric"><button type="button" aria-pressed="true" data-metric="prefill">Prompt processing</button><button type="button" aria-pressed="false" data-metric="decode">Generation</button></div><span class="highlight" id="peak">Up to 2.37× faster</span></div>
+      <label class="hardware-choice">Hardware <select id="cpu-system"><option value="school">School · Core i7-13700</option><option value="ryzen">Historical · Ryzen 9 8945HS</option></select></label>
+      <div class="toolbar"><div class="switch" role="group" aria-label="Performance metric"><button type="button" aria-pressed="true" data-metric="prefill">Prompt processing</button><button type="button" aria-pressed="false" data-metric="decode">Generation</button></div><span class="highlight" id="peak">Up to 1.91× faster</span></div>
       <div class="table-wrap"><table><caption class="sr-only">Gemma 3 1B performance against llama.cpp</caption><thead><tr><th>Gemma 3 1B</th><th>execLLM <small>tok/s</small></th><th>llama.cpp <small>tok/s</small></th><th>Speedup <small>×</small></th></tr></thead><tbody id="comparisons"></tbody></table></div>
-      <noscript><p>Prompt processing: 760.20 vs 320.54 tok/s. 2.37× faster.</p></noscript>
+      <p class="benchmark-note" id="cpu-method">School hardware · 31 Dec 2026. Generation counts 63 decode updates after the first output from prefill.</p>
+      <p class="benchmark-note"><a href="data/2026-12-31/gemma-school/GEMMA_REPORT.md">School results and numerical checks</a> · <a href="data/2026-12-31/gemma-school/gemma-school-raw.tgz">Raw runs</a></p>
+      <noscript><p>School Q4, 64-token prompt: 480.00 vs 251.85 prompt tok/s; 44.53 vs 43.87 decode tok/s. Historical Ryzen results remain in the evidence archive.</p></noscript>
+      <div class="support-wrap"><table class="support-table" id="gemma-engine-support">
+        <caption>Gemma 3 1B · engine coverage</caption>
+        <thead><tr><th>Engine</th><th>Prompt processing</th><th>Generation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">execLLM</th><td>Measured above</td><td>Measured above</td></tr>
+          <tr><th scope="row">llama.cpp</th><td>Measured above</td><td>Measured above</td></tr>
+          <tr><th scope="row">Strata</th><td>Gemma 3 unsupported</td><td>Gemma 3 unsupported</td></tr>
+          <tr><th scope="row">Magnitude</th><td>Gemma 3 unsupported</td><td>Gemma 3 unsupported</td></tr>
+        </tbody>
+      </table></div>
+      <p class="benchmark-note">Strata and Magnitude have no Gemma 3 family in the checked revisions. Magnitude's Gemma 4 support does not cover Gemma 3. These entries have no timing or speedup. <a href="sources/engine-comparison-20261231.html#gemma">Support evidence</a>.</p>
     </section>
     <section data-hardware="Arduino Uno Q · 4 Cortex-A53 CPU cores · Linux" id="speech" aria-labelledby="speech-title">
       <div class="heading"><h3 id="speech-title">Whisper tiny</h3></div>
