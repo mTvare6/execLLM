@@ -7,8 +7,8 @@ function paintHorizon(canvas) {
   const random = () => ((seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296);
   const sky = ctx.createLinearGradient(0, 0, 0, h);
   for (const [position, color] of [
-    [0, '#040e12'], [.35, '#08202b'], [.53, '#0b3c51'], [.64, '#23687b'],
-    [.71, '#86a0ac'], [.76, '#e4a28c'], [.81, '#ff893e'], [.9, '#fe9547']
+    [0, '#10191c'], [.35, '#203641'], [.53, '#31566a'], [.64, '#458588'],
+    [.71, '#91a39a'], [.76, '#d9a77d'], [.81, '#d48756'], [.9, '#d7995c']
   ]) sky.addColorStop(position, color);
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, w, h);
@@ -23,8 +23,8 @@ function paintHorizon(canvas) {
     ctx.fillRect(-1, -1, 2, 2);
     ctx.restore();
   };
-  glow(w * .53, h * .82, w * .46, h * .17, '#ff783bbb');
-  glow(w * .52, h * .803, w * .24, h * .08, '#ffe893');
+  glow(w * .37, h * .82, w * .46, h * .17, '#eb7649bb');
+  glow(w * .36, h * .792, w * .24, h * .08, '#ffd4a4');
   for (let i = 0; i < 900; i++) {
     ctx.fillStyle = 'rgba(215,243,255,' + random() ** 5 * .8 + ')';
     ctx.fillRect(random() * w, random() * h * .62, 1.6, 1.6);
@@ -53,11 +53,11 @@ function paintHorizon(canvas) {
     ctx.lineTo(w, h);
     ctx.fill();
   }
-  ridge([.68,.72,.7,.75,.74,.78,.765,.805,.79,.796,.76,.77,.72,.75,.68,.7,.65], '#493d53a8', 1.1);
-  ridge([.67,.7,.73,.76,.77,.81,.8,.82,.81,.78,.74,.76,.7,.68,.71], '#222d40de', 1.25);
-  ridge([.63,.695,.68,.74,.785,.79,.825,.86,.84,.8,.79,.75,.73,.67,.63], '#102432', 1.35);
-  ridge([.68,.7,.77,.82,.85,.87,.85,.82,.81,.78,.71], '#08161d', 1.25);
-  ridge([.74,.79,.81,.86,.89,.885,.85,.84,.79,.75,.72], '#080e11', .94);
+  ridge([.68,.72,.7,.75,.74,.78,.765,.805,.79,.796,.76,.77,.72,.75,.68,.7,.65], '#5b544ca8', 1.1);
+  ridge([.67,.7,.73,.76,.77,.81,.8,.82,.81,.78,.74,.76,.7,.68,.71], '#38474ade', 1.25);
+  ridge([.63,.695,.68,.74,.785,.79,.825,.86,.84,.8,.79,.75,.73,.67,.63], '#243238', 1.35);
+  ridge([.68,.7,.77,.82,.85,.87,.85,.82,.81,.78,.71], '#172227', 1.25);
+  ridge([.74,.79,.81,.86,.89,.885,.85,.84,.79,.75,.72], '#101619', .94);
   const film = ctx.getImageData(0,0,w,h);
   const pixels = film.data;
   for (let i = 0; i < pixels.length; i += 4) {
@@ -87,7 +87,7 @@ function animateNetwork(canvas) {
   function beacon(x, y, power, warm) {
     const radius = 21 + power * 30;
     const light = ctx.createRadialGradient(x,y,0,x,y,radius);
-    light.addColorStop(0, warm ? '#ffab58' : '#9deafa');
+    light.addColorStop(0, warm ? '#ffab58' : '#83a598');
     light.addColorStop(1, 'transparent');
     ctx.globalAlpha = .16 + .39 * power;
     ctx.fillStyle = light;
@@ -109,7 +109,7 @@ function animateNetwork(canvas) {
         const x = a.x + span * t;
         const y = a.y + (b.y-a.y)*t - 4*t*(1-t)*span*.44;
         const energy = Math.exp(-Math.abs(t - progress) * 14);
-        ctx.fillStyle = '#c4f3ff';
+        ctx.fillStyle = '#c9e2de';
         ctx.globalAlpha = .34 + energy * .66;
         ctx.fillRect(x, y, 2 + energy*2, 2 + energy*2);
         if (Math.abs(t-progress) < .00625) beacon(x,y,.5,false);

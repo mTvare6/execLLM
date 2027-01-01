@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" fill="#0b1723">
+  <defs>
+    <linearGradient id="stone" x2="1" y2="0">
+      <stop stop-color="#d49d74"/><stop offset=".07" stop-color="#85604e"/>
+      <stop offset=".21" stop-color="#45373a"/><stop offset=".54" stop-color="#242332"/>
+      <stop offset=".8" stop-color="#151b29"/><stop offset="1" stop-color="#101b29"/>
+    </linearGradient>
+    <linearGradient id="marble" x2=".1" y2="1">
+      <stop stop-color="#644840"/><stop offset=".1" stop-color="#322c35"/>
+      <stop offset="1" stop-color="#142030"/>
+    </linearGradient>
+    <linearGradient id="rock" x2=".15" y2="1">
+      <stop stop-color="#162334"/><stop offset=".3" stop-color="#0b1721"/>
+      <stop offset="1" stop-color="#080e11"/>
+    </linearGradient>
+    <g id="shaft">
+      <path fill="url(#stone)" d="M-13 0Q-13-68-10-132H10L13 0Z"/>
+      <path stroke="#100f1e" stroke-width="1.5" opacity=".63" d="M-10 0l2-130M-6 0l1-130M-1 0v-130M5 0L4-130M-12-28h24m-24-32h23m-22-31h22m-21-25h20"/>
+      <path fill="url(#stone)" d="M-10-128l-1-6-4-5v-4h30v4l-5 7v4z"/>
+      <path fill="url(#marble)" d="M-17-146h34v5h-34z"/>
+      <path fill="#bd865d" d="M-17-146h3v5h-3z"/>
+    </g>
+    <g id="cypress">
+      <path d="M-4 0l2-23-4-3-4-10 2-4-3-6 2-5-1-16 2-12v-11l3-12 1-17 3-22 3 18 2 23 3 12v12l2 9-1 3 3 19-2 12-7 11 2 22Z"/>
+    </g>
+    <g id="frieze">
+      <path fill="#47373a" d="M0 0h28v13H0z"/>
+      <path fill="#171d2b" d="M0 0h10v13H0zM14 2h12v8H14z"/>
+      <path stroke="#68504a" stroke-width="1.3" d="M2 0v12m3-12v12m3-12v12"/>
+    </g>
+    <pattern id="metopes" width="28" height="13" patternUnits="userSpaceOnUse"><use href="#frieze"/></pattern>
+    <filter id="chip" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".14" numOctaves="3" result="weather"/>
+      <feDisplacementMap in="SourceGraphic" in2="weather" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#chip)">
+    <g transform="translate(215 268)">
+      <!-- The recessed portico and the foreshortened return. -->
+      <g opacity=".85" transform="translate(44 -8) scale(.9)">
+        <use href="#shaft"/><use href="#shaft" x="54"/><use href="#shaft" x="108"/>
+        <use href="#shaft" x="162"/><use href="#shaft" x="216"/><use href="#shaft" x="270"/>
+      </g>
+      <path d="M263-145l129 32V0H276Z" opacity=".78"/>
+      <g transform="translate(302 -4) scale(.93)"><use href="#shaft"/></g>
+      <g transform="translate(337 -6) scale(.86)"><use href="#shaft"/></g>
+      <g transform="translate(367 -9) scale(.8)"><use href="#shaft"/></g>
+      <path fill="#182030" d="M270-180l142 47v22l-142-34z"/>
+      <path fill="#302934" d="M115-218l140 35 158 51-131-47z"/>
+      <use href="#shaft"/><use href="#shaft" x="55"/><use href="#shaft" x="110"/>
+      <use href="#shaft" x="165"/><use href="#shaft" x="220"/><use href="#shaft" x="275"/>
+      <path fill="url(#marble)" d="M-17-146v-31h309v31z"/>
+      <path fill="url(#metopes)" d="M-16-169h307v13H-16z"/>
+      <path fill="#161c2a" d="M-20-177h315v6H-20z"/>
+      <path fill="#936849" d="M-20-178h315v1H-20zM-17-156h309v1H-17z"/>
+      <path fill="#272534" d="M-20-178L72-205l3 3 16-4 2-5 26-7 4 5 12 1 2-4 33 6 7 5 23 4 5 6 27 2 60 15z"/>
+      <path fill="#171d2b" d="M20-181l100-28 48 6 9 4 29 8 3 4 6 1 18 5z"/>
+      <path fill="#775345" d="M-23-178l2-6 55-16 6 1 34-10v6zM80-205v-5l35-11 2 5z"/>
+      <path fill="#222433" d="M-24-1h331V6H-24zM-34 6h405v10H-34zM-43 16h462v10H-43z"/>
+      <path stroke="#504043" d="M-24 0h290M-35 6h289m-299 10h213"/>
+    </g>
+    <use href="#cypress" transform="translate(115 332) scale(.63 .69)"/>
+    <use href="#cypress" transform="translate(133 317) scale(.83 .95)"/>
+    <use href="#cypress" transform="translate(153 308) scale(.5 .59)"/>
+    <use href="#cypress" transform="translate(549 341) scale(1.4 1.3)"/>
+    <use href="#cypress" transform="translate(579 340) scale(1.3 1.7)"/>
+    <path fill="url(#rock)" d="M0 480v-63l28-9 21-31 11-6 7-18 18-7 4-12 28-11 23-22 30-5 6-10 162 3 17-9 89 1 14-10 5-2 26 4 9-3 4-7 31 6 4-4 11-8 21 7 1-7 30-3v226z"/>
+    <path fill="#28303c" d="M28 409l21-31 10-7 8-18 19-6 5-12 28-10-21 17-5 16-16 3-22 38 6-22zM115 341l25-39 31-5 6-10 106 3-63 4-20 5-19 2-7 25-2-23-19 1z"/>
+  </g>
+</svg>
